@@ -1,0 +1,127 @@
+{
+  "sdk": 1,
+  "views": [
+    {
+      "id": "fluctuation-loglog",
+      "title": "Fluctuation (log-log)",
+      "description": "Power spectrum on log-log axes with the fitted 1/f^beta line and 1/f, 1/f² references.",
+      "module": "fluctuation-loglog.js",
+      "inputs": [
+        {
+          "name": "freqs",
+          "accepts": [
+            "f32[?]",
+            "f64[?]"
+          ],
+          "description": "Frequency of each bin in Hz"
+        },
+        {
+          "name": "psd",
+          "accepts": [
+            "f32[?]",
+            "f64[?]"
+          ],
+          "description": "log10 power per bin"
+        },
+        {
+          "name": "beta",
+          "accepts": [
+            "f32",
+            "f64"
+          ],
+          "optional": true,
+          "description": "Fitted exponent of 1/f^beta (NaN = not yet)"
+        }
+      ],
+      "settings": {},
+      "size": {
+        "width": 360,
+        "height": 240
+      },
+      "suits": [
+        {
+          "node": "FluctuationAnalyzer",
+          "port": "psd"
+        }
+      ]
+    },
+    {
+      "id": "nagare-stage",
+      "title": "Nagare stage",
+      "description": "Calm generative stage: cells glow with motion energy, onsets ripple, flow drifts as soft streaks.",
+      "module": "nagare-stage.js",
+      "inputs": [
+        {
+          "name": "energy",
+          "accepts": [
+            "f32[?x?]"
+          ],
+          "description": "Motion energy per grid cell"
+        },
+        {
+          "name": "onsets",
+          "accepts": [
+            "bool[?x?]"
+          ],
+          "description": "True for cells that just fired (starts a ripple)"
+        },
+        {
+          "name": "vectors",
+          "accepts": [
+            "f32[?x?x2]"
+          ],
+          "description": "Mean flow (dx, dy) per grid cell"
+        },
+        {
+          "name": "count",
+          "accepts": [
+            "i32",
+            "f32"
+          ],
+          "optional": true,
+          "description": "Object count caption"
+        },
+        {
+          "name": "scene",
+          "accepts": [
+            "str"
+          ],
+          "optional": true,
+          "description": "Scene name caption"
+        }
+      ],
+      "settings": {
+        "energyMax": {
+          "type": "number",
+          "default": 0,
+          "description": "Energy shown at full glow; 0 = auto (slowly decaying peak)"
+        },
+        "particles": {
+          "type": "number",
+          "default": 220,
+          "description": "Number of flow streak particles"
+        },
+        "glow": {
+          "type": "number",
+          "default": 1,
+          "description": "Glow intensity"
+        },
+        "pixelRatio": {
+          "type": "number",
+          "default": 1,
+          "description": "Canvas pixels per CSS pixel, at most the screen's. Soft glows look the same at 1; 1.5 or 2 draw 2.25 or 4 times the pixels"
+        }
+      },
+      "size": {
+        "width": 480,
+        "height": 300
+      },
+      "suits": [
+        {
+          "node": "MotionGrid",
+          "port": "energy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,994 @@
+{
+  "nodes": {
+    "OpticalFlowFarneback_1": {
+      "type": "BasicEngineNode",
+      "x": 224,
+      "y": 616
+    },
+    "MotionGrid_1": {
+      "type": "BasicEngineNode",
+      "x": 573,
+      "y": 533,
+      "preview": "energy"
+    },
+    "BlobCounter_1": {
+      "type": "BasicEngineNode",
+      "x": 224,
+      "y": 177,
+      "preview": "mask"
+    },
+    "FluctuationAnalyzer_1": {
+      "type": "BasicEngineNode",
+      "x": 917,
+      "y": 889
+    },
+    "AudioClock_1": {
+      "type": "BasicEngineNode",
+      "x": 224,
+      "y": 473
+    },
+    "FluctuationLFO_1": {
+      "type": "BasicEngineNode",
+      "x": 1261,
+      "y": 643
+    },
+    "ScenePreset_1": {
+      "type": "BasicEngineNode",
+      "x": 224,
+      "y": 842
+    },
+    "FlowToMusic_1": {
+      "type": "BasicEngineNode",
+      "x": 1605,
+      "y": 482
+    },
+    "ScaleQuantizer_1": {
+      "type": "BasicEngineNode",
+      "x": 1990,
+      "y": 1087
+    },
+    "SceneChangeDetector_1": {
+      "type": "BasicEngineNode",
+      "x": 1990,
+      "y": 70
+    },
+    "Oscillator_1": {
+      "type": "BasicEngineNode",
+      "x": 1990,
+      "y": 435
+    },
+    "Oscillator_2": {
+      "type": "BasicEngineNode",
+      "x": 1990,
+      "y": 578
+    },
+    "Oscillator_3": {
+      "type": "BasicEngineNode",
+      "x": 1990,
+      "y": 721
+    },
+    "Mixer_1": {
+      "type": "BasicEngineNode",
+      "x": 2334,
+      "y": 630
+    },
+    "ModFilter_1": {
+      "type": "BasicEngineNode",
+      "x": 2678,
+      "y": 666
+    },
+    "Panner_1": {
+      "type": "BasicEngineNode",
+      "x": 3022,
+      "y": 743
+    },
+    "Noise_1": {
+      "type": "BasicEngineNode",
+      "x": 1990,
+      "y": 900
+    },
+    "ModFilter_2": {
+      "type": "BasicEngineNode",
+      "x": 2334,
+      "y": 783
+    },
+    "Panner_2": {
+      "type": "BasicEngineNode",
+      "x": 2678,
+      "y": 809
+    },
+    "PolyVoice_1": {
+      "type": "BasicEngineNode",
+      "x": 2334,
+      "y": 926
+    },
+    "Mixer_2": {
+      "type": "BasicEngineNode",
+      "x": 3366,
+      "y": 783
+    },
+    "Reverb_1": {
+      "type": "BasicEngineNode",
+      "x": 3710,
+      "y": 819
+    },
+    "SoftClip_1": {
+      "type": "BasicEngineNode",
+      "x": 4054,
+      "y": 821
+    },
+    "$input:frame": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 368
+    },
+    "$input:start": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 466
+    },
+    "$input:demand": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 564
+    },
+    "$input:scene": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 875
+    },
+    "$input:ai_json": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 973
+    },
+    "$output:audio": {
+      "type": "BasicPortNode",
+      "x": 4398,
+      "y": 836
+    },
+    "$output:primed": {
+      "type": "BasicPortNode",
+      "x": 573,
+      "y": 337
+    },
+    "$output:trigger": {
+      "type": "BasicPortNode",
+      "x": 2334,
+      "y": 85
+    },
+    "$output:summary": {
+      "type": "BasicPortNode",
+      "x": 1990,
+      "y": 327
+    },
+    "$output:scene": {
+      "type": "BasicPortNode",
+      "x": 573,
+      "y": 435
+    },
+    "$output:energy": {
+      "type": "BasicPortNode",
+      "x": 917,
+      "y": 393
+    },
+    "$output:onsets": {
+      "type": "BasicPortNode",
+      "x": 917,
+      "y": 579
+    },
+    "$output:vectors": {
+      "type": "BasicPortNode",
+      "x": 917,
+      "y": 677
+    },
+    "$output:count": {
+      "type": "BasicPortNode",
+      "x": 573,
+      "y": 101
+    },
+    "$output:beta": {
+      "type": "BasicPortNode",
+      "x": 1261,
+      "y": 992
+    },
+    "$output:freqs": {
+      "type": "BasicPortNode",
+      "x": 1261,
+      "y": 1090
+    },
+    "$output:psd": {
+      "type": "BasicPortNode",
+      "x": 1261,
+      "y": 1198
+    },
+    "$output:notes": {
+      "type": "BasicPortNode",
+      "x": 2334,
+      "y": 1095
+    },
+    "$wp:AudioClock_1_time_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 851
+    },
+    "$wp:AudioClock_1_time_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 751
+    },
+    "$wp:ScenePreset_1_root_hz_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 929
+    },
+    "$wp:ScenePreset_1_root_hz_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 829
+    },
+    "$wp:ScenePreset_1_root_hz_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 880
+    },
+    "$wp:ScenePreset_1_energy_gain_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 877
+    },
+    "$wp:ScenePreset_1_energy_gain_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 777
+    },
+    "$wp:ScenePreset_1_energy_gain_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 762
+    },
+    "$wp:ScenePreset_1_root_hz_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 1191
+    },
+    "$wp:ScenePreset_1_scale_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 1164
+    },
+    "$wp:ScenePreset_1_scale_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 1164
+    },
+    "$wp:ScenePreset_1_scale_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 1164
+    },
+    "$wp:ScenePreset_1_scale_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 1217
+    },
+    "$wp:ScenePreset_1_voice_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 955
+    },
+    "$wp:ScenePreset_1_voice_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 855
+    },
+    "$wp:ScenePreset_1_voice_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 906
+    },
+    "$wp:ScenePreset_1_voice_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 1053
+    },
+    "$wp:ScenePreset_1_voice_6": {
+      "type": "WaypointNode",
+      "x": 2090,
+      "y": 1053
+    },
+    "$wp:ScenePreset_1_noise_color_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 903
+    },
+    "$wp:ScenePreset_1_noise_color_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 803
+    },
+    "$wp:ScenePreset_1_noise_color_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 854
+    },
+    "$wp:ScenePreset_1_noise_color_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 965
+    },
+    "$wp:ScenePreset_1_reverb_mix_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 1272
+    },
+    "$wp:ScenePreset_1_reverb_mix_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 1272
+    },
+    "$wp:ScenePreset_1_reverb_mix_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 1272
+    },
+    "$wp:ScenePreset_1_reverb_mix_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 1254
+    },
+    "$wp:ScenePreset_1_reverb_mix_6": {
+      "type": "WaypointNode",
+      "x": 2090,
+      "y": 1254
+    },
+    "$wp:ScenePreset_1_reverb_mix_7": {
+      "type": "WaypointNode",
+      "x": 2434,
+      "y": 1061
+    },
+    "$wp:ScenePreset_1_reverb_mix_8": {
+      "type": "WaypointNode",
+      "x": 2778,
+      "y": 938
+    },
+    "$wp:ScenePreset_1_reverb_mix_9": {
+      "type": "WaypointNode",
+      "x": 3122,
+      "y": 902
+    },
+    "$wp:ScenePreset_1_reverb_mix_10": {
+      "type": "WaypointNode",
+      "x": 3466,
+      "y": 902
+    },
+    "$wp:MotionGrid_1_speed_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 467
+    },
+    "$wp:MotionGrid_1_speed_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 505
+    },
+    "$wp:MotionGrid_1_direction_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 493
+    },
+    "$wp:MotionGrid_1_direction_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 531
+    },
+    "$wp:MotionGrid_1_coherence_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 519
+    },
+    "$wp:MotionGrid_1_coherence_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 557
+    },
+    "$wp:BlobCounter_1_count_2": {
+      "type": "WaypointNode",
+      "x": 673,
+      "y": 303
+    },
+    "$wp:BlobCounter_1_count_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 359
+    },
+    "$wp:BlobCounter_1_count_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 479
+    },
+    "$wp:FluctuationAnalyzer_1_beta_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 609
+    },
+    "$wp:MotionGrid_1_mean_energy_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 545
+    },
+    "$wp:MotionGrid_1_mean_energy_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 583
+    },
+    "$wp:MotionGrid_1_energy_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 1059
+    },
+    "$wp:MotionGrid_1_energy_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 932
+    },
+    "$wp:MotionGrid_1_energy_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 1115
+    },
+    "$wp:MotionGrid_1_onsets_3": {
+      "type": "WaypointNode",
+      "x": 1017,
+      "y": 1085
+    },
+    "$wp:MotionGrid_1_onsets_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 958
+    },
+    "$wp:MotionGrid_1_onsets_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 1141
+    },
+    "$wp:AudioClock_1_time_4": {
+      "type": "WaypointNode",
+      "x": 1361,
+      "y": 800
+    },
+    "$wp:AudioClock_1_time_5": {
+      "type": "WaypointNode",
+      "x": 1726,
+      "y": 800
+    },
+    "$wp:FlowToMusic_1_pad_cutoff_6": {
+      "type": "WaypointNode",
+      "x": 2090,
+      "y": 401
+    },
+    "$wp:FlowToMusic_1_pad_cutoff_7": {
+      "type": "WaypointNode",
+      "x": 2434,
+      "y": 596
+    },
+    "$wp:FlowToMusic_1_noise_cutoff_6": {
+      "type": "WaypointNode",
+      "x": 2090,
+      "y": 866
+    },
+    "$wp:FlowToMusic_1_noise_pan_6": {
+      "type": "WaypointNode",
+      "x": 2090,
+      "y": 840
+    },
+    "$wp:FlowToMusic_1_noise_pan_7": {
+      "type": "WaypointNode",
+      "x": 2434,
+      "y": 749
+    },
+    "$wp:AudioClock_1_time_6": {
+      "type": "WaypointNode",
+      "x": 2090,
+      "y": 1027
+    },
+    "$wp:Panner_2_frames_9": {
+      "type": "WaypointNode",
+      "x": 3122,
+      "y": 846
+    },
+    "$wp:PolyVoice_1_frames_8": {
+      "type": "WaypointNode",
+      "x": 2778,
+      "y": 912
+    },
+    "$wp:PolyVoice_1_frames_9": {
+      "type": "WaypointNode",
+      "x": 3122,
+      "y": 872
+    },
+    "$graph": {
+      "x": 20,
+      "y": 20,
+      "width": 4582,
+      "height": 1348
+    },
+    "$editor:FastTimeSeriesGraphNode_ncmean": {
+      "type": "FastTimeSeriesGraphNode",
+      "x": 777,
+      "y": 1428,
+      "label": "motion energy (internal)",
+      "data": {
+        "xLength": 450,
+        "graphWidth": 380,
+        "graphHeight": 160,
+        "recordOnOpen": true,
+        "yMin": 0
+      }
+    },
+    "$editor:PluginViewNode_ncflow": {
+      "type": "PluginViewNode",
+      "x": 1237,
+      "y": 1428,
+      "label": "flow (internal)",
+      "width": 360,
+      "height": 260,
+      "data": {
+        "view": "cv_nodes/flow-overlay",
+        "settings": {}
+      }
+    },
+    "$editor:PluginViewNode_ncstage": {
+      "type": "PluginViewNode",
+      "x": 1637,
+      "y": 1428,
+      "label": "stage",
+      "width": 480,
+      "height": 300,
+      "data": {
+        "view": "user_nodes/nagare-stage",
+        "settings": {}
+      }
+    },
+    "$editor:PluginViewNode_ncloglog": {
+      "type": "PluginViewNode",
+      "x": 2157,
+      "y": 1428,
+      "label": "fluctuation (log-log)",
+      "width": 420,
+      "height": 300,
+      "data": {
+        "view": "user_nodes/fluctuation-loglog",
+        "settings": {}
+      }
+    },
+    "$editor:FastTimeSeriesGraphNode_ncbeta": {
+      "type": "FastTimeSeriesGraphNode",
+      "x": 2617,
+      "y": 1428,
+      "label": "beta (1/f exponent)",
+      "data": {
+        "xLength": 450,
+        "graphWidth": 380,
+        "graphHeight": 160,
+        "recordOnOpen": true,
+        "yMin": 0,
+        "yMax": 2
+      }
+    },
+    "$editor:FastTimeSeriesGraphNode_nclfo": {
+      "type": "FastTimeSeriesGraphNode",
+      "x": 3077,
+      "y": 1428,
+      "label": "1/f LFO (internal)",
+      "data": {
+        "xLength": 450,
+        "graphWidth": 380,
+        "graphHeight": 160,
+        "recordOnOpen": true,
+        "yMin": -2.5,
+        "yMax": 2.5
+      }
+    },
+    "$editor:FastTimeSeriesGraphNode_ncpad": {
+      "type": "FastTimeSeriesGraphNode",
+      "x": 3537,
+      "y": 1428,
+      "label": "pad level (internal)",
+      "data": {
+        "xLength": 450,
+        "graphWidth": 380,
+        "graphHeight": 160,
+        "recordOnOpen": true,
+        "yMin": 0
+      }
+    },
+    "$editor:PluginViewNode_nclevel": {
+      "type": "PluginViewNode",
+      "x": 4442,
+      "y": 1428,
+      "label": "audio level",
+      "width": 220,
+      "height": 300,
+      "data": {
+        "view": "builtin/level-meter",
+        "settings": {}
+      }
+    }
+  },
+  "editor_edges": {
+    "AudioClock_1:time-FluctuationLFO_1:time": {
+      "source": "AudioClock_1",
+      "sourceHandle": "time",
+      "target": "FluctuationLFO_1",
+      "targetHandle": "time",
+      "waypoints": [
+        "$wp:AudioClock_1_time_2",
+        "$wp:AudioClock_1_time_3"
+      ]
+    },
+    "ScenePreset_1:root_hz-FlowToMusic_1:@root_hz": {
+      "source": "ScenePreset_1",
+      "sourceHandle": "root_hz",
+      "target": "FlowToMusic_1",
+      "targetHandle": "@root_hz",
+      "waypoints": [
+        "$wp:ScenePreset_1_root_hz_2",
+        "$wp:ScenePreset_1_root_hz_3",
+        "$wp:ScenePreset_1_root_hz_4"
+      ]
+    },
+    "ScenePreset_1:energy_gain-FlowToMusic_1:@energy_gain": {
+      "source": "ScenePreset_1",
+      "sourceHandle": "energy_gain",
+      "target": "FlowToMusic_1",
+      "targetHandle": "@energy_gain",
+      "waypoints": [
+        "$wp:ScenePreset_1_energy_gain_2",
+        "$wp:ScenePreset_1_energy_gain_3",
+        "$wp:ScenePreset_1_energy_gain_4"
+      ]
+    },
+    "ScenePreset_1:root_hz-ScaleQuantizer_1:@root_hz": {
+      "source": "ScenePreset_1",
+      "sourceHandle": "root_hz",
+      "target": "ScaleQuantizer_1",
+      "targetHandle": "@root_hz",
+      "waypoints": [
+        "$wp:ScenePreset_1_root_hz_2",
+        "$wp:ScenePreset_1_root_hz_3",
+        "$wp:ScenePreset_1_root_hz_4",
+        "$wp:ScenePreset_1_root_hz_5"
+      ]
+    },
+    "ScenePreset_1:scale-ScaleQuantizer_1:@scale": {
+      "source": "ScenePreset_1",
+      "sourceHandle": "scale",
+      "target": "ScaleQuantizer_1",
+      "targetHandle": "@scale",
+      "waypoints": [
+        "$wp:ScenePreset_1_scale_2",
+        "$wp:ScenePreset_1_scale_3",
+        "$wp:ScenePreset_1_scale_4",
+        "$wp:ScenePreset_1_scale_5"
+      ]
+    },
+    "ScenePreset_1:voice-PolyVoice_1:@voice": {
+      "source": "ScenePreset_1",
+      "sourceHandle": "voice",
+      "target": "PolyVoice_1",
+      "targetHandle": "@voice",
+      "waypoints": [
+        "$wp:ScenePreset_1_voice_2",
+        "$wp:ScenePreset_1_voice_3",
+        "$wp:ScenePreset_1_voice_4",
+        "$wp:ScenePreset_1_voice_5",
+        "$wp:ScenePreset_1_voice_6"
+      ]
+    },
+    "ScenePreset_1:noise_color-Noise_1:@color": {
+      "source": "ScenePreset_1",
+      "sourceHandle": "noise_color",
+      "target": "Noise_1",
+      "targetHandle": "@color",
+      "waypoints": [
+        "$wp:ScenePreset_1_noise_color_2",
+        "$wp:ScenePreset_1_noise_color_3",
+        "$wp:ScenePreset_1_noise_color_4",
+        "$wp:ScenePreset_1_noise_color_5"
+      ]
+    },
+    "ScenePreset_1:reverb_mix-Reverb_1:mix": {
+      "source": "ScenePreset_1",
+      "sourceHandle": "reverb_mix",
+      "target": "Reverb_1",
+      "targetHandle": "mix",
+      "waypoints": [
+        "$wp:ScenePreset_1_reverb_mix_2",
+        "$wp:ScenePreset_1_reverb_mix_3",
+        "$wp:ScenePreset_1_reverb_mix_4",
+        "$wp:ScenePreset_1_reverb_mix_5",
+        "$wp:ScenePreset_1_reverb_mix_6",
+        "$wp:ScenePreset_1_reverb_mix_7",
+        "$wp:ScenePreset_1_reverb_mix_8",
+        "$wp:ScenePreset_1_reverb_mix_9",
+        "$wp:ScenePreset_1_reverb_mix_10"
+      ]
+    },
+    "MotionGrid_1:speed-FlowToMusic_1:speed": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "speed",
+      "target": "FlowToMusic_1",
+      "targetHandle": "speed",
+      "waypoints": [
+        "$wp:MotionGrid_1_speed_3",
+        "$wp:MotionGrid_1_speed_4"
+      ]
+    },
+    "MotionGrid_1:direction-FlowToMusic_1:direction": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "direction",
+      "target": "FlowToMusic_1",
+      "targetHandle": "direction",
+      "waypoints": [
+        "$wp:MotionGrid_1_direction_3",
+        "$wp:MotionGrid_1_direction_4"
+      ]
+    },
+    "MotionGrid_1:coherence-FlowToMusic_1:coherence": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "coherence",
+      "target": "FlowToMusic_1",
+      "targetHandle": "coherence",
+      "waypoints": [
+        "$wp:MotionGrid_1_coherence_3",
+        "$wp:MotionGrid_1_coherence_4"
+      ]
+    },
+    "BlobCounter_1:count-FlowToMusic_1:count": {
+      "source": "BlobCounter_1",
+      "sourceHandle": "count",
+      "target": "FlowToMusic_1",
+      "targetHandle": "count",
+      "waypoints": [
+        "$wp:BlobCounter_1_count_2",
+        "$wp:BlobCounter_1_count_3",
+        "$wp:BlobCounter_1_count_4"
+      ]
+    },
+    "FluctuationAnalyzer_1:beta-FlowToMusic_1:beta": {
+      "source": "FluctuationAnalyzer_1",
+      "sourceHandle": "beta",
+      "target": "FlowToMusic_1",
+      "targetHandle": "beta",
+      "waypoints": [
+        "$wp:FluctuationAnalyzer_1_beta_4"
+      ]
+    },
+    "MotionGrid_1:mean_energy-FlowToMusic_1:mean_energy": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "mean_energy",
+      "target": "FlowToMusic_1",
+      "targetHandle": "mean_energy",
+      "waypoints": [
+        "$wp:MotionGrid_1_mean_energy_3",
+        "$wp:MotionGrid_1_mean_energy_4"
+      ]
+    },
+    "MotionGrid_1:energy-ScaleQuantizer_1:energy": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "energy",
+      "target": "ScaleQuantizer_1",
+      "targetHandle": "energy",
+      "waypoints": [
+        "$wp:MotionGrid_1_energy_3",
+        "$wp:MotionGrid_1_energy_4",
+        "$wp:MotionGrid_1_energy_5"
+      ]
+    },
+    "MotionGrid_1:onsets-ScaleQuantizer_1:onsets": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "onsets",
+      "target": "ScaleQuantizer_1",
+      "targetHandle": "onsets",
+      "waypoints": [
+        "$wp:MotionGrid_1_onsets_3",
+        "$wp:MotionGrid_1_onsets_4",
+        "$wp:MotionGrid_1_onsets_5"
+      ]
+    },
+    "AudioClock_1:time-Oscillator_1:time": {
+      "source": "AudioClock_1",
+      "sourceHandle": "time",
+      "target": "Oscillator_1",
+      "targetHandle": "time",
+      "waypoints": [
+        "$wp:AudioClock_1_time_2",
+        "$wp:AudioClock_1_time_3",
+        "$wp:AudioClock_1_time_4",
+        "$wp:AudioClock_1_time_5"
+      ]
+    },
+    "AudioClock_1:time-Oscillator_2:time": {
+      "source": "AudioClock_1",
+      "sourceHandle": "time",
+      "target": "Oscillator_2",
+      "targetHandle": "time",
+      "waypoints": [
+        "$wp:AudioClock_1_time_2",
+        "$wp:AudioClock_1_time_3",
+        "$wp:AudioClock_1_time_4",
+        "$wp:AudioClock_1_time_5"
+      ]
+    },
+    "AudioClock_1:time-Oscillator_3:time": {
+      "source": "AudioClock_1",
+      "sourceHandle": "time",
+      "target": "Oscillator_3",
+      "targetHandle": "time",
+      "waypoints": [
+        "$wp:AudioClock_1_time_2",
+        "$wp:AudioClock_1_time_3",
+        "$wp:AudioClock_1_time_4",
+        "$wp:AudioClock_1_time_5"
+      ]
+    },
+    "FlowToMusic_1:pad_cutoff-ModFilter_1:cutoff": {
+      "source": "FlowToMusic_1",
+      "sourceHandle": "pad_cutoff",
+      "target": "ModFilter_1",
+      "targetHandle": "cutoff",
+      "waypoints": [
+        "$wp:FlowToMusic_1_pad_cutoff_6",
+        "$wp:FlowToMusic_1_pad_cutoff_7"
+      ]
+    },
+    "AudioClock_1:time-Noise_1:time": {
+      "source": "AudioClock_1",
+      "sourceHandle": "time",
+      "target": "Noise_1",
+      "targetHandle": "time",
+      "waypoints": [
+        "$wp:AudioClock_1_time_2",
+        "$wp:AudioClock_1_time_3",
+        "$wp:AudioClock_1_time_4",
+        "$wp:AudioClock_1_time_5"
+      ]
+    },
+    "FlowToMusic_1:noise_cutoff-ModFilter_2:cutoff": {
+      "source": "FlowToMusic_1",
+      "sourceHandle": "noise_cutoff",
+      "target": "ModFilter_2",
+      "targetHandle": "cutoff",
+      "waypoints": [
+        "$wp:FlowToMusic_1_noise_cutoff_6"
+      ]
+    },
+    "FlowToMusic_1:noise_pan-Panner_2:pan": {
+      "source": "FlowToMusic_1",
+      "sourceHandle": "noise_pan",
+      "target": "Panner_2",
+      "targetHandle": "pan",
+      "waypoints": [
+        "$wp:FlowToMusic_1_noise_pan_6",
+        "$wp:FlowToMusic_1_noise_pan_7"
+      ]
+    },
+    "AudioClock_1:time-PolyVoice_1:time": {
+      "source": "AudioClock_1",
+      "sourceHandle": "time",
+      "target": "PolyVoice_1",
+      "targetHandle": "time",
+      "waypoints": [
+        "$wp:AudioClock_1_time_2",
+        "$wp:AudioClock_1_time_3",
+        "$wp:AudioClock_1_time_4",
+        "$wp:AudioClock_1_time_5",
+        "$wp:AudioClock_1_time_6"
+      ]
+    },
+    "Panner_2:frames-Mixer_2:in1": {
+      "source": "Panner_2",
+      "sourceHandle": "frames",
+      "target": "Mixer_2",
+      "targetHandle": "in1",
+      "waypoints": [
+        "$wp:Panner_2_frames_9"
+      ]
+    },
+    "PolyVoice_1:frames-Mixer_2:in2": {
+      "source": "PolyVoice_1",
+      "sourceHandle": "frames",
+      "target": "Mixer_2",
+      "targetHandle": "in2",
+      "waypoints": [
+        "$wp:PolyVoice_1_frames_8",
+        "$wp:PolyVoice_1_frames_9"
+      ]
+    },
+    "MotionGrid_1:mean_energy-$editor:FastTimeSeriesGraphNode_ncmean:series": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "mean_energy",
+      "target": "$editor:FastTimeSeriesGraphNode_ncmean",
+      "targetHandle": "series"
+    },
+    "MotionGrid_1:vectors-$editor:PluginViewNode_ncflow:vectors": {
+      "source": "MotionGrid_1",
+      "sourceHandle": "vectors",
+      "target": "$editor:PluginViewNode_ncflow",
+      "targetHandle": "vectors"
+    },
+    "$output:energy-$editor:PluginViewNode_ncstage:energy": {
+      "source": "$output:energy",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncstage",
+      "targetHandle": "energy"
+    },
+    "$output:onsets-$editor:PluginViewNode_ncstage:onsets": {
+      "source": "$output:onsets",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncstage",
+      "targetHandle": "onsets"
+    },
+    "$output:vectors-$editor:PluginViewNode_ncstage:vectors": {
+      "source": "$output:vectors",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncstage",
+      "targetHandle": "vectors"
+    },
+    "$output:count-$editor:PluginViewNode_ncstage:count": {
+      "source": "$output:count",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncstage",
+      "targetHandle": "count"
+    },
+    "$output:scene-$editor:PluginViewNode_ncstage:scene": {
+      "source": "$output:scene",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncstage",
+      "targetHandle": "scene"
+    },
+    "$output:freqs-$editor:PluginViewNode_ncloglog:freqs": {
+      "source": "$output:freqs",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncloglog",
+      "targetHandle": "freqs"
+    },
+    "$output:psd-$editor:PluginViewNode_ncloglog:psd": {
+      "source": "$output:psd",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncloglog",
+      "targetHandle": "psd"
+    },
+    "$output:beta-$editor:PluginViewNode_ncloglog:beta": {
+      "source": "$output:beta",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_ncloglog",
+      "targetHandle": "beta"
+    },
+    "$output:beta-$editor:FastTimeSeriesGraphNode_ncbeta:series": {
+      "source": "$output:beta",
+      "sourceHandle": null,
+      "target": "$editor:FastTimeSeriesGraphNode_ncbeta",
+      "targetHandle": "series"
+    },
+    "FluctuationLFO_1:value-$editor:FastTimeSeriesGraphNode_nclfo:series": {
+      "source": "FluctuationLFO_1",
+      "sourceHandle": "value",
+      "target": "$editor:FastTimeSeriesGraphNode_nclfo",
+      "targetHandle": "series"
+    },
+    "FlowToMusic_1:pad_amp-$editor:FastTimeSeriesGraphNode_ncpad:series": {
+      "source": "FlowToMusic_1",
+      "sourceHandle": "pad_amp",
+      "target": "$editor:FastTimeSeriesGraphNode_ncpad",
+      "targetHandle": "series"
+    },
+    "$output:audio-$editor:PluginViewNode_nclevel:frames": {
+      "source": "$output:audio",
+      "sourceHandle": null,
+      "target": "$editor:PluginViewNode_nclevel",
+      "targetHandle": "frames"
+    }
+  }
+}

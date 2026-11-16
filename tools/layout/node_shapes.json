@@ -1,0 +1,509 @@
+{
+ "nagare_core": {
+  "OpticalFlowFarneback_1": {
+   "type": "OpticalFlowFarneback",
+   "inputs": [
+    "frame"
+   ],
+   "outputs": [
+    "flow"
+   ],
+   "props": []
+  },
+  "MotionGrid_1": {
+   "type": "MotionGrid",
+   "inputs": [
+    "flow"
+   ],
+   "outputs": [
+    "energy",
+    "onsets",
+    "mean_energy",
+    "vectors",
+    "direction",
+    "speed",
+    "coherence"
+   ],
+   "props": []
+  },
+  "BlobCounter_1": {
+   "type": "BlobCounter",
+   "inputs": [
+    "frame"
+   ],
+   "outputs": [
+    "count",
+    "boxes",
+    "mask"
+   ],
+   "props": []
+  },
+  "FluctuationAnalyzer_1": {
+   "type": "FluctuationAnalyzer",
+   "inputs": [
+    "signal"
+   ],
+   "outputs": [
+    "beta",
+    "dominant",
+    "freqs",
+    "psd",
+    "fill"
+   ],
+   "props": []
+  },
+  "AudioClock_1": {
+   "type": "AudioClock",
+   "inputs": [
+    "start",
+    "demand",
+    "stop"
+   ],
+   "outputs": [
+    "time",
+    "primed"
+   ],
+   "props": []
+  },
+  "FluctuationLFO_1": {
+   "type": "FluctuationLFO",
+   "inputs": [
+    "time",
+    "beta"
+   ],
+   "outputs": [
+    "value"
+   ],
+   "props": []
+  },
+  "ScenePreset_1": {
+   "type": "ScenePreset",
+   "inputs": [
+    "ai_json"
+   ],
+   "outputs": [
+    "scene",
+    "root_hz",
+    "scale",
+    "voice",
+    "noise_color",
+    "reverb_mix",
+    "energy_gain"
+   ],
+   "props": [
+    "@scene",
+    "@follow_ai"
+   ]
+  },
+  "FlowToMusic_1": {
+   "type": "FlowToMusic",
+   "inputs": [
+    "mean_energy",
+    "speed",
+    "direction",
+    "coherence",
+    "beta",
+    "lfo",
+    "count"
+   ],
+   "outputs": [
+    "pad_freq0",
+    "pad_freq1",
+    "pad_freq2",
+    "pad_amp",
+    "pad_cutoff",
+    "noise_amp",
+    "noise_cutoff",
+    "noise_pan",
+    "density",
+    "summary"
+   ],
+   "props": [
+    "@root_hz",
+    "@energy_gain"
+   ]
+  },
+  "ScaleQuantizer_1": {
+   "type": "ScaleQuantizer",
+   "inputs": [
+    "onsets",
+    "energy",
+    "density"
+   ],
+   "outputs": [
+    "notes"
+   ],
+   "props": [
+    "@scale",
+    "@root_hz"
+   ]
+  },
+  "SceneChangeDetector_1": {
+   "type": "SceneChangeDetector",
+   "inputs": [
+    "features",
+    "force"
+   ],
+   "outputs": [
+    "trigger",
+    "change"
+   ],
+   "props": []
+  },
+  "Oscillator_1": {
+   "type": "Oscillator",
+   "inputs": [
+    "time",
+    "frequency",
+    "amplitude"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "Oscillator_2": {
+   "type": "Oscillator",
+   "inputs": [
+    "time",
+    "frequency",
+    "amplitude"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "Oscillator_3": {
+   "type": "Oscillator",
+   "inputs": [
+    "time",
+    "frequency",
+    "amplitude"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "Mixer_1": {
+   "type": "Mixer",
+   "inputs": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "ModFilter_1": {
+   "type": "ModFilter",
+   "inputs": [
+    "frames",
+    "cutoff",
+    "q"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "Panner_1": {
+   "type": "Panner",
+   "inputs": [
+    "frames",
+    "pan"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "Noise_1": {
+   "type": "Noise",
+   "inputs": [
+    "time",
+    "amplitude"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": [
+    "@color"
+   ]
+  },
+  "ModFilter_2": {
+   "type": "ModFilter",
+   "inputs": [
+    "frames",
+    "cutoff",
+    "q"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "Panner_2": {
+   "type": "Panner",
+   "inputs": [
+    "frames",
+    "pan"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "PolyVoice_1": {
+   "type": "PolyVoice",
+   "inputs": [
+    "time",
+    "notes"
+   ],
+   "outputs": [
+    "frames",
+    "active"
+   ],
+   "props": [
+    "@voice"
+   ]
+  },
+  "Mixer_2": {
+   "type": "Mixer",
+   "inputs": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "Reverb_1": {
+   "type": "Reverb",
+   "inputs": [
+    "frames",
+    "mix"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  },
+  "SoftClip_1": {
+   "type": "SoftClip",
+   "inputs": [
+    "frames"
+   ],
+   "outputs": [
+    "frames"
+   ],
+   "props": []
+  }
+ },
+ "app": {
+  "StringValue_1": {
+   "type": "StringValue",
+   "inputs": [
+    "dispatch"
+   ],
+   "outputs": [
+    "value"
+   ],
+   "props": [
+    "@default",
+    "@dispatch_on_init"
+   ]
+  },
+  "Clock_1": {
+   "type": "Clock",
+   "inputs": [
+    "enabled",
+    "reset"
+   ],
+   "outputs": [
+    "times"
+   ],
+   "props": [
+    "@fs",
+    "@pack_size"
+   ]
+  },
+  "RealNumberValue_1": {
+   "type": "RealNumberValue",
+   "inputs": [
+    "dispatch"
+   ],
+   "outputs": [
+    "value"
+   ],
+   "props": [
+    "@value_type",
+    "@default",
+    "@dispatch_on_init"
+   ]
+  },
+  "VideoFileCapture_1": {
+   "type": "VideoFileCapture",
+   "inputs": [
+    "load",
+    "readout_count",
+    "seek"
+   ],
+   "outputs": [
+    "status",
+    "frame",
+    "video_info",
+    "eof",
+    "position"
+   ],
+   "props": []
+  },
+  "CameraCapture_1": {
+   "type": "CameraCapture",
+   "inputs": [],
+   "outputs": [
+    "frame",
+    "status",
+    "fps"
+   ],
+   "props": [
+    "@enabled"
+   ]
+  },
+  "ValuesGate_1": {
+   "type": "ValuesGate",
+   "inputs": [
+    "index",
+    "in_0",
+    "in_1"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "props": [
+    "@value_type_list",
+    "@input_count"
+   ]
+  },
+  "Resize_1": {
+   "type": "Resize",
+   "inputs": [
+    "src"
+   ],
+   "outputs": [
+    "dst"
+   ],
+   "props": []
+  },
+  "CvtColor_1": {
+   "type": "CvtColor",
+   "inputs": [
+    "src"
+   ],
+   "outputs": [
+    "dst"
+   ],
+   "props": []
+  },
+  "Resize_2": {
+   "type": "Resize",
+   "inputs": [
+    "src"
+   ],
+   "outputs": [
+    "dst"
+   ],
+   "props": []
+  },
+  "Imencode_1": {
+   "type": "Imencode",
+   "inputs": [
+    "image"
+   ],
+   "outputs": [
+    "buf"
+   ],
+   "props": []
+  },
+  "GraphProxy_1": {
+   "type": "GraphProxy",
+   "inputs": [
+    "ai_json",
+    "demand",
+    "scene",
+    "frame",
+    "start"
+   ],
+   "outputs": [
+    "freqs",
+    "speed",
+    "energy",
+    "direction",
+    "summary",
+    "dominant",
+    "psd",
+    "audio",
+    "trigger",
+    "scene",
+    "beta",
+    "vectors",
+    "primed",
+    "mean_energy",
+    "notes",
+    "count",
+    "onsets",
+    "coherence"
+   ],
+   "props": []
+  },
+  "AudioDevicePlayStream_1": {
+   "type": "AudioDevicePlayStream",
+   "inputs": [
+    "frames",
+    "play",
+    "stop"
+   ],
+   "outputs": [
+    "buffer_low",
+    "state",
+    "last_error"
+   ],
+   "props": [
+    "@sample_rate",
+    "@channels",
+    "@device_id",
+    "@buffer_duration",
+    "@buffer_low_threshold",
+    "@stream_latency"
+   ]
+  },
+  "LLMInterpret_1": {
+   "type": "LLMInterpret",
+   "inputs": [
+    "features",
+    "context",
+    "image",
+    "trigger"
+   ],
+   "outputs": [
+    "text",
+    "json",
+    "busy",
+    "error",
+    "usage",
+    "out_scene",
+    "out_mood",
+    "out_caption"
+   ],
+   "props": [
+    "@prompt",
+    "@send_images"
+   ]
+  }
+ }
+}

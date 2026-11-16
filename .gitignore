@@ -1,0 +1,18 @@
+# Environment values (API keys): never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Video footage: stock clips are not redistributed with the workspace
+flows/default.vnf/graphs/app.vng/data/footage/
+flows/default.vnf/graphs/app.vng/data/footage.zip
+
+# Per-machine request counters of genai-nodes
+flows/default.vnf/graphs/*/data/genai-nodes-usage.json
+
+# Portability test environment
+tools/portability/.venv/
+tools/portability/uv.lock

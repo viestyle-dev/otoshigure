@@ -1,0 +1,12 @@
+[submodule "nonoha-engine"]
+	path = nonoha-engine
+	url = https://github.com/viestyle-dev/nonoha-engine.git
+[submodule "plugins/audio-nodes"]
+	path = plugins/audio-nodes
+	url = https://github.com/viestyle-dev/audio-nodes.git
+[submodule "plugins/cv-nodes"]
+	path = plugins/cv-nodes
+	url = https://github.com/viestyle-dev/cv-nodes.git
+[submodule "plugins/genai-nodes"]
+	path = plugins/genai-nodes
+	url = https://github.com/viestyle-dev/genai-nodes.git

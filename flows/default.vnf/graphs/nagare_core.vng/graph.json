@@ -1,0 +1,572 @@
+{
+  "properties": {},
+  "nodes": {
+    "OpticalFlowFarneback_1": {
+      "type": "OpticalFlowFarneback",
+      "properties": {
+        "downscale": 2,
+        "winsize": 13
+      }
+    },
+    "MotionGrid_1": {
+      "type": "MotionGrid",
+      "properties": {
+        "rows": 6,
+        "cols": 8,
+        "onset_threshold": 0.8,
+        "smoothing": 0.4
+      }
+    },
+    "BlobCounter_1": {
+      "type": "BlobCounter",
+      "properties": {
+        "min_area": 0.003
+      }
+    },
+    "FluctuationAnalyzer_1": {
+      "type": "FluctuationAnalyzer",
+      "properties": {
+        "rate": 15.0,
+        "window": 512,
+        "hop": 15
+      }
+    },
+    "AudioClock_1": {
+      "type": "AudioClock",
+      "properties": {
+        "sample_rate": 44100,
+        "block_size": 2205,
+        "prefill_blocks": 6,
+        "blocks_per_demand": 2
+      }
+    },
+    "FluctuationLFO_1": {
+      "type": "FluctuationLFO",
+      "properties": {
+        "sample_rate": 44100,
+        "depth": 1.0
+      }
+    },
+    "ScenePreset_1": {
+      "type": "ScenePreset",
+      "properties": {
+        "scene": "river",
+        "follow_ai": true
+      }
+    },
+    "FlowToMusic_1": {
+      "type": "FlowToMusic",
+      "properties": {
+        "root_hz": 174.61,
+        "energy_gain": 0.8,
+        "energy_ref": 2.0,
+        "count_ref": 8.0,
+        "pad_intervals": "0,7,16",
+        "breath": 0.3
+      }
+    },
+    "ScaleQuantizer_1": {
+      "type": "ScaleQuantizer",
+      "properties": {
+        "scale": "major_pentatonic",
+        "root_hz": 174.61,
+        "octaves": 2,
+        "max_notes": 2,
+        "velocity_ref": 3.0,
+        "seed": 0
+      }
+    },
+    "SceneChangeDetector_1": {
+      "type": "SceneChangeDetector",
+      "properties": {
+        "cooldown": 45.0,
+        "warmup": 8.0
+      }
+    },
+    "Oscillator_1": {
+      "type": "Oscillator",
+      "properties": {
+        "waveform": "saw",
+        "amplitude": 0.0,
+        "sample_rate": 44100,
+        "glide": 0.3
+      }
+    },
+    "Oscillator_2": {
+      "type": "Oscillator",
+      "properties": {
+        "waveform": "saw",
+        "amplitude": 0.0,
+        "sample_rate": 44100,
+        "glide": 0.3
+      }
+    },
+    "Oscillator_3": {
+      "type": "Oscillator",
+      "properties": {
+        "waveform": "triangle",
+        "amplitude": 0.0,
+        "sample_rate": 44100,
+        "glide": 0.3
+      }
+    },
+    "Mixer_1": {
+      "type": "Mixer",
+      "properties": {
+        "inputs": 3,
+        "channels": 1
+      }
+    },
+    "ModFilter_1": {
+      "type": "ModFilter",
+      "properties": {
+        "mode": "lowpass",
+        "cutoff": 800.0,
+        "q": 0.9,
+        "glide": 0.3,
+        "sample_rate": 44100
+      }
+    },
+    "Panner_1": {
+      "type": "Panner",
+      "properties": {
+        "pan": 0.0,
+        "sample_rate": 44100
+      }
+    },
+    "Noise_1": {
+      "type": "Noise",
+      "properties": {
+        "color": "brown",
+        "amplitude": 0.0,
+        "glide": 0.3,
+        "seed": 0,
+        "sample_rate": 44100
+      }
+    },
+    "ModFilter_2": {
+      "type": "ModFilter",
+      "properties": {
+        "mode": "bandpass",
+        "cutoff": 1200.0,
+        "q": 0.8,
+        "glide": 0.3,
+        "sample_rate": 44100
+      }
+    },
+    "Panner_2": {
+      "type": "Panner",
+      "properties": {
+        "pan": 0.0,
+        "glide": 0.5,
+        "sample_rate": 44100
+      }
+    },
+    "PolyVoice_1": {
+      "type": "PolyVoice",
+      "properties": {
+        "voice": "pluck",
+        "decay": 2.5,
+        "brightness": 0.6,
+        "gain": 0.18,
+        "max_voices": 12,
+        "sample_rate": 44100
+      }
+    },
+    "Mixer_2": {
+      "type": "Mixer",
+      "properties": {
+        "inputs": 3,
+        "channels": 2
+      }
+    },
+    "Reverb_1": {
+      "type": "Reverb",
+      "properties": {
+        "room_size": 0.85,
+        "damping": 0.45,
+        "mix": 0.4,
+        "sample_rate": 44100
+      }
+    },
+    "SoftClip_1": {
+      "type": "SoftClip",
+      "properties": {
+        "drive": 1.0,
+        "channels": 2
+      }
+    }
+  },
+  "inputs": {
+    "frame": {
+      "types": [
+        "u8[180x320]"
+      ]
+    },
+    "start": {
+      "types": [
+        "bool"
+      ]
+    },
+    "demand": {
+      "types": [
+        "bool"
+      ]
+    },
+    "scene": {
+      "types": [
+        "str"
+      ]
+    },
+    "ai_json": {
+      "types": [
+        "str"
+      ]
+    }
+  },
+  "outputs": {
+    "audio": {
+      "types": [
+        "f32[2]"
+      ]
+    },
+    "primed": {
+      "types": [
+        "bool"
+      ]
+    },
+    "trigger": {
+      "types": [
+        "bool"
+      ]
+    },
+    "summary": {
+      "types": [
+        "f32[7]"
+      ]
+    },
+    "scene": {
+      "types": [
+        "str"
+      ]
+    },
+    "energy": {
+      "types": [
+        "f32[6x8]"
+      ]
+    },
+    "onsets": {
+      "types": [
+        "bool[6x8]"
+      ]
+    },
+    "vectors": {
+      "types": [
+        "f32[6x8x2]"
+      ]
+    },
+    "count": {
+      "types": [
+        "i32"
+      ]
+    },
+    "beta": {
+      "types": [
+        "f32"
+      ]
+    },
+    "freqs": {
+      "types": [
+        "f32[?]"
+      ]
+    },
+    "psd": {
+      "types": [
+        "f32[?]"
+      ]
+    },
+    "notes": {
+      "types": [
+        "f32[?x3]"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": ".frame",
+      "target": "OpticalFlowFarneback_1.frame"
+    },
+    {
+      "source": ".frame",
+      "target": "BlobCounter_1.frame"
+    },
+    {
+      "source": "OpticalFlowFarneback_1.flow",
+      "target": "MotionGrid_1.flow"
+    },
+    {
+      "source": "MotionGrid_1.mean_energy",
+      "target": "FluctuationAnalyzer_1.signal"
+    },
+    {
+      "source": ".start",
+      "target": "AudioClock_1.start"
+    },
+    {
+      "source": ".demand",
+      "target": "AudioClock_1.demand"
+    },
+    {
+      "source": "AudioClock_1.time",
+      "target": "FluctuationLFO_1.time"
+    },
+    {
+      "source": "FluctuationAnalyzer_1.beta",
+      "target": "FluctuationLFO_1.beta"
+    },
+    {
+      "source": ".scene",
+      "target": "ScenePreset_1.@scene"
+    },
+    {
+      "source": ".ai_json",
+      "target": "ScenePreset_1.ai_json"
+    },
+    {
+      "source": "ScenePreset_1.root_hz",
+      "target": "FlowToMusic_1.@root_hz"
+    },
+    {
+      "source": "ScenePreset_1.energy_gain",
+      "target": "FlowToMusic_1.@energy_gain"
+    },
+    {
+      "source": "ScenePreset_1.root_hz",
+      "target": "ScaleQuantizer_1.@root_hz"
+    },
+    {
+      "source": "ScenePreset_1.scale",
+      "target": "ScaleQuantizer_1.@scale"
+    },
+    {
+      "source": "ScenePreset_1.voice",
+      "target": "PolyVoice_1.@voice"
+    },
+    {
+      "source": "ScenePreset_1.noise_color",
+      "target": "Noise_1.@color"
+    },
+    {
+      "source": "ScenePreset_1.reverb_mix",
+      "target": "Reverb_1.mix"
+    },
+    {
+      "source": "MotionGrid_1.speed",
+      "target": "FlowToMusic_1.speed"
+    },
+    {
+      "source": "MotionGrid_1.direction",
+      "target": "FlowToMusic_1.direction"
+    },
+    {
+      "source": "MotionGrid_1.coherence",
+      "target": "FlowToMusic_1.coherence"
+    },
+    {
+      "source": "BlobCounter_1.count",
+      "target": "FlowToMusic_1.count"
+    },
+    {
+      "source": "FluctuationAnalyzer_1.beta",
+      "target": "FlowToMusic_1.beta"
+    },
+    {
+      "source": "FluctuationLFO_1.value",
+      "target": "FlowToMusic_1.lfo"
+    },
+    {
+      "source": "MotionGrid_1.mean_energy",
+      "target": "FlowToMusic_1.mean_energy"
+    },
+    {
+      "source": "MotionGrid_1.energy",
+      "target": "ScaleQuantizer_1.energy"
+    },
+    {
+      "source": "FlowToMusic_1.density",
+      "target": "ScaleQuantizer_1.density"
+    },
+    {
+      "source": "MotionGrid_1.onsets",
+      "target": "ScaleQuantizer_1.onsets"
+    },
+    {
+      "source": "FlowToMusic_1.summary",
+      "target": "SceneChangeDetector_1.features"
+    },
+    {
+      "source": "AudioClock_1.time",
+      "target": "Oscillator_1.time"
+    },
+    {
+      "source": "AudioClock_1.time",
+      "target": "Oscillator_2.time"
+    },
+    {
+      "source": "AudioClock_1.time",
+      "target": "Oscillator_3.time"
+    },
+    {
+      "source": "FlowToMusic_1.pad_freq0",
+      "target": "Oscillator_1.frequency"
+    },
+    {
+      "source": "FlowToMusic_1.pad_freq1",
+      "target": "Oscillator_2.frequency"
+    },
+    {
+      "source": "FlowToMusic_1.pad_freq2",
+      "target": "Oscillator_3.frequency"
+    },
+    {
+      "source": "FlowToMusic_1.pad_amp",
+      "target": "Oscillator_1.amplitude"
+    },
+    {
+      "source": "FlowToMusic_1.pad_amp",
+      "target": "Oscillator_2.amplitude"
+    },
+    {
+      "source": "FlowToMusic_1.pad_amp",
+      "target": "Oscillator_3.amplitude"
+    },
+    {
+      "source": "Oscillator_1.frames",
+      "target": "Mixer_1.in0"
+    },
+    {
+      "source": "Oscillator_2.frames",
+      "target": "Mixer_1.in1"
+    },
+    {
+      "source": "Oscillator_3.frames",
+      "target": "Mixer_1.in2"
+    },
+    {
+      "source": "Mixer_1.frames",
+      "target": "ModFilter_1.frames"
+    },
+    {
+      "source": "FlowToMusic_1.pad_cutoff",
+      "target": "ModFilter_1.cutoff"
+    },
+    {
+      "source": "ModFilter_1.frames",
+      "target": "Panner_1.frames"
+    },
+    {
+      "source": "AudioClock_1.time",
+      "target": "Noise_1.time"
+    },
+    {
+      "source": "FlowToMusic_1.noise_amp",
+      "target": "Noise_1.amplitude"
+    },
+    {
+      "source": "Noise_1.frames",
+      "target": "ModFilter_2.frames"
+    },
+    {
+      "source": "FlowToMusic_1.noise_cutoff",
+      "target": "ModFilter_2.cutoff"
+    },
+    {
+      "source": "ModFilter_2.frames",
+      "target": "Panner_2.frames"
+    },
+    {
+      "source": "FlowToMusic_1.noise_pan",
+      "target": "Panner_2.pan"
+    },
+    {
+      "source": "AudioClock_1.time",
+      "target": "PolyVoice_1.time"
+    },
+    {
+      "source": "ScaleQuantizer_1.notes",
+      "target": "PolyVoice_1.notes"
+    },
+    {
+      "source": "Panner_1.frames",
+      "target": "Mixer_2.in0"
+    },
+    {
+      "source": "Panner_2.frames",
+      "target": "Mixer_2.in1"
+    },
+    {
+      "source": "PolyVoice_1.frames",
+      "target": "Mixer_2.in2"
+    },
+    {
+      "source": "Mixer_2.frames",
+      "target": "Reverb_1.frames"
+    },
+    {
+      "source": "Reverb_1.frames",
+      "target": "SoftClip_1.frames"
+    },
+    {
+      "source": "SoftClip_1.frames",
+      "target": ".audio"
+    },
+    {
+      "source": "AudioClock_1.primed",
+      "target": ".primed"
+    },
+    {
+      "source": "SceneChangeDetector_1.trigger",
+      "target": ".trigger"
+    },
+    {
+      "source": "FlowToMusic_1.summary",
+      "target": ".summary"
+    },
+    {
+      "source": "ScenePreset_1.scene",
+      "target": ".scene"
+    },
+    {
+      "source": "MotionGrid_1.energy",
+      "target": ".energy"
+    },
+    {
+      "source": "MotionGrid_1.onsets",
+      "target": ".onsets"
+    },
+    {
+      "source": "MotionGrid_1.vectors",
+      "target": ".vectors"
+    },
+    {
+      "source": "BlobCounter_1.count",
+      "target": ".count"
+    },
+    {
+      "source": "FluctuationAnalyzer_1.beta",
+      "target": ".beta"
+    },
+    {
+      "source": "FluctuationAnalyzer_1.freqs",
+      "target": ".freqs"
+    },
+    {
+      "source": "FluctuationAnalyzer_1.psd",
+      "target": ".psd"
+    },
+    {
+      "source": "ScaleQuantizer_1.notes",
+      "target": ".notes"
+    }
+  ]
+}

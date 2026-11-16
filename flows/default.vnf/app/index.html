@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ながれ — nagare</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --panel: rgba(16, 20, 28, 0.72);
+      --line: rgba(160, 190, 220, 0.16);
+      --text: #e2e6ee;
+      --muted: #8f99a8;
+      --accent: #7fd1c7;
+      --warn: #ffb870;
+      --error: #ff8a80;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      overflow: hidden;
+    }
+    #stage { position: fixed; inset: 0; }
+    .overlay { position: fixed; z-index: 2; }
+    header { top: 20px; left: 24px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+    header h1 { font-size: 1.6rem; font-weight: 300; letter-spacing: 0.4em; }
+    header .sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+    .chips { display: flex; gap: 8px; margin-top: 4px; }
+    .chip { font-size: 0.75rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+    .chip.on { color: var(--accent); border-color: rgba(127, 209, 199, 0.4); }
+    #preview { top: 20px; right: 24px; width: min(28vw, 320px); aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    #preview canvas { width: 100%; height: 100%; display: block; }
+    #preview .label { position: absolute; left: 8px; bottom: 6px; font-size: 0.7rem; color: var(--muted); }
+    #loglog { left: 24px; bottom: 96px; width: min(30vw, 340px); height: 200px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+    #caption { left: 50%; bottom: 104px; transform: translateX(-50%); max-width: min(60vw, 720px); text-align: center; font-size: 1.15rem; font-weight: 300; line-height: 1.6; letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); transition: opacity 1.2s ease; }
+    #caption.fade { opacity: 0; }
+    #caption .busy { display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; vertical-align: middle; }
+    @keyframes pulse { 50% { opacity: 0.2; } }
+    nav { left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(10px); }
+    nav button, nav select { font: inherit; font-size: 0.85rem; color: var(--text); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    nav button:hover, nav select:hover { border-color: rgba(127, 209, 199, 0.5); }
+    nav button.primary { background: rgba(127, 209, 199, 0.16); border-color: rgba(127, 209, 199, 0.5); }
+    nav .seg { display: flex; }
+    nav .seg button { border-radius: 0; }
+    nav .seg button:first-child { border-radius: 8px 0 0 8px; }
+    nav .seg button:last-child { border-radius: 0 8px 8px 0; }
+    nav .seg button.active { color: var(--accent); background: rgba(127, 209, 199, 0.12); }
+    nav label { display: flex; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--muted); }
+    .divider { width: 1px; height: 22px; background: var(--line); }
+    #status { right: 24px; bottom: 30px; font-size: 0.72rem; color: var(--muted); text-align: right; line-height: 1.6; }
+    #status .error { color: var(--error); }
+    #status .warn { color: var(--warn); }
+    #fallback { inset: 0; display: none; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
+    #status a { color: var(--accent); cursor: pointer; text-decoration: underline; }
+    dialog#envDialog { margin: auto; width: min(520px, calc(100vw - 32px)); padding: 20px 22px; border-radius: 14px; border: 1px solid var(--line); background: rgba(16, 20, 28, 0.96); color: var(--text); }
+    dialog#envDialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+    #envDialog h2 { font-size: 1rem; font-weight: 500; margin-bottom: 6px; }
+    #envDialog .muted { color: var(--muted); font-size: 0.78rem; line-height: 1.5; margin-bottom: 14px; }
+    #envDialog .item { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    #envDialog .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    #envDialog .name { font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    #envDialog .row { display: flex; gap: 8px; }
+    #envDialog input { flex: 1; font: inherit; font-size: 0.85rem; color: var(--text); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+    #envDialog button { font: inherit; font-size: 0.82rem; color: var(--text); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    #envDialog button.primary { background: rgba(127, 209, 199, 0.16); border-color: rgba(127, 209, 199, 0.5); }
+    #envDialog a { color: var(--accent); font-size: 0.78rem; }
+    #envDialog .reason { color: var(--muted); font-size: 0.78rem; font-style: italic; }
+    #envDialog .actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+    @media (max-width: 720px) {
+      #loglog, #preview { display: none; }
+      nav { flex-wrap: wrap; justify-content: center; width: calc(100vw - 32px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="fallback" class="overlay"></div>
+
+  <header class="overlay">
+    <h1>ながれ</h1>
+    <div class="sub">everyday and natural flows, played as music</div>
+    <div class="chips">
+      <span class="chip" id="sceneChip">scene —</span>
+      <span class="chip" id="moodChip">mood —</span>
+      <span class="chip" id="countChip">objects —</span>
+    </div>
+  </header>
+
+  <figure id="preview" class="overlay">
+    <canvas id="previewCanvas"></canvas>
+    <figcaption class="label" id="previewLabel">video</figcaption>
+  </figure>
+
+  <div id="loglog" class="overlay" title="fluctuation of the motion: log-log spectrum and its 1/f^beta fit"></div>
+
+  <div id="caption" class="overlay"></div>
+
+  <nav class="overlay" aria-label="controls">
+    <button id="startBtn" class="primary">Start</button>
+    <button id="stopBtn">Stop</button>
+    <span class="divider"></span>
+    <span class="seg" role="group" aria-label="source">
+      <button id="srcVideo" class="active">Video</button>
+      <button id="srcCamera">Camera</button>
+    </span>
+    <select id="clipSelect" aria-label="video clip" title="Video clips in app.vng/data/footage (refreshes when opened)">
+      <option value="">clip…</option>
+    </select>
+    <select id="sceneSelect" aria-label="scene" title="AI can change the scene after it interprets the view">
+      <option value="forest">forest</option>
+      <option value="river">river</option>
+      <option value="crosswalk">crosswalk</option>
+      <option value="traffic">traffic</option>
+    </select>
+    <span class="divider"></span>
+    <button id="interpretBtn" title="Ask the AI to interpret the current view now">Interpret</button>
+    <label title="Send preview images to the cloud LLM (off for the camera unless you turn it on)">
+      <input type="checkbox" id="sendImages" checked> images to AI
+    </label>
+    <button id="keysBtn" title="API key for the AI (kept on this machine, never in the graph)" hidden>AI key</button>
+  </nav>
+
+  <div id="status" class="overlay"></div>
+
+  <dialog id="envDialog">
+    <h2>AI key</h2>
+    <p class="muted" id="envIntro">The AI is optional; without a key the music keeps playing.
+      The key is kept on this machine, never in the graph, and is not shown again after saving.</p>
+    <div id="envItems"></div>
+    <div class="actions"><button id="envClose">Close</button></div>
+  </dialog>
+
+  <script src="nonoha-client.iife.js"></script>
+  <script>
+    const N = NonohaClient
+    const host = window.location.hostname || 'localhost'
+    const port = window.location.port || '8000'
+    const gateway = `${host}:${port}`
+    const app = new N.GraphClient(gateway, 'app')
+    const core = new N.GraphClient(gateway, 'nagare_core')
+    const $ = id => document.getElementById(id)
+    const state = { player: '—', aiError: '', aiBusy: false, connected: false, envSupported: false }
+
+    // --- sending inputs ---------------------------------------------------------------
+    const send = (portName, value) => {
+      let values
+      if (typeof value === 'boolean') {
+        values = [{ dataType: N.PortDataType.Bool, shape: [1], array: new Uint8Array([value ? 1 : 0]) }]
+      } else if (typeof value === 'number') {
+        values = [{ dataType: N.PortDataType.Int8, shape: [1], array: new Int8Array([value]) }]
+      } else {
+        values = [{ dataType: N.PortDataType.String, shape: [1], array: [String(value)] }]
+      }
+      app.dispatchInput({ portName, values })
+    }
+
+    $('startBtn').onclick = () => {
+      // Stop turns the camera off with the video clock: apply the chosen source again.
+      const camera = $('srcCamera').classList.contains('active')
+      send('camera', camera)
+      send('source', camera ? 1 : 0)
+      send('start', true)
+    }
+    $('stopBtn').onclick = () => send('stop', true)
+    $('interpretBtn').onclick = () => send('interpret', true)
+    $('sceneSelect').onchange = e => send('scene', e.target.value)
+    $('sendImages').onchange = e => send('send_images', e.target.checked)
+
+    // The clip VideoFileCapture_1 plays (its file_path property, kept in the graph: the last one chosen).
+    let currentClip = ''
+    const clipName = path => path.slice(path.lastIndexOf('/') + 1)
+    const setSource = camera => {
+      $('srcVideo').classList.toggle('active', !camera)
+      $('srcCamera').classList.toggle('active', camera)
+      $('previewLabel').textContent = camera ? 'camera' : `video · ${clipName(currentClip)}`
+      send('camera', camera)
+      send('source', camera ? 1 : 0)
+      // A live camera may show people: stop sending its images to the cloud
+      // unless the user turns it back on.
+      if (camera && $('sendImages').checked) {
+        $('sendImages').checked = false
+        send('send_images', false)
+      }
+    }
+    $('srcVideo').onclick = () => setSource(false)
+    $('srcCamera').onclick = () => setSource(true)
+
+    // --- video clips: files in app.vng/data/footage --------------------------------------------
+    const VIDEO_EXT = /\.(mp4|mov|m4v|avi|mkv|webm)$/i
+    const footage = N.graphDataClient(gateway, 'app')
+    const refreshClips = () =>
+      footage.fetchPath('footage')
+        .then(listing => {
+          const select = $('clipSelect')
+          const files = listing.type === 'directory'
+            ? listing.entries.filter(e => e.type === 'file' && VIDEO_EXT.test(e.name)).map(e => e.name).sort()
+            : []
+          select.replaceChildren(...files.map(name => {
+            const option = document.createElement('option')
+            option.value = `footage/${name}`
+            option.textContent = name
+            return option
+          }))
+          if (files.length === 0) select.append(new Option('no clips in data/footage', ''))
+          select.value = currentClip
+        })
+        .catch(() => {})
+    const showClip = () => {
+      if (!$('srcCamera').classList.contains('active')) $('previewLabel').textContent = `video · ${clipName(currentClip)}`
+      $('clipSelect').value = currentClip
+    }
+    $('clipSelect').onfocus = refreshClips
+    $('clipSelect').onchange = e => {
+      if (!e.target.value) return
+      currentClip = e.target.value
+      send('video', currentClip) // VideoFileCapture_1.@file_path (path relative to app.vng/data; saved in the graph)
+      setSource(false)
+    }
+    fetch(`${window.location.protocol}//${gateway}/node-flow/graphs/app/nodes/VideoFileCapture_1/properties`)
+      .then(r => (r.ok ? r.json() : {}))
+      .then(props => { currentClip = String(props.file_path || '') })
+      .catch(() => {})
+      .finally(() => refreshClips().then(showClip))
+
+    // --- app outputs -------------------------------------------------------------------------
+    const previewCanvas = $('previewCanvas')
+    const previewCtx = previewCanvas.getContext('2d')
+    let decoding = false
+    let pendingJpeg = null
+    const showJpeg = bytes => {
+      if (decoding) { pendingJpeg = bytes; return }
+      decoding = true
+      createImageBitmap(new Blob([bytes], { type: 'image/jpeg' }))
+        .then(bitmap => {
+          if (previewCanvas.width !== bitmap.width) { previewCanvas.width = bitmap.width; previewCanvas.height = bitmap.height }
+          previewCtx.drawImage(bitmap, 0, 0)
+          bitmap.close()
+        })
+        .catch(() => {})
+        .finally(() => {
+          decoding = false
+          if (pendingJpeg) { const next = pendingJpeg; pendingJpeg = null; showJpeg(next) }
+        })
+    }
+
+    const text = value => (value && value.array && value.array.length ? String(value.array[value.array.length - 1]) : '')
+    let captionTimer = null
+    const showCaption = caption => {
+      const el = $('caption')
+      el.classList.add('fade')
+      clearTimeout(captionTimer)
+      captionTimer = setTimeout(() => {
+        el.textContent = caption
+        if (state.aiBusy) el.insertAdjacentHTML('beforeend', '<span class="busy"></span>')
+        el.classList.remove('fade')
+      }, 600)
+    }
+    const renderStatus = () => {
+      const parts = [`player: ${state.player}`]
+      if (!state.connected) parts.unshift('<span class="warn">connecting…</span>')
+      if (state.aiError) parts.push(`<span class="error">AI: ${state.aiError.replace(/</g, '&lt;')}</span>`)
+      if (state.envSupported && /is not set/.test(state.aiError)) parts.push('<a id="setKeyLink">set the AI key (optional)</a>')
+      $('status').innerHTML = parts.join('<br>')
+      const link = $('setKeyLink')
+      if (link) link.onclick = openEnvDialog
+    }
+
+    app.addOutputCallback(output => {
+      if (!state.connected) { state.connected = true; renderStatus() }
+      const value = output.values[0]
+      switch (output.portName) {
+        case 'preview_jpeg': {
+          const n = value.shape.length > 1 ? value.shape[1] : value.array.length
+          const offset = (value.shape[0] - 1) * n
+          // Copy: the client reuses message buffers.
+          showJpeg(value.array.slice(offset, offset + n))
+          break
+        }
+        case 'caption': showCaption(text(value)); break
+        case 'mood': $('moodChip').textContent = `mood ${text(value) || '—'}`; break
+        case 'ai_scene': break // the scene chip follows the core's scene output
+        case 'ai_error': state.aiError = text(value); renderStatus(); break
+        case 'ai_busy': state.aiBusy = value.array[value.array.length - 1] === 1; break
+        case 'player_state': state.player = text(value) || '—'; renderStatus(); break
+      }
+    })
+    app.addClosedCallback(() => { state.connected = false; renderStatus() })
+
+    core.addOutputCallback(output => {
+      const value = output.values[0]
+      if (output.portName === 'scene') {
+        const scene = text(value)
+        $('sceneChip').textContent = `scene ${scene}`
+        $('sceneChip').classList.add('on')
+        if ([...$('sceneSelect').options].some(o => o.value === scene)) $('sceneSelect').value = scene
+      } else if (output.portName === 'count') {
+        $('countChip').textContent = `objects ${value.array[value.array.length - 1]}`
+      }
+    })
+
+    app.connect()
+    core.connect()
+    renderStatus()
+
+    // --- AI key: the engine's environment values (write-only) --------------------------
+    const envItem = item => {
+      const box = document.createElement('div')
+      box.className = 'item'
+      const head = document.createElement('div')
+      head.className = 'head'
+      const name = document.createElement('span')
+      name.className = 'name'
+      name.textContent = item.name
+      const chip = document.createElement('span')
+      chip.className = item.set ? 'chip on' : 'chip'
+      chip.textContent = item.set ? (item.source === 'os' ? 'set (OS)' : 'set') : 'not set'
+      head.append(name, chip)
+      box.append(head)
+      if (item.url) {
+        const a = document.createElement('a')
+        a.href = item.url
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+        a.textContent = 'Get a key'
+        box.append(a)
+      }
+      if (!item.writable) {
+        const reason = document.createElement('span')
+        reason.className = 'reason'
+        reason.textContent = item.reason || 'Cannot be changed here'
+        box.append(reason)
+        return box
+      }
+      const row = document.createElement('div')
+      row.className = 'row'
+      const input = document.createElement('input')
+      input.type = 'password'
+      input.autocomplete = 'off'
+      input.placeholder = item.set ? 'Enter a new key to replace it' : 'Paste the key'
+      const save = document.createElement('button')
+      save.className = 'primary'
+      save.textContent = 'Save'
+      const store = async value => {
+        save.disabled = true
+        try {
+          renderEnvItems(value === null ? await N.clearEnv(gateway, item.name) : await N.setEnv(gateway, item.name, value))
+          state.aiError = ''
+          renderStatus()
+        } catch (error) {
+          alertEnv(`${item.name}: ${error.message || error}`)
+          save.disabled = false
+        }
+      }
+      save.onclick = () => input.value && store(input.value)
+      input.onkeydown = e => { if (e.key === 'Enter' && input.value) store(input.value) }
+      row.append(input, save)
+      if (item.set && item.source === 'file') {
+        const remove = document.createElement('button')
+        remove.textContent = 'Remove'
+        remove.onclick = () => store(null)
+        row.append(remove)
+      }
+      box.append(row)
+      return box
+    }
+    const alertEnv = message => {
+      const note = document.createElement('p')
+      note.className = 'reason'
+      note.textContent = message
+      $('envItems').prepend(note)
+    }
+    const renderEnvItems = status => {
+      const items = status.items.filter(i => i.declared_by.length > 0)
+      $('envItems').replaceChildren(...(items.length ? items.map(envItem) : [Object.assign(document.createElement('p'),
+        { className: 'muted', textContent: 'No node in this app uses a key.' })]))
+      if (status.file && !status.writable) alertEnv('The settings file on this machine is read-only.')
+    }
+    const openEnvDialog = () => {
+      N.fetchEnvStatus(gateway).then(renderEnvItems).catch(error => alertEnv(String(error.message || error)))
+      $('envDialog').showModal()
+    }
+    $('keysBtn').onclick = openEnvDialog
+    $('envClose').onclick = () => { $('envDialog').close(); $('envItems').replaceChildren() }
+    N.fetchEngineCapabilities(gateway)
+      .then(caps => {
+        state.envSupported = Boolean(caps && caps.env_settings)
+        $('keysBtn').hidden = !state.envSupported
+        renderStatus()
+      })
+      .catch(() => {})
+
+    // --- views from the user-nodes plugin (same modules as the editor shows) -------------------
+    const fallback = message => { $('fallback').style.display = 'flex'; $('fallback').textContent = message }
+    N.fetchPlugins(gateway)
+      .then(plugins => {
+        const plugin = plugins.find(p => p.id === 'user_nodes')
+        const base = plugin && N.pluginViewsBase(gateway, plugin)
+        if (!base) throw new Error('user-nodes views are not available (plugin static files missing)')
+        const rev = plugin.rev ? `?rev=${plugin.rev}` : ''
+        const common = { engineGatewayUrl: gateway, graphName: 'nagare_core', graphClient: core, theme: N.defaultViewTheme(true),
+          onError: error => console.error('[view]', error) }
+        return Promise.all([
+          N.mountView(`${base}nagare-stage.js${rev}`, $('stage'), {
+            ...common,
+            bindings: { energy: 'energy', onsets: 'onsets', vectors: 'vectors', count: 'count', scene: 'scene' },
+          }),
+          N.mountView(`${base}fluctuation-loglog.js${rev}`, $('loglog'), {
+            ...common,
+            bindings: { freqs: 'freqs', psd: 'psd', beta: 'beta' },
+          }),
+        ])
+      })
+      .catch(error => fallback(String(error.message || error)))
+  </script>
+</body>
+</html>

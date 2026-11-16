@@ -1,0 +1,706 @@
+{
+  "nodes": {
+    "Clock_1": {
+      "type": "BasicEngineNode",
+      "x": 224,
+      "y": 186
+    },
+    "RealNumberValue_1": {
+      "type": "BasicEngineNode",
+      "x": 568,
+      "y": 266
+    },
+    "VideoFileCapture_1": {
+      "type": "BasicEngineNode",
+      "x": 912,
+      "y": 308
+    },
+    "CameraCapture_1": {
+      "type": "BasicEngineNode",
+      "x": 224,
+      "y": 438
+    },
+    "ValuesGate_1": {
+      "type": "BasicEngineNode",
+      "x": 1256,
+      "y": 386
+    },
+    "Resize_1": {
+      "type": "BasicEngineNode",
+      "x": 1600,
+      "y": 225
+    },
+    "CvtColor_1": {
+      "type": "BasicEngineNode",
+      "x": 1944,
+      "y": 226
+    },
+    "Resize_2": {
+      "type": "BasicEngineNode",
+      "x": 1600,
+      "y": 551
+    },
+    "Imencode_1": {
+      "type": "BasicEngineNode",
+      "x": 1944,
+      "y": 552
+    },
+    "GraphProxy_1": {
+      "type": "BasicEngineNode",
+      "x": 2288,
+      "y": 125
+    },
+    "AudioDevicePlayStream_1": {
+      "type": "BasicEngineNode",
+      "x": 2632,
+      "y": 174
+    },
+    "LLMInterpret_1": {
+      "type": "BasicEngineNode",
+      "x": 2632,
+      "y": 397
+    },
+    "$input:video": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 364
+    },
+    "$input:start": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 168
+    },
+    "$input:camera": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 429
+    },
+    "$input:source": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 527
+    },
+    "$input:scene": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 266
+    },
+    "$input:stop": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 70
+    },
+    "$input:interpret": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 625
+    },
+    "$input:send_images": {
+      "type": "BasicPortNode",
+      "x": 40,
+      "y": 723
+    },
+    "$output:preview_jpeg": {
+      "type": "BasicPortNode",
+      "x": 2288,
+      "y": 618
+    },
+    "$output:player_state": {
+      "type": "BasicPortNode",
+      "x": 2976,
+      "y": 209
+    },
+    "$output:caption": {
+      "type": "BasicPortNode",
+      "x": 2976,
+      "y": 307
+    },
+    "$output:ai_scene": {
+      "type": "BasicPortNode",
+      "x": 2976,
+      "y": 405
+    },
+    "$output:mood": {
+      "type": "BasicPortNode",
+      "x": 2976,
+      "y": 503
+    },
+    "$output:ai_error": {
+      "type": "BasicPortNode",
+      "x": 2976,
+      "y": 601
+    },
+    "$output:ai_busy": {
+      "type": "BasicPortNode",
+      "x": 2976,
+      "y": 699
+    },
+    "$wp:$input:video_out_1": {
+      "type": "WaypointNode",
+      "x": 324,
+      "y": 289
+    },
+    "$wp:$input:video_out_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 357
+    },
+    "$wp:CameraCapture_1_frame_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 458
+    },
+    "$wp:CameraCapture_1_frame_3": {
+      "type": "WaypointNode",
+      "x": 1012,
+      "y": 458
+    },
+    "$wp:$input:source_out_1": {
+      "type": "WaypointNode",
+      "x": 324,
+      "y": 592
+    },
+    "$wp:$input:source_out_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 484
+    },
+    "$wp:$input:source_out_3": {
+      "type": "WaypointNode",
+      "x": 1012,
+      "y": 484
+    },
+    "$wp:$input:start_out_1": {
+      "type": "WaypointNode",
+      "x": 470,
+      "y": 126
+    },
+    "$wp:$input:start_out_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 165
+    },
+    "$wp:$input:start_out_3": {
+      "type": "WaypointNode",
+      "x": 1012,
+      "y": 165
+    },
+    "$wp:$input:start_out_4": {
+      "type": "WaypointNode",
+      "x": 1356,
+      "y": 165
+    },
+    "$wp:$input:start_out_5": {
+      "type": "WaypointNode",
+      "x": 1700,
+      "y": 165
+    },
+    "$wp:$input:start_out_6": {
+      "type": "WaypointNode",
+      "x": 2044,
+      "y": 166
+    },
+    "$wp:$input:scene_out_1": {
+      "type": "WaypointNode",
+      "x": 470,
+      "y": 152
+    },
+    "$wp:$input:scene_out_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 191
+    },
+    "$wp:$input:scene_out_3": {
+      "type": "WaypointNode",
+      "x": 1012,
+      "y": 191
+    },
+    "$wp:$input:scene_out_4": {
+      "type": "WaypointNode",
+      "x": 1356,
+      "y": 191
+    },
+    "$wp:$input:scene_out_5": {
+      "type": "WaypointNode",
+      "x": 1700,
+      "y": 191
+    },
+    "$wp:$input:scene_out_6": {
+      "type": "WaypointNode",
+      "x": 2044,
+      "y": 192
+    },
+    "$wp:$input:stop_out_1": {
+      "type": "WaypointNode",
+      "x": 470,
+      "y": 91
+    },
+    "$wp:$input:stop_out_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 91
+    },
+    "$wp:$input:stop_out_3": {
+      "type": "WaypointNode",
+      "x": 1012,
+      "y": 91
+    },
+    "$wp:$input:stop_out_4": {
+      "type": "WaypointNode",
+      "x": 1356,
+      "y": 91
+    },
+    "$wp:$input:stop_out_5": {
+      "type": "WaypointNode",
+      "x": 1700,
+      "y": 91
+    },
+    "$wp:$input:stop_out_6": {
+      "type": "WaypointNode",
+      "x": 2044,
+      "y": 91
+    },
+    "$wp:$input:stop_out_7": {
+      "type": "WaypointNode",
+      "x": 2388,
+      "y": 91
+    },
+    "$wp:Imencode_1_buf_7": {
+      "type": "WaypointNode",
+      "x": 2388,
+      "y": 532
+    },
+    "$wp:$input:interpret_out_1": {
+      "type": "WaypointNode",
+      "x": 324,
+      "y": 618
+    },
+    "$wp:$input:interpret_out_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 517
+    },
+    "$wp:$input:interpret_out_3": {
+      "type": "WaypointNode",
+      "x": 1012,
+      "y": 517
+    },
+    "$wp:$input:interpret_out_4": {
+      "type": "WaypointNode",
+      "x": 1356,
+      "y": 517
+    },
+    "$wp:$input:interpret_out_5": {
+      "type": "WaypointNode",
+      "x": 1700,
+      "y": 517
+    },
+    "$wp:$input:interpret_out_6": {
+      "type": "WaypointNode",
+      "x": 2044,
+      "y": 518
+    },
+    "$wp:$input:interpret_out_7": {
+      "type": "WaypointNode",
+      "x": 2388,
+      "y": 558
+    },
+    "$wp:$input:send_images_out_1": {
+      "type": "WaypointNode",
+      "x": 324,
+      "y": 644
+    },
+    "$wp:$input:send_images_out_2": {
+      "type": "WaypointNode",
+      "x": 668,
+      "y": 623
+    },
+    "$wp:$input:send_images_out_3": {
+      "type": "WaypointNode",
+      "x": 1012,
+      "y": 623
+    },
+    "$wp:$input:send_images_out_4": {
+      "type": "WaypointNode",
+      "x": 1356,
+      "y": 623
+    },
+    "$wp:$input:send_images_out_5": {
+      "type": "WaypointNode",
+      "x": 1700,
+      "y": 623
+    },
+    "$wp:$input:send_images_out_6": {
+      "type": "WaypointNode",
+      "x": 2044,
+      "y": 623
+    },
+    "$wp:$input:send_images_out_7": {
+      "type": "WaypointNode",
+      "x": 2388,
+      "y": 584
+    },
+    "$wp:back_AudioDevicePlayStream_1_buffer_low_0": {
+      "type": "WaypointNode",
+      "x": 2874,
+      "y": 815
+    },
+    "$wp:back_AudioDevicePlayStream_1_buffer_low_1": {
+      "type": "WaypointNode",
+      "x": 2246,
+      "y": 815
+    },
+    "$wp:back_LLMInterpret_1_json_0": {
+      "type": "WaypointNode",
+      "x": 2874,
+      "y": 839
+    },
+    "$wp:back_LLMInterpret_1_json_1": {
+      "type": "WaypointNode",
+      "x": 2246,
+      "y": 839
+    },
+    "$graph": {
+      "x": 20,
+      "y": 20,
+      "width": 3160,
+      "height": 935
+    },
+    "$editor:ImageDisplayNode_appprev": {
+      "type": "ImageDisplayNode",
+      "x": 3260,
+      "y": 40,
+      "label": "preview",
+      "width": 400,
+      "height": 300,
+      "data": {
+        "decodeFormat": "auto",
+        "colorOrder": "rgb"
+      }
+    },
+    "$editor:ValuesLogDisplayNode_appcaption": {
+      "type": "ValuesLogDisplayNode",
+      "x": 3700,
+      "y": 40,
+      "label": "caption",
+      "width": 320,
+      "height": 150,
+      "data": {
+        "maxEntries": 50
+      }
+    },
+    "$editor:ValuesLogDisplayNode_appaiscene": {
+      "type": "ValuesLogDisplayNode",
+      "x": 3700,
+      "y": 220,
+      "label": "ai scene",
+      "width": 320,
+      "height": 150,
+      "data": {
+        "maxEntries": 50
+      }
+    },
+    "$editor:ValuesLogDisplayNode_appmood": {
+      "type": "ValuesLogDisplayNode",
+      "x": 3700,
+      "y": 400,
+      "label": "mood",
+      "width": 320,
+      "height": 150,
+      "data": {
+        "maxEntries": 50
+      }
+    },
+    "$editor:ValuesLogDisplayNode_appaierror": {
+      "type": "ValuesLogDisplayNode",
+      "x": 3700,
+      "y": 580,
+      "label": "ai error",
+      "width": 320,
+      "height": 150,
+      "data": {
+        "maxEntries": 50
+      }
+    },
+    "$editor:ValuesListDisplayNode_appstate": {
+      "type": "ValuesListDisplayNode",
+      "x": 3260,
+      "y": 380,
+      "label": "player state",
+      "width": 200,
+      "height": 110
+    },
+    "$editor:TriggerNode_appstop": {
+      "type": "TriggerNode",
+      "x": -220,
+      "y": 70,
+      "label": "stop",
+      "data": {
+        "boolValue": true
+      }
+    },
+    "$editor:TriggerNode_appstart": {
+      "type": "TriggerNode",
+      "x": -220,
+      "y": 220,
+      "label": "start",
+      "data": {
+        "boolValue": true
+      }
+    },
+    "$editor:StringInputNode_appscene": {
+      "type": "StringInputNode",
+      "x": -220,
+      "y": 370,
+      "label": "scene",
+      "data": {
+        "inputValue": "forest"
+      }
+    },
+    "$editor:StringInputNode_appvideo": {
+      "type": "StringInputNode",
+      "x": -220,
+      "y": 520,
+      "label": "video",
+      "data": {
+        "inputValue": "footage/test_sway.mp4"
+      }
+    },
+    "$editor:NumberInputNode_appsource": {
+      "type": "NumberInputNode",
+      "x": -220,
+      "y": 670,
+      "label": "source",
+      "data": {
+        "inputValue": "0",
+        "inputValueType": 1
+      }
+    },
+    "$editor:TriggerNode_appinterpret": {
+      "type": "TriggerNode",
+      "x": -220,
+      "y": 820,
+      "label": "interpret",
+      "data": {
+        "boolValue": true
+      }
+    },
+    "LogicalNot_1": {
+      "type": "BasicEngineNode",
+      "x": 224,
+      "y": 40
+    },
+    "RealNumberValue_2": {
+      "type": "BasicEngineNode",
+      "x": 912,
+      "y": 680
+    }
+  },
+  "editor_edges": {
+    "CameraCapture_1:frame-ValuesGate_1:in_1": {
+      "source": "CameraCapture_1",
+      "sourceHandle": "frame",
+      "target": "ValuesGate_1",
+      "targetHandle": "in_1",
+      "waypoints": [
+        "$wp:CameraCapture_1_frame_2",
+        "$wp:CameraCapture_1_frame_3"
+      ]
+    },
+    "$input:source-ValuesGate_1:index": {
+      "source": "$input:source",
+      "sourceHandle": null,
+      "target": "ValuesGate_1",
+      "targetHandle": "index",
+      "waypoints": [
+        "$wp:$input:source_out_1",
+        "$wp:$input:source_out_2",
+        "$wp:$input:source_out_3"
+      ]
+    },
+    "$input:start-GraphProxy_1:start": {
+      "source": "$input:start",
+      "sourceHandle": null,
+      "target": "GraphProxy_1",
+      "targetHandle": "start",
+      "waypoints": [
+        "$wp:$input:start_out_1",
+        "$wp:$input:start_out_2",
+        "$wp:$input:start_out_3",
+        "$wp:$input:start_out_4",
+        "$wp:$input:start_out_5",
+        "$wp:$input:start_out_6"
+      ]
+    },
+    "$input:scene-GraphProxy_1:scene": {
+      "source": "$input:scene",
+      "sourceHandle": null,
+      "target": "GraphProxy_1",
+      "targetHandle": "scene",
+      "waypoints": [
+        "$wp:$input:scene_out_1",
+        "$wp:$input:scene_out_2",
+        "$wp:$input:scene_out_3",
+        "$wp:$input:scene_out_4",
+        "$wp:$input:scene_out_5",
+        "$wp:$input:scene_out_6"
+      ]
+    },
+    "$input:stop-AudioDevicePlayStream_1:stop": {
+      "source": "$input:stop",
+      "sourceHandle": null,
+      "target": "AudioDevicePlayStream_1",
+      "targetHandle": "stop",
+      "waypoints": [
+        "$wp:$input:stop_out_1",
+        "$wp:$input:stop_out_2",
+        "$wp:$input:stop_out_3",
+        "$wp:$input:stop_out_4",
+        "$wp:$input:stop_out_5",
+        "$wp:$input:stop_out_6",
+        "$wp:$input:stop_out_7"
+      ]
+    },
+    "Imencode_1:buf-LLMInterpret_1:image": {
+      "source": "Imencode_1",
+      "sourceHandle": "buf",
+      "target": "LLMInterpret_1",
+      "targetHandle": "image",
+      "waypoints": [
+        "$wp:Imencode_1_buf_7"
+      ]
+    },
+    "$input:interpret-LLMInterpret_1:trigger": {
+      "source": "$input:interpret",
+      "sourceHandle": null,
+      "target": "LLMInterpret_1",
+      "targetHandle": "trigger",
+      "waypoints": [
+        "$wp:$input:interpret_out_1",
+        "$wp:$input:interpret_out_2",
+        "$wp:$input:interpret_out_3",
+        "$wp:$input:interpret_out_4",
+        "$wp:$input:interpret_out_5",
+        "$wp:$input:interpret_out_6",
+        "$wp:$input:interpret_out_7"
+      ]
+    },
+    "$input:send_images-LLMInterpret_1:@send_images": {
+      "source": "$input:send_images",
+      "sourceHandle": null,
+      "target": "LLMInterpret_1",
+      "targetHandle": "@send_images",
+      "waypoints": [
+        "$wp:$input:send_images_out_1",
+        "$wp:$input:send_images_out_2",
+        "$wp:$input:send_images_out_3",
+        "$wp:$input:send_images_out_4",
+        "$wp:$input:send_images_out_5",
+        "$wp:$input:send_images_out_6",
+        "$wp:$input:send_images_out_7"
+      ]
+    },
+    "AudioDevicePlayStream_1:buffer_low-GraphProxy_1:demand": {
+      "source": "AudioDevicePlayStream_1",
+      "sourceHandle": "buffer_low",
+      "target": "GraphProxy_1",
+      "targetHandle": "demand",
+      "waypoints": [
+        "$wp:back_AudioDevicePlayStream_1_buffer_low_0",
+        "$wp:back_AudioDevicePlayStream_1_buffer_low_1"
+      ]
+    },
+    "LLMInterpret_1:json-GraphProxy_1:ai_json": {
+      "source": "LLMInterpret_1",
+      "sourceHandle": "json",
+      "target": "GraphProxy_1",
+      "targetHandle": "ai_json",
+      "waypoints": [
+        "$wp:back_LLMInterpret_1_json_0",
+        "$wp:back_LLMInterpret_1_json_1"
+      ]
+    },
+    "$output:preview_jpeg-$editor:ImageDisplayNode_appprev:image": {
+      "source": "$output:preview_jpeg",
+      "sourceHandle": null,
+      "target": "$editor:ImageDisplayNode_appprev",
+      "targetHandle": "image"
+    },
+    "$output:caption-$editor:ValuesLogDisplayNode_appcaption:values": {
+      "source": "$output:caption",
+      "sourceHandle": null,
+      "target": "$editor:ValuesLogDisplayNode_appcaption",
+      "targetHandle": "values"
+    },
+    "$output:ai_scene-$editor:ValuesLogDisplayNode_appaiscene:values": {
+      "source": "$output:ai_scene",
+      "sourceHandle": null,
+      "target": "$editor:ValuesLogDisplayNode_appaiscene",
+      "targetHandle": "values"
+    },
+    "$output:mood-$editor:ValuesLogDisplayNode_appmood:values": {
+      "source": "$output:mood",
+      "sourceHandle": null,
+      "target": "$editor:ValuesLogDisplayNode_appmood",
+      "targetHandle": "values"
+    },
+    "$output:ai_error-$editor:ValuesLogDisplayNode_appaierror:values": {
+      "source": "$output:ai_error",
+      "sourceHandle": null,
+      "target": "$editor:ValuesLogDisplayNode_appaierror",
+      "targetHandle": "values"
+    },
+    "$output:player_state-$editor:ValuesListDisplayNode_appstate:values": {
+      "source": "$output:player_state",
+      "sourceHandle": null,
+      "target": "$editor:ValuesListDisplayNode_appstate",
+      "targetHandle": "values"
+    },
+    "$editor:TriggerNode_appstop:trigger-$input:stop": {
+      "source": "$editor:TriggerNode_appstop",
+      "sourceHandle": "trigger",
+      "target": "$input:stop",
+      "targetHandle": null
+    },
+    "$editor:TriggerNode_appstart:trigger-$input:start": {
+      "source": "$editor:TriggerNode_appstart",
+      "sourceHandle": "trigger",
+      "target": "$input:start",
+      "targetHandle": null
+    },
+    "$editor:StringInputNode_appscene:value-$input:scene": {
+      "source": "$editor:StringInputNode_appscene",
+      "sourceHandle": "value",
+      "target": "$input:scene",
+      "targetHandle": null
+    },
+    "$editor:StringInputNode_appvideo:value-$input:video": {
+      "source": "$editor:StringInputNode_appvideo",
+      "sourceHandle": "value",
+      "target": "$input:video",
+      "targetHandle": null
+    },
+    "$editor:NumberInputNode_appsource:value-$input:source": {
+      "source": "$editor:NumberInputNode_appsource",
+      "sourceHandle": "value",
+      "target": "$input:source",
+      "targetHandle": null
+    },
+    "$editor:TriggerNode_appinterpret:trigger-$input:interpret": {
+      "source": "$editor:TriggerNode_appinterpret",
+      "sourceHandle": "trigger",
+      "target": "$input:interpret",
+      "targetHandle": null
+    },
+    "$input:video-VideoFileCapture_1:@file_path": {
+      "source": "$input:video",
+      "sourceHandle": null,
+      "target": "VideoFileCapture_1",
+      "targetHandle": "@file_path",
+      "waypoints": [
+        "$wp:$input:video_out_1",
+        "$wp:$input:video_out_2"
+      ]
+    }
+  }
+}

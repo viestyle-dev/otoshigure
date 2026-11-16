@@ -1,0 +1,22 @@
+[project]
+name = "nagare-portability"
+version = "0.1.0"
+description = "Checks that the Nagare core graph runs with portable nodes only, on the embedded runtime's Python (3.13)."
+requires-python = "==3.13.*"
+dependencies = [
+    # Same pins as the embedded runtime.
+    "numpy==2.4.6",
+    "scipy>=1.17",
+    "opencv-python==5.0.0.93",
+    "nonoha-core",
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+nonoha-core = { path = "../../nonoha-engine/packages/nonoha-core" }
+
+[tool.pytest.ini_options]
+testpaths = ["."]

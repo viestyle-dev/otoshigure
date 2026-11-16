@@ -1,0 +1,20 @@
+{
+  "plugins": [
+    {
+      "enabled": true,
+      "name": "audio-nodes"
+    },
+    {
+      "enabled": true,
+      "name": "cv-nodes"
+    },
+    {
+      "enabled": true,
+      "name": "user-nodes"
+    },
+    {
+      "enabled": true,
+      "name": "genai-nodes"
+    }
+  ]
+}

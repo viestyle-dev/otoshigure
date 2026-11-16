@@ -1,0 +1,344 @@
+{
+  "properties": {},
+  "nodes": {
+    "Clock_1": {
+      "type": "Clock",
+      "properties": {
+        "fs": 15.0,
+        "pack_size": 1
+      }
+    },
+    "RealNumberValue_1": {
+      "type": "RealNumberValue",
+      "properties": {
+        "value_type": "i32",
+        "default": 1,
+        "dispatch_on_init": false
+      }
+    },
+    "VideoFileCapture_1": {
+      "type": "VideoFileCapture",
+      "properties": {
+        "file_path": "footage/test_sway.mp4",
+        "width": 640,
+        "height": 360,
+        "loop": true
+      }
+    },
+    "CameraCapture_1": {
+      "type": "CameraCapture",
+      "properties": {
+        "camera_index": 0,
+        "width": 640,
+        "height": 360,
+        "fps": 15.0,
+        "enabled": false
+      }
+    },
+    "ValuesGate_1": {
+      "type": "ValuesGate",
+      "properties": {
+        "value_type_list": "u8[360x640x3]",
+        "input_count": 2
+      }
+    },
+    "Resize_1": {
+      "type": "Resize",
+      "properties": {
+        "width": 320,
+        "height": 180,
+        "channels": 3
+      }
+    },
+    "CvtColor_1": {
+      "type": "CvtColor",
+      "properties": {
+        "code": "BGR2GRAY",
+        "width": 320,
+        "height": 180
+      }
+    },
+    "Resize_2": {
+      "type": "Resize",
+      "properties": {
+        "width": 480,
+        "height": 270,
+        "channels": 3,
+        "interpolation": "linear"
+      }
+    },
+    "Imencode_1": {
+      "type": "Imencode",
+      "properties": {
+        "format": "jpg",
+        "quality": 70
+      }
+    },
+    "GraphProxy_1": {
+      "type": "GraphProxy",
+      "properties": {
+        "graph_name": "nagare_core"
+      }
+    },
+    "AudioDevicePlayStream_1": {
+      "type": "AudioDevicePlayStream",
+      "properties": {
+        "sample_rate": 44100,
+        "channels": 2,
+        "buffer_duration": 1.0,
+        "buffer_low_threshold": 0.12,
+        "stream_latency": "low"
+      }
+    },
+    "LLMInterpret_1": {
+      "type": "LLMInterpret",
+      "properties": {
+        "provider": "gemini",
+        "prompt": "You are the conductor of a generative music installation that turns everyday and natural flows into sound. Look at the camera frame and the motion measurements, then choose the closest scene (forest, river, crosswalk or traffic), describe the mood in two or three words, and write one short, poetic caption in Japanese (at most 30 characters) about how the scene is flowing now. Do not make health or medical claims.",
+        "labels": "motion_energy,flow_speed,flow_direction_rad,flow_coherence,moving_objects,fluctuation_beta,energy_0to1",
+        "schema": "{\"type\": \"object\", \"properties\": {\"scene\": {\"type\": \"string\", \"enum\": [\"forest\", \"river\", \"crosswalk\", \"traffic\"]}, \"mood\": {\"type\": \"string\"}, \"caption\": {\"type\": \"string\"}}, \"required\": [\"scene\", \"mood\", \"caption\"]}",
+        "send_images": true,
+        "min_interval_s": 20.0,
+        "max_requests_per_day": 100,
+        "max_tokens": 512
+      }
+    },
+    "LogicalNot_1": {
+      "type": "LogicalNot",
+      "properties": {}
+    },
+    "RealNumberValue_2": {
+      "type": "RealNumberValue",
+      "properties": {
+        "value_type": "i8",
+        "default": 0,
+        "dispatch_on_init": true
+      }
+    }
+  },
+  "inputs": {
+    "start": {
+      "types": [
+        "bool"
+      ]
+    },
+    "stop": {
+      "types": [
+        "bool"
+      ]
+    },
+    "source": {
+      "types": [
+        "i8"
+      ]
+    },
+    "camera": {
+      "types": [
+        "bool"
+      ]
+    },
+    "scene": {
+      "types": [
+        "str"
+      ]
+    },
+    "interpret": {
+      "types": [
+        "bool"
+      ]
+    },
+    "send_images": {
+      "types": [
+        "bool"
+      ]
+    },
+    "video": {
+      "types": [
+        "str"
+      ]
+    }
+  },
+  "outputs": {
+    "preview_jpeg": {
+      "types": [
+        "u8[?]"
+      ]
+    },
+    "caption": {
+      "types": [
+        "str"
+      ]
+    },
+    "ai_scene": {
+      "types": [
+        "str"
+      ]
+    },
+    "mood": {
+      "types": [
+        "str"
+      ]
+    },
+    "ai_error": {
+      "types": [
+        "str"
+      ]
+    },
+    "ai_busy": {
+      "types": [
+        "bool"
+      ]
+    },
+    "player_state": {
+      "types": [
+        "str"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "source": ".video",
+      "target": "VideoFileCapture_1.@file_path"
+    },
+    {
+      "source": ".start",
+      "target": "Clock_1.enabled"
+    },
+    {
+      "source": "Clock_1.times",
+      "target": "RealNumberValue_1.dispatch"
+    },
+    {
+      "source": "RealNumberValue_1.value",
+      "target": "VideoFileCapture_1.readout_count"
+    },
+    {
+      "source": ".camera",
+      "target": "CameraCapture_1.@enabled"
+    },
+    {
+      "source": "VideoFileCapture_1.frame",
+      "target": "ValuesGate_1.in_0"
+    },
+    {
+      "source": "CameraCapture_1.frame",
+      "target": "ValuesGate_1.in_1"
+    },
+    {
+      "source": ".source",
+      "target": "ValuesGate_1.index"
+    },
+    {
+      "source": "ValuesGate_1.out",
+      "target": "Resize_1.src"
+    },
+    {
+      "source": "Resize_1.dst",
+      "target": "CvtColor_1.src"
+    },
+    {
+      "source": "CvtColor_1.dst",
+      "target": "GraphProxy_1.frame"
+    },
+    {
+      "source": "ValuesGate_1.out",
+      "target": "Resize_2.src"
+    },
+    {
+      "source": "Resize_2.dst",
+      "target": "Imencode_1.image"
+    },
+    {
+      "source": "Imencode_1.buf",
+      "target": ".preview_jpeg"
+    },
+    {
+      "source": ".start",
+      "target": "GraphProxy_1.start"
+    },
+    {
+      "source": ".scene",
+      "target": "GraphProxy_1.scene"
+    },
+    {
+      "source": "GraphProxy_1.audio",
+      "target": "AudioDevicePlayStream_1.frames"
+    },
+    {
+      "source": "GraphProxy_1.primed",
+      "target": "AudioDevicePlayStream_1.play"
+    },
+    {
+      "source": "AudioDevicePlayStream_1.buffer_low",
+      "target": "GraphProxy_1.demand"
+    },
+    {
+      "source": ".stop",
+      "target": "AudioDevicePlayStream_1.stop"
+    },
+    {
+      "source": "AudioDevicePlayStream_1.state",
+      "target": ".player_state"
+    },
+    {
+      "source": "GraphProxy_1.summary",
+      "target": "LLMInterpret_1.features"
+    },
+    {
+      "source": "Imencode_1.buf",
+      "target": "LLMInterpret_1.image"
+    },
+    {
+      "source": "GraphProxy_1.trigger",
+      "target": "LLMInterpret_1.trigger"
+    },
+    {
+      "source": ".interpret",
+      "target": "LLMInterpret_1.trigger"
+    },
+    {
+      "source": ".send_images",
+      "target": "LLMInterpret_1.@send_images"
+    },
+    {
+      "source": "LLMInterpret_1.json",
+      "target": "GraphProxy_1.ai_json"
+    },
+    {
+      "source": "LLMInterpret_1.out_caption",
+      "target": ".caption"
+    },
+    {
+      "source": "LLMInterpret_1.out_scene",
+      "target": ".ai_scene"
+    },
+    {
+      "source": "LLMInterpret_1.out_mood",
+      "target": ".mood"
+    },
+    {
+      "source": "LLMInterpret_1.error",
+      "target": ".ai_error"
+    },
+    {
+      "source": "LLMInterpret_1.busy",
+      "target": ".ai_busy"
+    },
+    {
+      "source": ".stop",
+      "target": "LogicalNot_1.in"
+    },
+    {
+      "source": "LogicalNot_1.out",
+      "target": "Clock_1.enabled"
+    },
+    {
+      "source": "LogicalNot_1.out",
+      "target": "CameraCapture_1.@enabled"
+    },
+    {
+      "source": "RealNumberValue_2.value",
+      "target": "ValuesGate_1.index"
+    }
+  ]
+}
