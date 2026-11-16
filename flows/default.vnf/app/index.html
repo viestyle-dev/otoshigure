@@ -23,24 +23,33 @@
       font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
       overflow: hidden;
     }
-    #stage { position: fixed; inset: 0; }
+    /* The picture and the stage share one 16:9 box covering the window (the analysis
+       sees the same framing), so the stage's cells sit on the motion they show. */
+    #frame { position: fixed; left: 50%; top: 50%; width: max(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+    /* Dimmed by its own brightness (adaptPicture): a bright waterfall a lot, a night street hardly. */
+    #picture { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: brightness(0.6) saturate(0.85); transition: opacity 0.6s ease, filter 1.5s ease; }
+    #stage { position: absolute; inset: 0; }
+    body.no-picture #picture { opacity: 0; }
+    /* Darker bands where the text sits, so it reads on any picture. */
+    #scrim { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(7, 9, 13, 0.6), rgba(7, 9, 13, 0) 24%),
+                  linear-gradient(to top, rgba(7, 9, 13, 0.75), rgba(7, 9, 13, 0) 32%); }
     .overlay { position: fixed; z-index: 2; }
     header { top: 20px; left: 24px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
-    header h1 { font-size: 1.6rem; font-weight: 300; letter-spacing: 0.4em; }
-    header .sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+    header h1 { font-size: 1.6rem; font-weight: 300; letter-spacing: 0.4em; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7); }
+    header .sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
     .chips { display: flex; gap: 8px; margin-top: 4px; }
-    .chip { font-size: 0.75rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); }
+    .chip { font-size: 0.75rem; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); white-space: nowrap; }
     .chip.on { color: var(--accent); border-color: rgba(127, 209, 199, 0.4); }
-    #preview { top: 20px; right: 24px; width: min(28vw, 320px); aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
-    #preview canvas { width: 100%; height: 100%; display: block; }
-    #preview .label { position: absolute; left: 8px; bottom: 6px; font-size: 0.7rem; color: var(--muted); }
-    #loglog { left: 24px; bottom: 96px; width: min(30vw, 340px); height: 200px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+    #loglog { left: 24px; bottom: 96px; width: min(30vw, 340px); height: 200px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(8px); }
     #caption { left: 50%; bottom: 104px; transform: translateX(-50%); max-width: min(60vw, 720px); text-align: center; font-size: 1.15rem; font-weight: 300; line-height: 1.6; letter-spacing: 0.04em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); transition: opacity 1.2s ease; }
     #caption.fade { opacity: 0; }
     #caption .busy { display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; vertical-align: middle; }
     @keyframes pulse { 50% { opacity: 0.2; } }
     nav { left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(10px); }
-    nav button, nav select { font: inherit; font-size: 0.85rem; color: var(--text); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    nav button, nav select { font: inherit; font-size: 0.85rem; color: var(--text); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+    nav select#clipSelect { max-width: 240px; text-overflow: ellipsis; }
+    nav button[aria-pressed="true"] { color: var(--accent); background: rgba(127, 209, 199, 0.12); }
     nav button:hover, nav select:hover { border-color: rgba(127, 209, 199, 0.5); }
     nav button.primary { background: rgba(127, 209, 199, 0.16); border-color: rgba(127, 209, 199, 0.5); }
     nav .seg { display: flex; }
@@ -48,9 +57,9 @@
     nav .seg button:first-child { border-radius: 8px 0 0 8px; }
     nav .seg button:last-child { border-radius: 0 8px 8px 0; }
     nav .seg button.active { color: var(--accent); background: rgba(127, 209, 199, 0.12); }
-    nav label { display: flex; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--muted); }
+    nav label { display: flex; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
     .divider { width: 1px; height: 22px; background: var(--line); }
-    #status { right: 24px; bottom: 30px; font-size: 0.72rem; color: var(--muted); text-align: right; line-height: 1.6; }
+    #status { right: 24px; bottom: 30px; font-size: 0.72rem; color: var(--muted); text-align: right; line-height: 1.6; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
     #status .error { color: var(--error); }
     #status .warn { color: var(--warn); }
     #fallback { inset: 0; display: none; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
@@ -70,13 +79,17 @@
     #envDialog .reason { color: var(--muted); font-size: 0.78rem; font-style: italic; }
     #envDialog .actions { display: flex; justify-content: flex-end; margin-top: 6px; }
     @media (max-width: 720px) {
-      #loglog, #preview { display: none; }
+      #loglog { display: none; }
       nav { flex-wrap: wrap; justify-content: center; width: calc(100vw - 32px); }
     }
   </style>
 </head>
 <body>
-  <div id="stage"></div>
+  <div id="frame">
+    <canvas id="picture"></canvas>
+    <div id="stage"></div>
+  </div>
+  <div id="scrim"></div>
   <div id="fallback" class="overlay"></div>
 
   <header class="overlay">
@@ -88,11 +101,6 @@
       <span class="chip" id="countChip">objects —</span>
     </div>
   </header>
-
-  <figure id="preview" class="overlay">
-    <canvas id="previewCanvas"></canvas>
-    <figcaption class="label" id="previewLabel">video</figcaption>
-  </figure>
 
   <div id="loglog" class="overlay" title="fluctuation of the motion: log-log spectrum and its 1/f^beta fit"></div>
 
@@ -106,6 +114,7 @@
       <button id="srcVideo" class="active">Video</button>
       <button id="srcCamera">Camera</button>
     </span>
+    <button id="pictureBtn" aria-pressed="true" title="Show the video or camera picture under the visuals">Picture</button>
     <select id="clipSelect" aria-label="video clip" title="Video clips in app.vng/data/footage (refreshes when opened)">
       <option value="">clip…</option>
     </select>
@@ -171,11 +180,9 @@
 
     // The clip VideoFileCapture_1 plays (its file_path property, kept in the graph: the last one chosen).
     let currentClip = ''
-    const clipName = path => path.slice(path.lastIndexOf('/') + 1)
     const setSource = camera => {
       $('srcVideo').classList.toggle('active', !camera)
       $('srcCamera').classList.toggle('active', camera)
-      $('previewLabel').textContent = camera ? 'camera' : `video · ${clipName(currentClip)}`
       send('camera', camera)
       send('source', camera ? 1 : 0)
       // A live camera may show people: stop sending its images to the cloud
@@ -208,10 +215,7 @@
           select.value = currentClip
         })
         .catch(() => {})
-    const showClip = () => {
-      if (!$('srcCamera').classList.contains('active')) $('previewLabel').textContent = `video · ${clipName(currentClip)}`
-      $('clipSelect').value = currentClip
-    }
+    const showClip = () => { $('clipSelect').value = currentClip }
     $('clipSelect').onfocus = refreshClips
     $('clipSelect').onchange = e => {
       if (!e.target.value) return
@@ -225,9 +229,40 @@
       .catch(() => {})
       .finally(() => refreshClips().then(showClip))
 
+    // --- the picture under the stage (on/off, remembered on this browser) ------------------
+    let stageHost = null
+    const STAGE_SETTINGS = { captions: false, glow: 1.3 }
+    const setPicture = on => {
+      document.body.classList.toggle('no-picture', !on)
+      $('pictureBtn').setAttribute('aria-pressed', String(on))
+      stageHost?.setSettings({ ...STAGE_SETTINGS, backdrop: !on })
+      try { localStorage.setItem('nagare.picture', on ? 'on' : 'off') } catch {}
+    }
+    let pictureOn = true
+    try { pictureOn = localStorage.getItem('nagare.picture') !== 'off' } catch {}
+    setPicture(pictureOn)
+    $('pictureBtn').onclick = () => { pictureOn = !pictureOn; setPicture(pictureOn) }
+
     // --- app outputs -------------------------------------------------------------------------
-    const previewCanvas = $('previewCanvas')
-    const previewCtx = previewCanvas.getContext('2d')
+    const picture = $('picture')
+    const pictureCtx = picture.getContext('2d')
+    // Dim the picture to about the same mean brightness whatever the footage, so the
+    // stage reads on a bright waterfall and a night street is not lost in the dark.
+    const probe = Object.assign(document.createElement('canvas'), { width: 16, height: 9 })
+    const probeCtx = probe.getContext('2d', { willReadFrequently: true })
+    let probed = 0
+    let brightness = 0.6
+    const adaptPicture = bitmap => {
+      if (probed++ % 15) return  // about once a second
+      probeCtx.drawImage(bitmap, 0, 0, 16, 9)
+      const d = probeCtx.getImageData(0, 0, 16, 9).data
+      let sum = 0
+      for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]
+      const mean = sum / (d.length / 4) / 255
+      const target = Math.min(1, Math.max(0.45, 0.2 / Math.max(mean, 0.01)))
+      brightness += (target - brightness) * 0.5
+      picture.style.filter = `brightness(${brightness.toFixed(2)}) saturate(0.85)`
+    }
     let decoding = false
     let pendingJpeg = null
     const showJpeg = bytes => {
@@ -235,8 +270,9 @@
       decoding = true
       createImageBitmap(new Blob([bytes], { type: 'image/jpeg' }))
         .then(bitmap => {
-          if (previewCanvas.width !== bitmap.width) { previewCanvas.width = bitmap.width; previewCanvas.height = bitmap.height }
-          previewCtx.drawImage(bitmap, 0, 0)
+          if (picture.width !== bitmap.width) { picture.width = bitmap.width; picture.height = bitmap.height }
+          pictureCtx.drawImage(bitmap, 0, 0)
+          adaptPicture(bitmap)
           bitmap.close()
         })
         .catch(() => {})
@@ -289,17 +325,23 @@
     })
     app.addClosedCallback(() => { state.connected = false; renderStatus() })
 
+    const showScene = value => {
+      const scene = text(value)
+      if (!scene) return
+      $('sceneChip').textContent = `scene ${scene}`
+      $('sceneChip').classList.add('on')
+      if ([...$('sceneSelect').options].some(o => o.value === scene)) $('sceneSelect').value = scene
+    }
+    const showCount = value => {
+      if (value && value.array && value.array.length) $('countChip').textContent = `objects ${value.array[value.array.length - 1]}`
+    }
     core.addOutputCallback(output => {
-      const value = output.values[0]
-      if (output.portName === 'scene') {
-        const scene = text(value)
-        $('sceneChip').textContent = `scene ${scene}`
-        $('sceneChip').classList.add('on')
-        if ([...$('sceneSelect').options].some(o => o.value === scene)) $('sceneSelect').value = scene
-      } else if (output.portName === 'count') {
-        $('countChip').textContent = `objects ${value.array[value.array.length - 1]}`
-      }
+      if (output.portName === 'scene') showScene(output.values[0])
+      else if (output.portName === 'count') showCount(output.values[0])
     })
+    // The scene is sent when it changes: show the current one from the start.
+    core.fetchOutputValues('scene').then(values => showScene(values[0])).catch(() => {})
+    core.fetchOutputValues('count').then(values => showCount(values[0])).catch(() => {})
 
     app.connect()
     core.connect()
@@ -403,9 +445,11 @@
         const common = { engineGatewayUrl: gateway, graphName: 'nagare_core', graphClient: core, theme: N.defaultViewTheme(true),
           onError: error => console.error('[view]', error) }
         return Promise.all([
+          // onsets: the cells that played a note (ScaleQuantizer.played), so each ripple is a note
           N.mountView(`${base}nagare-stage.js${rev}`, $('stage'), {
             ...common,
-            bindings: { energy: 'energy', onsets: 'onsets', vectors: 'vectors', count: 'count', scene: 'scene' },
+            settings: { ...STAGE_SETTINGS, backdrop: !pictureOn },
+            bindings: { energy: 'energy', onsets: 'onsets', vectors: 'vectors' },
           }),
           N.mountView(`${base}fluctuation-loglog.js${rev}`, $('loglog'), {
             ...common,
@@ -413,6 +457,7 @@
           }),
         ])
       })
+      .then(([stage]) => { stageHost = stage.host; stageHost.setSettings({ ...STAGE_SETTINGS, backdrop: !pictureOn }) })
       .catch(error => fallback(String(error.message || error)))
   </script>
 </body>

@@ -26,6 +26,19 @@
    ],
    "props": []
   },
+  "MotionOnsets_1": {
+   "type": "MotionOnsets",
+   "inputs": [
+    "energy",
+    "vectors"
+   ],
+   "outputs": [
+    "onsets",
+    "strength",
+    "flow"
+   ],
+   "props": []
+  },
   "BlobCounter_1": {
    "type": "BlobCounter",
    "inputs": [
@@ -87,6 +100,7 @@
     "scale",
     "voice",
     "noise_color",
+    "noise_gain",
     "reverb_mix",
     "energy_gain"
    ],
@@ -116,22 +130,28 @@
     "noise_cutoff",
     "noise_pan",
     "density",
+    "chord",
     "summary"
    ],
    "props": [
     "@root_hz",
-    "@energy_gain"
+    "@energy_gain",
+    "@scale",
+    "@noise_gain"
    ]
   },
   "ScaleQuantizer_1": {
    "type": "ScaleQuantizer",
    "inputs": [
     "onsets",
-    "energy",
-    "density"
+    "strength",
+    "flow",
+    "density",
+    "chord"
    ],
    "outputs": [
-    "notes"
+    "notes",
+    "played"
    ],
    "props": [
     "@scale",
@@ -306,19 +326,6 @@
   }
  },
  "app": {
-  "StringValue_1": {
-   "type": "StringValue",
-   "inputs": [
-    "dispatch"
-   ],
-   "outputs": [
-    "value"
-   ],
-   "props": [
-    "@default",
-    "@dispatch_on_init"
-   ]
-  },
   "Clock_1": {
    "type": "Clock",
    "inputs": [
@@ -333,35 +340,33 @@
     "@pack_size"
    ]
   },
-  "RealNumberValue_1": {
-   "type": "RealNumberValue",
+  "VideoPacer_1": {
+   "type": "VideoPacer",
    "inputs": [
-    "dispatch"
+    "tick",
+    "video_info"
    ],
    "outputs": [
-    "value"
+    "count"
    ],
-   "props": [
-    "@value_type",
-    "@default",
-    "@dispatch_on_init"
-   ]
+   "props": []
   },
   "VideoFileCapture_1": {
    "type": "VideoFileCapture",
    "inputs": [
-    "load",
     "readout_count",
     "seek"
    ],
    "outputs": [
-    "status",
+    "loading_status",
     "frame",
     "video_info",
     "eof",
     "position"
    ],
-   "props": []
+   "props": [
+    "@file_path"
+   ]
   },
   "CameraCapture_1": {
    "type": "CameraCapture",
@@ -433,31 +438,26 @@
   "GraphProxy_1": {
    "type": "GraphProxy",
    "inputs": [
-    "ai_json",
+    "frame",
+    "start",
     "demand",
     "scene",
-    "frame",
-    "start"
+    "ai_json"
    ],
    "outputs": [
-    "freqs",
-    "speed",
-    "energy",
-    "direction",
-    "summary",
-    "dominant",
-    "psd",
     "audio",
-    "trigger",
-    "scene",
-    "beta",
-    "vectors",
     "primed",
-    "mean_energy",
-    "notes",
-    "count",
+    "trigger",
+    "summary",
+    "scene",
+    "energy",
     "onsets",
-    "coherence"
+    "vectors",
+    "count",
+    "beta",
+    "freqs",
+    "psd",
+    "notes"
    ],
    "props": []
   },
@@ -504,6 +504,26 @@
     "@prompt",
     "@send_images"
    ]
+  },
+  "LogicalNot_1": {
+   "type": "LogicalNot",
+   "inputs": [
+    "in"
+   ],
+   "outputs": [
+    "out"
+   ],
+   "props": []
+  },
+  "RealNumberValue_2": {
+   "type": "RealNumberValue",
+   "inputs": [
+    "dispatch"
+   ],
+   "outputs": [
+    "value"
+   ],
+   "props": []
   }
  }
 }

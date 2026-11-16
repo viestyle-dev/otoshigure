@@ -16,3 +16,5 @@ flows/default.vnf/graphs/*/data/genai-nodes-usage.json
 # Portability test environment
 tools/portability/.venv/
 tools/portability/uv.lock
+
+.DS_Store

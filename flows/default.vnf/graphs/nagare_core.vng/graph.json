@@ -17,10 +17,20 @@
         "smoothing": 0.4
       }
     },
+    "MotionOnsets_1": {
+      "type": "MotionOnsets",
+      "properties": {
+        "rise": 1.8,
+        "rearm": 1.2,
+        "floor": 0.03,
+        "baseline_seconds": 4.0,
+        "rate": 15.0
+      }
+    },
     "BlobCounter_1": {
       "type": "BlobCounter",
       "properties": {
-        "min_area": 0.003
+        "min_area": 0.0005
       }
     },
     "FluctuationAnalyzer_1": {
@@ -58,11 +68,16 @@
       "type": "FlowToMusic",
       "properties": {
         "root_hz": 174.61,
-        "energy_gain": 0.8,
-        "energy_ref": 2.0,
-        "count_ref": 8.0,
-        "pad_intervals": "0,7,16",
-        "breath": 0.3
+        "scale": "major_pentatonic",
+        "energy_gain": 0.9,
+        "noise_gain": 1.3,
+        "energy_floor": 0.08,
+        "adapt_seconds": 12.0,
+        "count_ref": 12.0,
+        "breath": 0.3,
+        "chord_hold": 8.0,
+        "rate": 15.0,
+        "seed": 0
       }
     },
     "ScaleQuantizer_1": {
@@ -72,7 +87,13 @@
         "root_hz": 174.61,
         "octaves": 2,
         "max_notes": 2,
-        "velocity_ref": 3.0,
+        "max_rate": 4.0,
+        "chord_bias": 0.6,
+        "run_threshold": 0.6,
+        "run_notes": 2,
+        "run_step": 0.13,
+        "run_gap": 2.0,
+        "rate": 15.0,
         "seed": 0
       }
     },
@@ -137,7 +158,7 @@
     "Noise_1": {
       "type": "Noise",
       "properties": {
-        "color": "brown",
+        "color": "pink",
         "amplitude": 0.0,
         "glide": 0.3,
         "seed": 0,
@@ -169,7 +190,7 @@
         "decay": 2.5,
         "brightness": 0.6,
         "gain": 0.18,
-        "max_voices": 12,
+        "max_voices": 24,
         "sample_rate": 44100
       }
     },
@@ -257,7 +278,7 @@
     },
     "onsets": {
       "types": [
-        "bool[6x8]"
+        "bool[?x?]"
       ]
     },
     "vectors": {
@@ -389,16 +410,8 @@
       "target": "FlowToMusic_1.mean_energy"
     },
     {
-      "source": "MotionGrid_1.energy",
-      "target": "ScaleQuantizer_1.energy"
-    },
-    {
       "source": "FlowToMusic_1.density",
       "target": "ScaleQuantizer_1.density"
-    },
-    {
-      "source": "MotionGrid_1.onsets",
-      "target": "ScaleQuantizer_1.onsets"
     },
     {
       "source": "FlowToMusic_1.summary",
@@ -541,10 +554,6 @@
       "target": ".energy"
     },
     {
-      "source": "MotionGrid_1.onsets",
-      "target": ".onsets"
-    },
-    {
       "source": "MotionGrid_1.vectors",
       "target": ".vectors"
     },
@@ -567,6 +576,42 @@
     {
       "source": "ScaleQuantizer_1.notes",
       "target": ".notes"
+    },
+    {
+      "source": "MotionGrid_1.energy",
+      "target": "MotionOnsets_1.energy"
+    },
+    {
+      "source": "MotionGrid_1.vectors",
+      "target": "MotionOnsets_1.vectors"
+    },
+    {
+      "source": "MotionOnsets_1.onsets",
+      "target": "ScaleQuantizer_1.onsets"
+    },
+    {
+      "source": "MotionOnsets_1.strength",
+      "target": "ScaleQuantizer_1.strength"
+    },
+    {
+      "source": "MotionOnsets_1.flow",
+      "target": "ScaleQuantizer_1.flow"
+    },
+    {
+      "source": "FlowToMusic_1.chord",
+      "target": "ScaleQuantizer_1.chord"
+    },
+    {
+      "source": "ScenePreset_1.scale",
+      "target": "FlowToMusic_1.@scale"
+    },
+    {
+      "source": "ScenePreset_1.noise_gain",
+      "target": "FlowToMusic_1.@noise_gain"
+    },
+    {
+      "source": "ScaleQuantizer_1.played",
+      "target": ".onsets"
     }
   ]
 }

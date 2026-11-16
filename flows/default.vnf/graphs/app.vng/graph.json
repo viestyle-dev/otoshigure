@@ -8,21 +8,21 @@
         "pack_size": 1
       }
     },
-    "RealNumberValue_1": {
-      "type": "RealNumberValue",
+    "VideoPacer_1": {
+      "type": "VideoPacer",
       "properties": {
-        "value_type": "i32",
-        "default": 1,
-        "dispatch_on_init": false
+        "rate": 15.0
       }
     },
     "VideoFileCapture_1": {
       "type": "VideoFileCapture",
       "properties": {
-        "file_path": "footage/test_sway.mp4",
+        "file_path": "footage/317508.mp4",
+        "backend": "auto",
         "width": 640,
         "height": 360,
-        "loop": true
+        "loop": true,
+        "fit": "cover"
       }
     },
     "CameraCapture_1": {
@@ -87,7 +87,7 @@
         "channels": 2,
         "buffer_duration": 1.0,
         "buffer_low_threshold": 0.12,
-        "stream_latency": "low"
+        "stream_latency": "0.05"
       }
     },
     "LLMInterpret_1": {
@@ -203,14 +203,6 @@
     {
       "source": ".start",
       "target": "Clock_1.enabled"
-    },
-    {
-      "source": "Clock_1.times",
-      "target": "RealNumberValue_1.dispatch"
-    },
-    {
-      "source": "RealNumberValue_1.value",
-      "target": "VideoFileCapture_1.readout_count"
     },
     {
       "source": ".camera",
@@ -339,6 +331,18 @@
     {
       "source": "RealNumberValue_2.value",
       "target": "ValuesGate_1.index"
+    },
+    {
+      "source": "Clock_1.times",
+      "target": "VideoPacer_1.tick"
+    },
+    {
+      "source": "VideoFileCapture_1.video_info",
+      "target": "VideoPacer_1.video_info"
+    },
+    {
+      "source": "VideoPacer_1.count",
+      "target": "VideoFileCapture_1.readout_count"
     }
   ]
 }

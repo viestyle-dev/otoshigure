@@ -110,6 +110,16 @@
           "type": "number",
           "default": 1,
           "description": "Canvas pixels per CSS pixel, at most the screen's. Soft glows look the same at 1; 1.5 or 2 draw 2.25 or 4 times the pixels"
+        },
+        "backdrop": {
+          "type": "boolean",
+          "default": true,
+          "description": "Paint the background; off leaves it transparent, to lay the stage over a video"
+        },
+        "captions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the scene and object count"
         }
       },
       "size": {

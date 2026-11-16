@@ -422,36 +422,6 @@
       "x": 1361,
       "y": 583
     },
-    "$wp:MotionGrid_1_energy_3": {
-      "type": "WaypointNode",
-      "x": 1017,
-      "y": 1059
-    },
-    "$wp:MotionGrid_1_energy_4": {
-      "type": "WaypointNode",
-      "x": 1361,
-      "y": 932
-    },
-    "$wp:MotionGrid_1_energy_5": {
-      "type": "WaypointNode",
-      "x": 1726,
-      "y": 1115
-    },
-    "$wp:MotionGrid_1_onsets_3": {
-      "type": "WaypointNode",
-      "x": 1017,
-      "y": 1085
-    },
-    "$wp:MotionGrid_1_onsets_4": {
-      "type": "WaypointNode",
-      "x": 1361,
-      "y": 958
-    },
-    "$wp:MotionGrid_1_onsets_5": {
-      "type": "WaypointNode",
-      "x": 1726,
-      "y": 1141
-    },
     "$wp:AudioClock_1_time_4": {
       "type": "WaypointNode",
       "x": 1361,
@@ -614,6 +584,11 @@
         "view": "builtin/level-meter",
         "settings": {}
       }
+    },
+    "MotionOnsets_1": {
+      "type": "BasicEngineNode",
+      "x": 1361,
+      "y": 932
     }
   },
   "editor_edges": {
@@ -773,28 +748,6 @@
       "waypoints": [
         "$wp:MotionGrid_1_mean_energy_3",
         "$wp:MotionGrid_1_mean_energy_4"
-      ]
-    },
-    "MotionGrid_1:energy-ScaleQuantizer_1:energy": {
-      "source": "MotionGrid_1",
-      "sourceHandle": "energy",
-      "target": "ScaleQuantizer_1",
-      "targetHandle": "energy",
-      "waypoints": [
-        "$wp:MotionGrid_1_energy_3",
-        "$wp:MotionGrid_1_energy_4",
-        "$wp:MotionGrid_1_energy_5"
-      ]
-    },
-    "MotionGrid_1:onsets-ScaleQuantizer_1:onsets": {
-      "source": "MotionGrid_1",
-      "sourceHandle": "onsets",
-      "target": "ScaleQuantizer_1",
-      "targetHandle": "onsets",
-      "waypoints": [
-        "$wp:MotionGrid_1_onsets_3",
-        "$wp:MotionGrid_1_onsets_4",
-        "$wp:MotionGrid_1_onsets_5"
       ]
     },
     "AudioClock_1:time-Oscillator_1:time": {

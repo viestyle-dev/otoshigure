@@ -13,11 +13,16 @@
 // Inputs arrive at ~15 Hz; the view eases between them on animation frames
 // and keeps requesting frames only while something still moves. Ripples use
 // a fixed pool; particles are preallocated typed arrays.
+//
+// With backdrop off the canvas stays transparent, to lay the stage over the
+// picture it was measured on; ripples and streaks then get a dark edge so they
+// stay visible on bright areas (water, sky).
 
 const MAX_RIPPLES = 48
 const ALPHA_LEVELS = 4
 const EASE_SECONDS = 0.15
 const STREAK_SECONDS = 0.12
+const EDGE = "#000000" // under-stroke of ripples and streaks over a video
 
 /** "#rgb[a]", "#rrggbb[aa]", "rgb[a](...)" -> [r, g, b, a] (0-255), or null. */
 function parseColor(css) {
@@ -144,6 +149,12 @@ export default {
         "Canvas pixels per CSS pixel, at most the screen's. Soft glows look the same at 1; " +
         "1.5 or 2 draw 2.25 or 4 times the pixels",
     },
+    backdrop: {
+      type: "boolean",
+      default: true,
+      description: "Paint the background; off leaves it transparent, to lay the stage over a video",
+    },
+    captions: { type: "boolean", default: true, description: "Show the scene and object count" },
   },
   size: { width: 480, height: 300 },
   mount(el, ctx) {
@@ -164,6 +175,8 @@ export default {
     let theme = ctx.theme
     let energyMax = 0
     let glow = 1
+    let backdrop = true
+    let captions = true
 
     // Energy grid (target from input, shown eased).
     let rows = 0
@@ -242,6 +255,8 @@ export default {
     function readSettings(s) {
       energyMax = readNumber(s, "energyMax", 0, 0, 1e9)
       glow = readNumber(s, "glow", 1, 0, 4)
+      backdrop = s.backdrop !== false
+      captions = s.captions !== false
       const n = Math.round(readNumber(s, "particles", 220, 0, 3000))
       if (n !== particleCount) setParticles(n)
       const ratio = readNumber(s, "pixelRatio", 1, 0.25, 4)
@@ -273,18 +288,22 @@ export default {
       let moving = easeToward(energyShown, energyTarget, ease, eRef * 1e-3)
       if (easeToward(vecShown, vecTarget, ease, vecRef * 1e-3)) moving = true
 
-      // Background with a soft center light.
+      // Background with a soft center light, or nothing over a video.
       g.globalCompositeOperation = "source-over"
       g.globalAlpha = 1
-      g.fillStyle = theme.background
-      g.fillRect(0, 0, width, height)
-      if (!vignette) {
-        vignette = g.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, Math.max(width, height) * 0.7)
-        vignette.addColorStop(0, theme.surface)
-        vignette.addColorStop(1, theme.background)
+      if (backdrop) {
+        g.fillStyle = theme.background
+        g.fillRect(0, 0, width, height)
+        if (!vignette) {
+          vignette = g.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, Math.max(width, height) * 0.7)
+          vignette.addColorStop(0, theme.surface)
+          vignette.addColorStop(1, theme.background)
+        }
+        g.fillStyle = vignette
+        g.fillRect(0, 0, width, height)
+      } else {
+        g.clearRect(0, 0, width, height)
       }
-      g.fillStyle = vignette
-      g.fillRect(0, 0, width, height)
 
       const additive = theme.isDark ? "lighter" : "source-over"
       const cellMin = rows > 0 ? Math.min(width / cols, height / rows) : Math.min(width, height) / 6
@@ -326,10 +345,7 @@ export default {
           pvy[i] = vy
           pLevel[i] = alpha < 0.05 ? ALPHA_LEVELS : Math.min(ALPHA_LEVELS - 1, Math.floor(alpha * ALPHA_LEVELS))
         }
-        g.globalCompositeOperation = additive
-        g.strokeStyle = theme.text
         g.lineCap = "round"
-        g.lineWidth = 1.5
         for (let level = 0; level < ALPHA_LEVELS; ++level) {
           g.beginPath()
           let any = false
@@ -342,7 +358,19 @@ export default {
             any = true
           }
           if (!any) continue
-          g.globalAlpha = ((level + 1) / ALPHA_LEVELS) * (theme.isDark ? 0.45 : 0.35)
+          // Over a picture the streaks compete with its texture: brighter, wider, edged.
+          const alpha = Math.min(1, ((level + 1) / ALPHA_LEVELS) * (theme.isDark ? 0.45 : 0.35) * (backdrop ? 1 : 1.8))
+          if (!backdrop) {
+            g.globalCompositeOperation = "source-over"
+            g.strokeStyle = EDGE
+            g.lineWidth = 4
+            g.globalAlpha = alpha * 0.5
+            g.stroke()
+          }
+          g.globalCompositeOperation = additive
+          g.strokeStyle = theme.text
+          g.lineWidth = backdrop ? 1.5 : 2
+          g.globalAlpha = alpha
           g.stroke()
         }
       }
@@ -359,12 +387,20 @@ export default {
         const fade = (1 - p) * (1 - p) * rStrength[i]
         const x = rx[i] * width
         const y = ry[i] * height
-        const radius = cellMin * (0.25 + 2.2 * out)
+        const radius = cellMin * (0.25 + (backdrop ? 2.2 : 1.5) * out) // smaller over a picture: it stays visible
+        g.beginPath()
+        g.arc(x, y, radius, 0, 2 * Math.PI)
+        if (!backdrop) {
+          g.globalCompositeOperation = "source-over"
+          g.strokeStyle = EDGE
+          g.lineWidth = 3 + 2 * (1 - p)
+          g.globalAlpha = fade * 0.5
+          g.stroke()
+          g.globalCompositeOperation = additive
+        }
         g.strokeStyle = rippleColors[rColor[i]]
         g.lineWidth = 1 + 2 * (1 - p)
         g.globalAlpha = fade
-        g.beginPath()
-        g.arc(x, y, radius, 0, 2 * Math.PI)
         g.stroke()
         g.globalAlpha = fade * 0.45
         g.lineWidth = 1
@@ -379,11 +415,11 @@ export default {
       g.font = captionFont
       g.fillStyle = theme.textMuted
       g.textBaseline = "bottom"
-      if (sceneLabel) {
+      if (captions && sceneLabel) {
         g.textAlign = "left"
         g.fillText(sceneLabel, 12, height - 10)
       }
-      if (countLabel) {
+      if (captions && countLabel) {
         g.textAlign = "right"
         g.fillText(countLabel, width - 12, height - 10)
       }

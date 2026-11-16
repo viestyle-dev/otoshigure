@@ -12,18 +12,42 @@ and choose the scene and mood for you (optional).
 
 ```mermaid
 flowchart LR
-    src["VideoFileCapture or CameraCapture"] --> gray["Resize, CvtColor<br/>(320×180)"]
+    src["VideoFileCapture (paced by VideoPacer)<br/>or CameraCapture"] --> gray["Resize, CvtColor<br/>(320×180)"]
     gray --> flow["OpticalFlowFarneback"] --> grid["MotionGrid"]
     gray --> blobs["BlobCounter"]
     grid --> fluct["FluctuationAnalyzer"]
-    grid & blobs & fluct --> map["FlowToMusic, ScaleQuantizer"]
-    preset["ScenePreset"] --> map
-    map --> synth["Oscillator, PolyVoice, Noise, ModFilter,<br/>Panner, Mixer, Reverb, SoftClip"]
+    grid --> onsets["MotionOnsets"]
+    grid & blobs & fluct --> map["FlowToMusic"]
+    onsets --> quant["ScaleQuantizer"]
+    map -- "chord, density" --> quant
+    preset["ScenePreset"] --> map & quant
+    map & quant --> synth["Oscillator, PolyVoice, Noise, ModFilter,<br/>Panner, Mixer, Reverb, SoftClip"]
     synth --> out["AudioDevicePlayStream"]
     src -. "preview (JPEG)" .-> llm["LLMInterpret (optional)"]
     grid -. "motion summary" .-> llm
     llm -. "scene, mood, caption" .-> preset
 ```
+
+How the music follows the picture:
+
+- **Its own scale of motion.** Motion is measured in pixels per frame, which
+  differs a hundredfold between a canopy in a breeze and a waterfall.
+  FlowToMusic scales it by a reference that follows the scene's own motion,
+  and MotionOnsets fires on each cell's rise above its own recent level, so
+  calm and busy footage both play their whole range.
+- **Layers.** Motion energy sets the pad's level and brightness and the
+  noise (water, wind); the flow direction pans the noise; moving objects
+  (BlobCounter) set how many notes play; onsets play notes on the scene's
+  scale, higher rows higher, panned by column.
+- **Harmony.** The pad plays chords of the scene's scale and moves to another
+  one now and then, when the 1/f fluctuation turns or the motion surges; the
+  notes lean to the chord's tones.
+- **Runs.** A cell whose motion has a clear direction (a car, a crowd
+  crossing) adds a short run through the chord, up or down with the motion
+  and panned along it.
+- **The app** lays the stage over the picture: cells glow where things move,
+  streaks follow the flow, and each note starts a ripple where it came from.
+  **Picture** turns the picture off.
 
 - **`nagare_core`**: analysis and music. It uses portable nodes only (no
   devices or files), so the same graph also runs in embedded hosts.
@@ -31,7 +55,7 @@ flowchart LR
   audio out, the LLM request, and the app's controls. It runs `nagare_core`
   through a GraphProxy node.
 - **The app** (`/app`): start and stop, video or camera, clip choice, the
-  scene, mood and caption, and the AI key.
+  picture under the stage, the scene, mood and caption, and the AI key.
 
 ```text
 motion_synth/
@@ -103,6 +127,11 @@ The analysis runs at 320×180 gray with optical flow, so a steady camera
 clips without identifiable people: with the AI on, preview frames are sent to
 the LLM provider (free tiers may use inputs for training).
 
+Clips play at their own speed: on a 15 Hz clock, a 30 fps clip reads two
+frames per tick and the analysis takes the newest. Every frame is decoded, so
+4K clips cost CPU (with FFmpeg, about one core at 24–30 fps); a copy at
+1280×720 plays the same and decodes far faster.
+
 Clips that work well:
 
 | Scene | Clip | Notes |
@@ -139,8 +168,9 @@ uv run --with pytest pytest plugins/user-nodes/tests   # this workspace's nodes
 cd tools/portability && uv run pytest -q              # nagare_core on the embedded runtime's Python (3.13)
 ```
 
-- `tools/layout/`: generates the graphs and their editor layouts. Run it
-  with the engine stopped; it overwrites `graph.json` and `settings.json`.
+- `tools/layout/`: writes the graphs' editor layouts (`settings.json`) from
+  `graph.json` and `node_shapes.json` (each node's ports). Run it with the
+  engine stopped; it replaces the layout arranged in the editor.
 - `tools/portability/`: runs `nagare_core` with nonoha-core and portable
   nodes only, as an embedded host would.
 - `tools/dev/`: tools for nonoha development: `feed_frames.ts` feeds
