@@ -115,7 +115,8 @@
     "SoftClip_1": {
       "type": "BasicEngineNode",
       "x": 4054,
-      "y": 821
+      "y": 821,
+      "preview": null
     },
     "$input:frame": {
       "type": "BasicPortNode",
@@ -214,8 +215,8 @@
     },
     "$wp:AudioClock_1_time_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 751
+      "x": 1020,
+      "y": 740
     },
     "$wp:ScenePreset_1_root_hz_2": {
       "type": "WaypointNode",
@@ -429,7 +430,7 @@
     },
     "$wp:AudioClock_1_time_5": {
       "type": "WaypointNode",
-      "x": 1726,
+      "x": 1920,
       "y": 800
     },
     "$wp:FlowToMusic_1_pad_cutoff_6": {

@@ -13,6 +13,7 @@
             "f32[?]",
             "f64[?]"
           ],
+          "delivery": "latest",
           "description": "Frequency of each bin in Hz"
         },
         {
@@ -21,6 +22,7 @@
             "f32[?]",
             "f64[?]"
           ],
+          "delivery": "latest",
           "description": "log10 power per bin"
         },
         {
@@ -29,6 +31,7 @@
             "f32",
             "f64"
           ],
+          "delivery": "latest",
           "optional": true,
           "description": "Fitted exponent of 1/f^beta (NaN = not yet)"
         }
@@ -56,6 +59,7 @@
           "accepts": [
             "f32[?x?]"
           ],
+          "delivery": "latest",
           "description": "Motion energy per grid cell"
         },
         {
@@ -63,6 +67,7 @@
           "accepts": [
             "bool[?x?]"
           ],
+          "delivery": "every",
           "description": "True for cells that just fired (starts a ripple)"
         },
         {
@@ -70,6 +75,7 @@
           "accepts": [
             "f32[?x?x2]"
           ],
+          "delivery": "latest",
           "description": "Mean flow (dx, dy) per grid cell"
         },
         {
@@ -78,6 +84,7 @@
             "i32",
             "f32"
           ],
+          "delivery": "latest",
           "optional": true,
           "description": "Object count caption"
         },
@@ -86,6 +93,7 @@
           "accepts": [
             "str"
           ],
+          "delivery": "latest",
           "optional": true,
           "description": "Scene name caption"
         }
@@ -94,21 +102,29 @@
         "energyMax": {
           "type": "number",
           "default": 0,
+          "min": 0,
+          "max": 1000000000,
           "description": "Energy shown at full glow; 0 = auto (slowly decaying peak)"
         },
         "particles": {
           "type": "number",
           "default": 220,
+          "min": 0,
+          "max": 3000,
           "description": "Number of flow streak particles"
         },
         "glow": {
           "type": "number",
           "default": 1,
+          "min": 0,
+          "max": 4,
           "description": "Glow intensity"
         },
         "pixelRatio": {
           "type": "number",
           "default": 1,
+          "min": 0.25,
+          "max": 4,
           "description": "Canvas pixels per CSS pixel, at most the screen's. Soft glows look the same at 1; 1.5 or 2 draw 2.25 or 4 times the pixels"
         },
         "backdrop": {

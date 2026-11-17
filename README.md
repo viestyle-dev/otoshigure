@@ -174,8 +174,10 @@ cd tools/portability && uv run pytest -q              # nagare_core on the embed
 - `tools/portability/`: runs `nagare_core` with nonoha-core and portable
   nodes only, as an embedded host would.
 - `tools/dev/`: tools for nonoha development: `feed_frames.ts` feeds
-  synthetic frames into a running engine; `gen_view_manifests.mjs`
-  regenerates the plugins' view manifests after a view changes.
+  synthetic frames into a running engine.
+- View manifests (`static/views/manifest.json`) are generated from the view
+  modules with nonoha-editor's `packages/nonoha-views/bin/view-manifest.mjs`
+  (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Contributing
 

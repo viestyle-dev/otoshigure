@@ -94,13 +94,17 @@
       "type": "LLMInterpret",
       "properties": {
         "provider": "gemini",
+        "model": "",
+        "api_key_env": "",
+        "system": "",
+        "min_interval_s": 20.0,
+        "max_requests_per_day": 100,
+        "timeout_s": 30.0,
+        "max_tokens": 512,
         "prompt": "You are the conductor of a generative music installation that turns everyday and natural flows into sound. Look at the camera frame and the motion measurements, then choose the closest scene (forest, river, crosswalk or traffic), describe the mood in two or three words, and write one short, poetic caption in Japanese (at most 30 characters) about how the scene is flowing now. Do not make health or medical claims.",
         "labels": "motion_energy,flow_speed,flow_direction_rad,flow_coherence,moving_objects,fluctuation_beta,energy_0to1",
         "schema": "{\"type\": \"object\", \"properties\": {\"scene\": {\"type\": \"string\", \"enum\": [\"forest\", \"river\", \"crosswalk\", \"traffic\"]}, \"mood\": {\"type\": \"string\"}, \"caption\": {\"type\": \"string\"}}, \"required\": [\"scene\", \"mood\", \"caption\"]}",
-        "send_images": true,
-        "min_interval_s": 20.0,
-        "max_requests_per_day": 100,
-        "max_tokens": 512
+        "send_images": false
       }
     },
     "LogicalNot_1": {

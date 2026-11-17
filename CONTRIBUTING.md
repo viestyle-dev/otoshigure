@@ -63,8 +63,10 @@ to them to their own repositories:
   `settings.json` (the editor writes it; `tools/layout/` generates it).
 - `nagare_core` must stay portable: no devices, files or engine-only nodes,
   so it runs in embedded hosts (`tools/portability` tests this).
-- After changing a view module in `static/views/`, regenerate the manifests
-  with `node tools/dev/gen_view_manifests.mjs`.
+- After changing a view module in `static/views/`, regenerate its manifest
+  with nonoha-editor's tool (after `npm install` in nonoha-editor), e.g.
+  `node <nonoha-editor>/packages/nonoha-views/bin/view-manifest.mjs --write plugins/user-nodes/static/views`.
+  Without `--write` it compares the manifest with the modules.
 - In nodes, dispatched values are valid only during the dispatch: reuse
   output buffers, and copy what a node keeps.
 - Never commit footage, `.env` or API keys.

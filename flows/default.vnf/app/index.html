@@ -143,8 +143,10 @@
   </dialog>
 
   <script src="nonoha-client.iife.js"></script>
+  <script src="nonoha-views.iife.js"></script>
   <script>
-    const N = NonohaClient
+    const N = NonohaClient // engine communication
+    const V = NonohaViews // plugin views
     const host = window.location.hostname || 'localhost'
     const port = window.location.port || '8000'
     const gateway = `${host}:${port}`
@@ -335,13 +337,9 @@
     const showCount = value => {
       if (value && value.array && value.array.length) $('countChip').textContent = `objects ${value.array[value.array.length - 1]}`
     }
-    core.addOutputCallback(output => {
-      if (output.portName === 'scene') showScene(output.values[0])
-      else if (output.portName === 'count') showCount(output.values[0])
-    })
-    // The scene is sent when it changes: show the current one from the start.
-    core.fetchOutputValues('scene').then(values => showScene(values[0])).catch(() => {})
-    core.fetchOutputValues('count').then(values => showCount(values[0])).catch(() => {})
+    // Outputs are sent when they change: start from the values they hold now.
+    core.subscribeOutput('scene', values => showScene(values[0]), { current: true })
+    core.subscribeOutput('count', values => showCount(values[0]), { current: true })
 
     app.connect()
     core.connect()
@@ -437,21 +435,25 @@
     // --- views from the user-nodes plugin (same modules as the editor shows) -------------------
     const fallback = message => { $('fallback').style.display = 'flex'; $('fallback').textContent = message }
     N.fetchPlugins(gateway)
-      .then(plugins => {
-        const plugin = plugins.find(p => p.id === 'user_nodes')
-        const base = plugin && N.pluginViewsBase(gateway, plugin)
-        if (!base) throw new Error('user-nodes views are not available (plugin static files missing)')
-        const rev = plugin.rev ? `?rev=${plugin.rev}` : ''
-        const common = { engineGatewayUrl: gateway, graphName: 'nagare_core', graphClient: core, theme: N.defaultViewTheme(true),
-          onError: error => console.error('[view]', error) }
+      .then(plugins => V.loadViewCatalog({
+        plugins,
+        staticUrl: (plugin, path) => N.pluginStaticUrl(gateway, plugin, path),
+        onError: (id, error) => console.error(`[views] ${id}:`, error),
+      }))
+      .then(catalog => {
+        const stageView = catalog.get('user_nodes/nagare-stage')
+        const loglogView = catalog.get('user_nodes/fluctuation-loglog')
+        if (!stageView || !loglogView) throw new Error('user-nodes views are not available (plugin static files missing)')
+        // Values of the core graph's output ports, through the core client opened above.
+        const common = { outputs: core, theme: V.defaultViewTheme(true), onError: error => console.error('[view]', error) }
         return Promise.all([
           // onsets: the cells that played a note (ScaleQuantizer.played), so each ripple is a note
-          N.mountView(`${base}nagare-stage.js${rev}`, $('stage'), {
+          V.mountView(stageView, $('stage'), {
             ...common,
             settings: { ...STAGE_SETTINGS, backdrop: !pictureOn },
             bindings: { energy: 'energy', onsets: 'onsets', vectors: 'vectors' },
           }),
-          N.mountView(`${base}fluctuation-loglog.js${rev}`, $('loglog'), {
+          V.mountView(loglogView, $('loglog'), {
             ...common,
             bindings: { freqs: 'freqs', psd: 'psd', beta: 'beta' },
           }),
