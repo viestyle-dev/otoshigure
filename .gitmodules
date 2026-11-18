@@ -10,3 +10,6 @@
 [submodule "plugins/genai-nodes"]
 	path = plugins/genai-nodes
 	url = https://github.com/viestyle-dev/genai-nodes.git
+[submodule "nonoha-editor"]
+	path = nonoha-editor
+	url = https://github.com/viestyle-dev/nonoha-editor.git
