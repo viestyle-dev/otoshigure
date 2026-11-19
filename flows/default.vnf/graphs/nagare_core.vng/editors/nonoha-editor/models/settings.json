@@ -95,7 +95,8 @@
     "Panner_2": {
       "type": "BasicEngineNode",
       "x": 2678,
-      "y": 809
+      "y": 809,
+      "preview": null
     },
     "PolyVoice_1": {
       "type": "BasicEngineNode",
@@ -105,7 +106,8 @@
     "Mixer_2": {
       "type": "BasicEngineNode",
       "x": 3366,
-      "y": 783
+      "y": 783,
+      "preview": null
     },
     "Reverb_1": {
       "type": "BasicEngineNode",
@@ -116,7 +118,7 @@
       "type": "BasicEngineNode",
       "x": 4054,
       "y": 821,
-      "preview": null
+      "preview": "frames"
     },
     "$input:frame": {
       "type": "BasicPortNode",
@@ -924,7 +926,8 @@
       "source": "$output:audio",
       "sourceHandle": null,
       "target": "$editor:PluginViewNode_nclevel",
-      "targetHandle": "frames"
+      "targetHandle": "frames",
+      "waypoints": []
     }
   }
 }

@@ -25,8 +25,9 @@ from user_nodes.video import VideoPacerNode
 
 
 def collect(port):
+    """Every value the port sends (copied: a value is valid during its dispatch only)."""
     got = []
-    port.subscribe(id(got), lambda v: got.append(v[0]))
+    port.subscribe(id(got), lambda v: got.append(v[0].copy()))
     return got
 
 

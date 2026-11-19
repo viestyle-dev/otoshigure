@@ -42,6 +42,12 @@
         "input_count": 2
       }
     },
+    "ValuesGetLast_1": {
+      "type": "ValuesGetLast",
+      "properties": {
+        "value_type_list": "u8[360x640x3]"
+      }
+    },
     "Resize_1": {
       "type": "Resize",
       "properties": {
@@ -226,6 +232,10 @@
     },
     {
       "source": "ValuesGate_1.out",
+      "target": "ValuesGetLast_1.values"
+    },
+    {
+      "source": "ValuesGetLast_1.values",
       "target": "Resize_1.src"
     },
     {
@@ -237,7 +247,7 @@
       "target": "GraphProxy_1.frame"
     },
     {
-      "source": "ValuesGate_1.out",
+      "source": "ValuesGetLast_1.values",
       "target": "Resize_2.src"
     },
     {

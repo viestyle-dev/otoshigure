@@ -299,6 +299,11 @@ class FlowToMusicNode(BaseNode):
         self._out_density = outs["density"]
         self._out_chord = _out(self, "chord", PortValueType(DataType.Int32))
         self._out_summary = _out(self, "summary", PortValueType(DataType.Float32, (len(SUMMARY_LABELS),)))
+        # Output values, rewritten per frame (valid during the dispatch: receivers copy what they keep).
+        self._value_of = {outs[n]: np.zeros(1, dtype=np.float32) for n in names}
+        self._chord_value = np.zeros(1, dtype=np.int32)
+        self._summary_value = np.zeros((1, len(SUMMARY_LABELS)), dtype=np.float32)
+        self._voice_ratios: tuple[float, ...] = ()
         self._ref: float | None = None  # motion reference (pixels per frame)
         self._mean = 0.0  # the motion's short average
         self._e_slow = 0.0
@@ -330,14 +335,23 @@ class FlowToMusicNode(BaseNode):
             self._steps = steps
             self._degree = 0
             self._frames_on_chord = 0
-            self._voices = lead_voices(self._voices, chord_pitch_classes(steps, 0))
+            self._set_voices(lead_voices(self._voices, chord_pitch_classes(steps, 0)))
+
+    def _set_voices(self, voices: tuple[int, int, int]):
+        self._voices = voices
+        self._voice_ratios = tuple(2.0 ** (semis / 12.0) for semis in voices)
+
+    def _send(self, port: StaticTypeOutputPort, value: float):
+        buffer = self._value_of[port]
+        buffer[0] = value
+        port.dispatch([buffer])
 
     def _latch(self, key: str, values: list[PortValue]):
         self._latched[key] = float(values[0][-1])
 
     def _scaled_energy(self, energy: float) -> float:
         """Motion relative to the scene's own: typical motion about 0.5, surges up to 1."""
-        x = max(0.0, energy)
+        x = energy if energy > 0.0 else 0.0  # max(0.0, energy)
         if self._ref is None:
             self._ref = self._mean = x
         self._mean += self._k_mean * (x - self._mean)
@@ -345,8 +359,10 @@ class FlowToMusicNode(BaseNode):
         # Up fast; down slowly through ordinary lulls, but fast once the average stays
         # under half the reference: a calmer scene (another clip, the camera turned).
         k = self._k_up if x > ref or 2.0 * self._mean < ref else self._k_down
-        self._ref = ref + k * (x - ref)
-        return min(1.0, self._gain * x / (1.25 * max(self._floor, self._ref)))
+        ref = self._ref = ref + k * (x - ref)
+        floor = self._floor
+        scaled = self._gain * x / (1.25 * (ref if ref > floor else floor))  # max(floor, ref)
+        return scaled if scaled < 1.0 else 1.0  # min(1.0, scaled)
 
     def _next_degree(self) -> int:
         steps, current = self._steps, self._degree
@@ -369,32 +385,44 @@ class FlowToMusicNode(BaseNode):
         if turned or surge or self._frames_on_chord >= 3 * hold:
             self._degree = self._next_degree()
             self._frames_on_chord = 0
-            self._voices = lead_voices(self._voices, chord_pitch_classes(self._steps, self._degree))
+            self._set_voices(lead_voices(self._voices, chord_pitch_classes(self._steps, self._degree)))
 
     def _on_energy(self, values: list[PortValue]):
+        # Clamps are conditionals in min/max argument order (a NaN gives the same result).
         s = self._latched
-        coherence, count, lfo = s["coherence"], s["count"], max(-2.0, min(2.0, s["lfo"]))
+        coherence, count, lfo = s["coherence"], s["count"], s["lfo"]
+        lfo = lfo if lfo < 2.0 else 2.0
+        lfo = lfo if lfo > -2.0 else -2.0  # max(-2.0, min(2.0, lfo))
         energy = float(values[0][-1])
         e = self._scaled_energy(energy)
         self._move_harmony(e, lfo)
 
+        send = self._send
         detune = self._root_hz * (1.0 + 0.003 * lfo)
-        for port, semis in zip(self._out_pad_freqs, self._voices):
-            port.dispatch([_f32(detune * 2.0 ** (semis / 12.0))])
-        self._out_pad_amp.dispatch([_f32((0.03 + 0.09 * e) * max(0.0, 1.0 + self._breath * lfo))])
-        self._out_pad_cutoff.dispatch([_f32((250.0 + 3500.0 * e ** 0.7) * (1.0 + 0.15 * lfo))])
-        self._out_noise_amp.dispatch([_f32(self._noise_gain * (0.03 + 0.3 * e))])
-        self._out_noise_cutoff.dispatch([_f32(300.0 + 3000.0 * e ** 0.8)])
-        pan = math.cos(s["direction"]) * min(1.0, max(0.0, coherence))
-        self._out_noise_pan.dispatch([_f32(max(-1.0, min(1.0, pan)))])
-        density = 1.0 if count < 0 else 0.35 + 0.65 * min(1.0, count * self._inv_count_ref)
-        self._out_density.dispatch([_f32(density)])
-        self._out_chord.dispatch([np.array([self._degree], dtype=np.int32)])
+        for port, ratio in zip(self._out_pad_freqs, self._voice_ratios):
+            send(port, detune * ratio)
+        breath = 1.0 + self._breath * lfo
+        send(self._out_pad_amp, (0.03 + 0.09 * e) * (breath if breath > 0.0 else 0.0))
+        send(self._out_pad_cutoff, (250.0 + 3500.0 * e**0.7) * (1.0 + 0.15 * lfo))
+        send(self._out_noise_amp, self._noise_gain * (0.03 + 0.3 * e))
+        send(self._out_noise_cutoff, 300.0 + 3000.0 * e**0.8)
+        weight = coherence if coherence > 0.0 else 0.0
+        pan = math.cos(s["direction"]) * (weight if weight < 1.0 else 1.0)
+        pan = pan if pan < 1.0 else 1.0
+        send(self._out_noise_pan, pan if pan > -1.0 else -1.0)
+        if count < 0:
+            density = 1.0
+        else:
+            share = count * self._inv_count_ref
+            density = 0.35 + 0.65 * (share if share < 1.0 else 1.0)
+        send(self._out_density, density)
+        self._chord_value[0] = self._degree
+        self._out_chord.dispatch([self._chord_value])
         beta = s["beta"]
         if not math.isfinite(beta):
             beta = 0.0
-        summary = np.array([[energy, s["speed"], s["direction"], coherence, max(0.0, count), beta, e]], dtype=np.float32)
-        self._out_summary.dispatch([summary])
+        self._summary_value[0] = (energy, s["speed"], s["direction"], coherence, count if count > 0.0 else 0.0, beta, e)
+        self._out_summary.dispatch([self._summary_value])
 
     def set_properties(self, properties: dict[str, PropertyDataType]):
         if "scale" in properties:
@@ -492,6 +520,7 @@ class ScaleQuantizerNode(BaseNode):
         self._octaves = max(1, int(p["octaves"]))
         self._root_hz = float(p["root_hz"])
         self._max_notes = max(1, int(p["max_notes"]))
+        self._token_limit = float(self._max_notes)  # notes that can play at once
         self._rate = max(1e-3, float(p["rate"]))
         self._max_rate = max(0.0, float(p["max_rate"]))
         self._chord_bias = min(1.0, max(0.0, float(p["chord_bias"])))
@@ -548,25 +577,29 @@ class ScaleQuantizerNode(BaseNode):
         for onsets in values[0]:
             self._frame += 1
             rows, cols = onsets.shape
-            limit = max(1.0, float(self._max_notes))
-            self._tokens = min(limit, self._tokens + self._max_rate * self._density / self._rate)
-            notes = [(f, v, p) for (due, f, v, p) in self._runs if due <= self._frame]
-            self._runs = [r for r in self._runs if r[0] > self._frame]
+            tokens = self._tokens + self._max_rate * self._density / self._rate
+            self._tokens = tokens if tokens < self._token_limit else self._token_limit
+            if self._runs:
+                notes = [(f, v, p) for (due, f, v, p) in self._runs if due <= self._frame]
+                self._runs = [r for r in self._runs if r[0] > self._frame]
+            else:
+                notes = []
             played = np.zeros((rows, cols), dtype=bool)
 
-            cells = np.argwhere(onsets)
+            # Most frames have no onset: skip the cell search then.
+            cells = np.argwhere(onsets) if np.count_nonzero(onsets) else np.zeros((0, 2), np.intp)
             strength, flow = self._grids["strength"], self._grids["flow"]
             if strength is not None and strength.shape != (rows, cols):
                 strength = None
             if flow is not None and flow.shape != (rows, cols, 2):
                 flow = None
             if len(cells) and strength is not None:
-                cells = cells[np.argsort(-strength[cells[:, 0], cells[:, 1]], kind="stable")]
-            for r, c in cells[: self._max_notes]:
+                cells = cells[np.argsort(-strength[onsets], kind="stable")]  # strength[onsets] is in argwhere order
+            for r, c in cells[: self._max_notes].tolist():
                 if self._tokens < 1.0:
                     break
                 self._tokens -= 1.0
-                index = self.scale_index(int(r), rows)
+                index = self.scale_index(r, rows)
                 velocity = 0.7 if strength is None else 0.25 + 0.75 * float(strength[r, c])
                 pan = -1.0 + 2.0 * c / max(1, cols - 1)
                 notes.append((self.frequency(index), velocity, pan))

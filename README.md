@@ -128,9 +128,17 @@ clips without identifiable people: with the AI on, preview frames are sent to
 the LLM provider (free tiers may use inputs for training).
 
 Clips play at their own speed: on a 15 Hz clock, a 30 fps clip reads two
-frames per tick and the analysis takes the newest. Every frame is decoded, so
-4K clips cost CPU (with FFmpeg, about one core at 24–30 fps); a copy at
-1280×720 plays the same and decodes far faster.
+frames per tick, and `ValuesGetLast` passes on only the newest (the preview
+and the analysis handle one frame per tick). Every frame is decoded, scaled
+to 640×360 as it is read (see cv-nodes' VideoFileCapture readers):
+
+- Windows (Media Foundation) and macOS (AVFoundation) decode and scale on
+  the GPU, so a 4K clip costs about what a small one does.
+- Linux and Raspberry Pi read with the `ffmpeg` command when it is installed
+  (`sudo apt install ffmpeg`), on the hardware decoder where there is one:
+  HEVC on a Raspberry Pi 5 (H.264 is decoded on the CPU there), H.264 up to
+  1080p30 on a Raspberry Pi Zero 2 W or 4. Without `ffmpeg`, OpenCV's FFmpeg
+  converts every full frame on the CPU (about one core for 4K at 24–30 fps).
 
 Clips that work well:
 
@@ -174,7 +182,10 @@ cd tools/portability && uv run pytest -q              # nagare_core on the embed
 - `tools/portability/`: runs `nagare_core` with nonoha-core and portable
   nodes only, as an embedded host would.
 - `tools/dev/`: tools for nonoha development: `feed_frames.ts` feeds
-  synthetic frames into a running engine.
+  synthetic frames into a running engine; `measure_reader.py <clip>` shows
+  which video readers work on this machine, whether they decode in hardware
+  and the CPU per frame; `measure_core.py [clip]` shows the CPU `nagare_core`
+  needs per second of play (for checking a Mac or a Raspberry Pi).
 - View manifests (`<package>/static/views/manifest.json`, inside each
   plugin's Python package) are generated from the view
   modules with nonoha-editor's `packages/nonoha-views/bin/view-manifest.mjs`
