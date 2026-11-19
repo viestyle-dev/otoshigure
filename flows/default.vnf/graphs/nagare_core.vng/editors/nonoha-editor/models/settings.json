@@ -7,14 +7,14 @@
     },
     "MotionGrid_1": {
       "type": "BasicEngineNode",
-      "x": 573,
-      "y": 533,
+      "x": 580,
+      "y": 540,
       "preview": "energy"
     },
     "BlobCounter_1": {
       "type": "BasicEngineNode",
-      "x": 224,
-      "y": 177,
+      "x": 220,
+      "y": 180,
       "preview": "mask"
     },
     "FluctuationAnalyzer_1": {
@@ -39,8 +39,8 @@
     },
     "FlowToMusic_1": {
       "type": "BasicEngineNode",
-      "x": 1605,
-      "y": 482
+      "x": 1600,
+      "y": 460
     },
     "ScaleQuantizer_1": {
       "type": "BasicEngineNode",
@@ -116,8 +116,8 @@
     },
     "SoftClip_1": {
       "type": "BasicEngineNode",
-      "x": 4054,
-      "y": 821,
+      "x": 3980,
+      "y": 820,
       "preview": "frames"
     },
     "$input:frame": {
@@ -147,8 +147,8 @@
     },
     "$output:audio": {
       "type": "BasicPortNode",
-      "x": 4398,
-      "y": 836
+      "x": 4260,
+      "y": 820
     },
     "$output:primed": {
       "type": "BasicPortNode",
@@ -157,8 +157,8 @@
     },
     "$output:trigger": {
       "type": "BasicPortNode",
-      "x": 2334,
-      "y": 85
+      "x": 2240,
+      "y": 80
     },
     "$output:summary": {
       "type": "BasicPortNode",
@@ -192,23 +192,23 @@
     },
     "$output:beta": {
       "type": "BasicPortNode",
-      "x": 1261,
-      "y": 992
+      "x": 1260,
+      "y": 980
     },
     "$output:freqs": {
       "type": "BasicPortNode",
-      "x": 1261,
-      "y": 1090
+      "x": 1260,
+      "y": 1060
     },
     "$output:psd": {
       "type": "BasicPortNode",
-      "x": 1261,
-      "y": 1198
+      "x": 1260,
+      "y": 1180
     },
     "$output:notes": {
       "type": "BasicPortNode",
-      "x": 2334,
-      "y": 1095
+      "x": 2320,
+      "y": 1100
     },
     "$wp:AudioClock_1_time_2": {
       "type": "WaypointNode",
@@ -267,8 +267,8 @@
     },
     "$wp:ScenePreset_1_scale_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 1164
+      "x": 1369,
+      "y": 1149
     },
     "$wp:ScenePreset_1_scale_5": {
       "type": "WaypointNode",
@@ -340,15 +340,10 @@
       "x": 2778,
       "y": 938
     },
-    "$wp:ScenePreset_1_reverb_mix_9": {
-      "type": "WaypointNode",
-      "x": 3122,
-      "y": 902
-    },
     "$wp:ScenePreset_1_reverb_mix_10": {
       "type": "WaypointNode",
-      "x": 3466,
-      "y": 902
+      "x": 3629,
+      "y": 929
     },
     "$wp:MotionGrid_1_speed_3": {
       "type": "WaypointNode",
@@ -450,11 +445,6 @@
       "x": 2090,
       "y": 1027
     },
-    "$wp:Panner_2_frames_9": {
-      "type": "WaypointNode",
-      "x": 3122,
-      "y": 846
-    },
     "$wp:PolyVoice_1_frames_8": {
       "type": "WaypointNode",
       "x": 2778,
@@ -536,8 +526,8 @@
     },
     "$editor:FastTimeSeriesGraphNode_nclfo": {
       "type": "FastTimeSeriesGraphNode",
-      "x": 3077,
-      "y": 1428,
+      "x": 3080,
+      "y": 1420,
       "label": "1/f LFO (internal)",
       "data": {
         "xLength": 450,
@@ -563,8 +553,8 @@
     },
     "$editor:PluginViewNode_nclevel": {
       "type": "PluginViewNode",
-      "x": 4442,
-      "y": 1428,
+      "x": 4460,
+      "y": 1420,
       "label": "audio level",
       "width": 220,
       "height": 300,
@@ -671,7 +661,6 @@
         "$wp:ScenePreset_1_reverb_mix_6",
         "$wp:ScenePreset_1_reverb_mix_7",
         "$wp:ScenePreset_1_reverb_mix_8",
-        "$wp:ScenePreset_1_reverb_mix_9",
         "$wp:ScenePreset_1_reverb_mix_10"
       ]
     },
@@ -823,15 +812,6 @@
         "$wp:AudioClock_1_time_4",
         "$wp:AudioClock_1_time_5",
         "$wp:AudioClock_1_time_6"
-      ]
-    },
-    "Panner_2:frames-Mixer_2:in1": {
-      "source": "Panner_2",
-      "sourceHandle": "frames",
-      "target": "Mixer_2",
-      "targetHandle": "in1",
-      "waypoints": [
-        "$wp:Panner_2_frames_9"
       ]
     },
     "PolyVoice_1:frames-Mixer_2:in2": {

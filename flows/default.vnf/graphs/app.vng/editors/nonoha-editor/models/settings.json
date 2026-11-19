@@ -2,8 +2,8 @@
   "nodes": {
     "Clock_1": {
       "type": "BasicEngineNode",
-      "x": 224,
-      "y": 186
+      "x": 220,
+      "y": 180
     },
     "VideoFileCapture_1": {
       "type": "BasicEngineNode",
@@ -180,21 +180,6 @@
       "x": 668,
       "y": 165
     },
-    "$wp:$input:start_out_3": {
-      "type": "WaypointNode",
-      "x": 1012,
-      "y": 165
-    },
-    "$wp:$input:start_out_4": {
-      "type": "WaypointNode",
-      "x": 1356,
-      "y": 165
-    },
-    "$wp:$input:start_out_5": {
-      "type": "WaypointNode",
-      "x": 2044,
-      "y": 165
-    },
     "$wp:$input:start_out_6": {
       "type": "WaypointNode",
       "x": 2388,
@@ -210,21 +195,6 @@
       "x": 668,
       "y": 191
     },
-    "$wp:$input:scene_out_3": {
-      "type": "WaypointNode",
-      "x": 1012,
-      "y": 191
-    },
-    "$wp:$input:scene_out_4": {
-      "type": "WaypointNode",
-      "x": 1356,
-      "y": 191
-    },
-    "$wp:$input:scene_out_5": {
-      "type": "WaypointNode",
-      "x": 2044,
-      "y": 191
-    },
     "$wp:$input:scene_out_6": {
       "type": "WaypointNode",
       "x": 2388,
@@ -238,21 +208,6 @@
     "$wp:$input:stop_out_2": {
       "type": "WaypointNode",
       "x": 668,
-      "y": 91
-    },
-    "$wp:$input:stop_out_3": {
-      "type": "WaypointNode",
-      "x": 1012,
-      "y": 91
-    },
-    "$wp:$input:stop_out_4": {
-      "type": "WaypointNode",
-      "x": 1356,
-      "y": 91
-    },
-    "$wp:$input:stop_out_5": {
-      "type": "WaypointNode",
-      "x": 2044,
       "y": 91
     },
     "$wp:$input:stop_out_6": {
@@ -368,8 +323,8 @@
     },
     "$editor:ImageDisplayNode_appprev": {
       "type": "ImageDisplayNode",
-      "x": 3604,
-      "y": 40,
+      "x": 3600,
+      "y": 60,
       "label": "preview",
       "width": 400,
       "height": 300,
@@ -433,7 +388,7 @@
     "$editor:TriggerNode_appstop": {
       "type": "TriggerNode",
       "x": -220,
-      "y": 70,
+      "y": 60,
       "label": "stop",
       "data": {
         "boolValue": true
@@ -488,7 +443,8 @@
     "LogicalNot_1": {
       "type": "BasicEngineNode",
       "x": 224,
-      "y": 40
+      "y": 40,
+      "drawAs": null
     },
     "RealNumberValue_2": {
       "type": "BasicEngineNode",
@@ -531,9 +487,6 @@
       "waypoints": [
         "$wp:$input:start_out_1",
         "$wp:$input:start_out_2",
-        "$wp:$input:start_out_3",
-        "$wp:$input:start_out_4",
-        "$wp:$input:start_out_5",
         "$wp:$input:start_out_6"
       ]
     },
@@ -545,9 +498,6 @@
       "waypoints": [
         "$wp:$input:scene_out_1",
         "$wp:$input:scene_out_2",
-        "$wp:$input:scene_out_3",
-        "$wp:$input:scene_out_4",
-        "$wp:$input:scene_out_5",
         "$wp:$input:scene_out_6"
       ]
     },
@@ -559,9 +509,6 @@
       "waypoints": [
         "$wp:$input:stop_out_1",
         "$wp:$input:stop_out_2",
-        "$wp:$input:stop_out_3",
-        "$wp:$input:stop_out_4",
-        "$wp:$input:stop_out_5",
         "$wp:$input:stop_out_6",
         "$wp:$input:stop_out_7"
       ]
