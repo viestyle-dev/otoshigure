@@ -320,23 +320,8 @@
     },
     "$wp:ScenePreset_1_reverb_mix_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 1272
-    },
-    "$wp:ScenePreset_1_reverb_mix_3": {
-      "type": "WaypointNode",
-      "x": 1017,
-      "y": 1272
-    },
-    "$wp:ScenePreset_1_reverb_mix_4": {
-      "type": "WaypointNode",
-      "x": 1361,
-      "y": 1272
-    },
-    "$wp:ScenePreset_1_reverb_mix_5": {
-      "type": "WaypointNode",
-      "x": 1726,
-      "y": 1254
+      "x": 709,
+      "y": 1249
     },
     "$wp:ScenePreset_1_reverb_mix_6": {
       "type": "WaypointNode",
@@ -455,8 +440,8 @@
     },
     "$wp:FlowToMusic_1_noise_pan_7": {
       "type": "WaypointNode",
-      "x": 2434,
-      "y": 749
+      "x": 2429,
+      "y": 769
     },
     "$wp:AudioClock_1_time_6": {
       "type": "WaypointNode",
@@ -681,9 +666,6 @@
       "targetHandle": "mix",
       "waypoints": [
         "$wp:ScenePreset_1_reverb_mix_2",
-        "$wp:ScenePreset_1_reverb_mix_3",
-        "$wp:ScenePreset_1_reverb_mix_4",
-        "$wp:ScenePreset_1_reverb_mix_5",
         "$wp:ScenePreset_1_reverb_mix_6",
         "$wp:ScenePreset_1_reverb_mix_7",
         "$wp:ScenePreset_1_reverb_mix_8",
