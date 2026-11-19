@@ -37,8 +37,8 @@
     },
     "Resize_2": {
       "type": "BasicEngineNode",
-      "x": 1944,
-      "y": 551
+      "x": 1940,
+      "y": 560
     },
     "Imencode_1": {
       "type": "BasicEngineNode",

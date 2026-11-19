@@ -40,22 +40,22 @@
     "FlowToMusic_1": {
       "type": "BasicEngineNode",
       "x": 1600,
-      "y": 460
+      "y": 440
     },
     "ScaleQuantizer_1": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 1087
+      "x": 2000,
+      "y": 1080
     },
     "SceneChangeDetector_1": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 70
+      "x": 2000,
+      "y": 60
     },
     "Oscillator_1": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 435
+      "x": 2000,
+      "y": 440
     },
     "Oscillator_2": {
       "type": "BasicEngineNode",
@@ -74,8 +74,8 @@
     },
     "ModFilter_1": {
       "type": "BasicEngineNode",
-      "x": 2678,
-      "y": 666
+      "x": 2680,
+      "y": 660
     },
     "Panner_1": {
       "type": "BasicEngineNode",
@@ -147,8 +147,8 @@
     },
     "$output:audio": {
       "type": "BasicPortNode",
-      "x": 4260,
-      "y": 820
+      "x": 4240,
+      "y": 840
     },
     "$output:primed": {
       "type": "BasicPortNode",
@@ -158,7 +158,7 @@
     "$output:trigger": {
       "type": "BasicPortNode",
       "x": 2240,
-      "y": 80
+      "y": 60
     },
     "$output:summary": {
       "type": "BasicPortNode",
@@ -172,13 +172,13 @@
     },
     "$output:energy": {
       "type": "BasicPortNode",
-      "x": 917,
-      "y": 393
+      "x": 920,
+      "y": 420
     },
     "$output:onsets": {
       "type": "BasicPortNode",
-      "x": 917,
-      "y": 579
+      "x": 920,
+      "y": 580
     },
     "$output:vectors": {
       "type": "BasicPortNode",
@@ -187,8 +187,8 @@
     },
     "$output:count": {
       "type": "BasicPortNode",
-      "x": 573,
-      "y": 101
+      "x": 560,
+      "y": 100
     },
     "$output:beta": {
       "type": "BasicPortNode",
@@ -327,13 +327,8 @@
     },
     "$wp:ScenePreset_1_reverb_mix_6": {
       "type": "WaypointNode",
-      "x": 2090,
-      "y": 1254
-    },
-    "$wp:ScenePreset_1_reverb_mix_7": {
-      "type": "WaypointNode",
-      "x": 2434,
-      "y": 1061
+      "x": 2289,
+      "y": 1309
     },
     "$wp:ScenePreset_1_reverb_mix_8": {
       "type": "WaypointNode",
@@ -553,8 +548,8 @@
     },
     "$editor:PluginViewNode_nclevel": {
       "type": "PluginViewNode",
-      "x": 4460,
-      "y": 1420,
+      "x": 4400,
+      "y": 1380,
       "label": "audio level",
       "width": 220,
       "height": 300,
@@ -659,7 +654,6 @@
       "waypoints": [
         "$wp:ScenePreset_1_reverb_mix_2",
         "$wp:ScenePreset_1_reverb_mix_6",
-        "$wp:ScenePreset_1_reverb_mix_7",
         "$wp:ScenePreset_1_reverb_mix_8",
         "$wp:ScenePreset_1_reverb_mix_10"
       ]
