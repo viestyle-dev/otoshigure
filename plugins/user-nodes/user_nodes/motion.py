@@ -48,11 +48,11 @@ class MotionOnsetsNode(BaseNode):
         )
 
     PROPERTIES = {
-        "rise": {"description": "Energy over the cell's baseline that fires an onset (ratio)", "default_value": 1.8},
-        "rearm": {"description": "Ratio to the baseline below which the cell can fire again", "default_value": 1.2},
-        "floor": {"description": "Smallest rise in pixels per frame (ignores flicker in still areas)", "default_value": 0.03},
-        "baseline_seconds": {"description": "Time constant of each cell's baseline in seconds", "default_value": 4.0},
-        "rate": {"description": "energy values per second (the frame rate)", "default_value": 15.0},
+        "rise": {"description": "Energy over the cell's baseline that fires an onset (ratio)", "data_type": "f64", "default_value": 1.8},
+        "rearm": {"description": "Ratio to the baseline below which the cell can fire again", "data_type": "f64", "default_value": 1.2},
+        "floor": {"description": "Smallest rise in pixels per frame (ignores flicker in still areas)", "data_type": "f64", "default_value": 0.03},
+        "baseline_seconds": {"description": "Time constant of each cell's baseline in seconds", "data_type": "f64", "default_value": 4.0},
+        "rate": {"description": "energy values per second (the frame rate)", "data_type": "f64", "default_value": 15.0},
     }
 
     def __init__(self, name: str):

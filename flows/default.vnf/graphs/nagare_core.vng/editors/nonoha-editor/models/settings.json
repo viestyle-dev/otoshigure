@@ -562,6 +562,84 @@
       "type": "BasicEngineNode",
       "x": 1361,
       "y": 932
+    },
+    "RealNumberValue_4": {
+      "type": "BasicEngineNode",
+      "x": 1380,
+      "y": 60,
+      "data": {
+        "name": "RealNumberValue_4",
+        "type": "RealNumberValue",
+        "properties": {
+          "value_type": "f32",
+          "default": 0,
+          "dispatch_on_init": true
+        },
+        "inputs": [
+          {
+            "name": "@value_type",
+            "values": [
+              {
+                "name": null,
+                "type": "str",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@default",
+            "values": [
+              {
+                "name": null,
+                "type": "f64",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@dispatch_on_init",
+            "values": [
+              {
+                "name": null,
+                "type": "bool",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "dispatch",
+            "values": [
+              {
+                "name": null,
+                "type": "any",
+                "dispatch_flag": false
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "value",
+            "values": [
+              {
+                "name": null,
+                "type": "f32"
+              }
+            ]
+          }
+        ],
+        "property_groups": []
+      }
+    },
+    "$editor:CommentNode_mwoiw7wagxp546": {
+      "type": "CommentNode",
+      "x": 1200,
+      "y": 80,
+      "data": {
+        "comment": "Sampling rate"
+      },
+      "width": 454,
+      "height": 134
     }
   },
   "editor_edges": {

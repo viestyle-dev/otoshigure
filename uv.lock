@@ -68,7 +68,7 @@ wheels = [
 
 [[package]]
 name = "audio-nodes"
-version = "1.1.0"
+version = "1.2.0"
 source = { directory = "plugins/audio-nodes" }
 dependencies = [
     { name = "numpy" },
@@ -241,7 +241,7 @@ wheels = [
 
 [[package]]
 name = "cv-nodes"
-version = "1.0.0"
+version = "1.1.0"
 source = { directory = "plugins/cv-nodes" }
 dependencies = [
     { name = "numpy" },
@@ -311,7 +311,7 @@ wheels = [
 
 [[package]]
 name = "genai-nodes"
-version = "0.1.0"
+version = "0.2.0"
 source = { directory = "plugins/genai-nodes" }
 dependencies = [
     { name = "anthropic", marker = "sys_platform != 'android' and sys_platform != 'ios'" },
@@ -328,7 +328,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "nonoha-core", git = "https://github.com/viestyle-dev/nonoha-core.git?rev=8ed784d8c316254d51050f1a0857d22ffde68d2e" },
+    { name = "nonoha-core", git = "https://github.com/viestyle-dev/nonoha-core.git?rev=v1.1.0" },
     { name = "pytest", specifier = ">=8.0" },
 ]
 
@@ -496,7 +496,7 @@ wheels = [
 
 [[package]]
 name = "nonoha-core"
-version = "1.1.0.dev0"
+version = "1.2.0"
 source = { directory = "nonoha-engine/packages/nonoha-core" }
 dependencies = [
     { name = "numpy" },
@@ -517,7 +517,7 @@ dev = [
 
 [[package]]
 name = "nonoha-engine"
-version = "1.1.0.dev0"
+version = "1.2.0"
 source = { directory = "nonoha-engine" }
 dependencies = [
     { name = "cryptography" },
@@ -1113,7 +1113,7 @@ wheels = [
 
 [[package]]
 name = "user-nodes"
-version = "0.1.0"
+version = "0.2.0"
 source = { directory = "plugins/user-nodes" }
 dependencies = [
     { name = "numpy" },

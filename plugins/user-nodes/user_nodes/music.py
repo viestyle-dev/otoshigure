@@ -270,14 +270,15 @@ class FlowToMusicNode(BaseNode):
         "energy_gain": {"description": "How lively the motion plays (wire from ScenePreset)", "data_type": "f64", "default_value": 1.0},
         "noise_gain": {"description": "Noise level (wire from ScenePreset)", "data_type": "f64", "default_value": 1.0},
         "energy_floor": {"description": "Smallest motion reference in pixels per frame: motion below it stays quiet",
+                         "data_type": "f64",
                          "default_value": 0.08},
         "adapt_seconds": {"description": "Seconds for the motion reference to settle when the motion calms down "
-                          "(it rises 8 times faster)", "default_value": 12.0},
-        "count_ref": {"description": "Object count that gives full note density", "default_value": 12.0},
-        "breath": {"description": "How strongly the lfo moves the pad level (0-1)", "default_value": 0.3},
-        "chord_hold": {"description": "Shortest time on a chord in seconds (0 = the harmony stays)", "default_value": 8.0},
-        "rate": {"description": "mean_energy values per second (the frame rate)", "default_value": 15.0},
-        "seed": {"description": "Random seed for the chord choices (0 = different every run)", "default_value": 0},
+                          "(it rises 8 times faster)", "data_type": "f64", "default_value": 12.0},
+        "count_ref": {"description": "Object count that gives full note density", "data_type": "f64", "default_value": 12.0},
+        "breath": {"description": "How strongly the lfo moves the pad level (0-1)", "data_type": "f64", "default_value": 0.3},
+        "chord_hold": {"description": "Shortest time on a chord in seconds (0 = the harmony stays)", "data_type": "f64", "default_value": 8.0},
+        "rate": {"description": "mean_energy values per second (the frame rate)", "data_type": "f64", "default_value": 15.0},
+        "seed": {"description": "Random seed for the chord choices (0 = different every run)", "data_type": "i32", "default_value": 0},
     }
 
     def __init__(self, name: str):
@@ -481,17 +482,18 @@ class ScaleQuantizerNode(BaseNode):
     PROPERTIES = {
         "scale": {"description": "Scale: " + ", ".join(SCALES), "data_type": "str", "default_value": "yo"},
         "root_hz": {"description": "Lowest note in Hz", "data_type": "f64", "default_value": 196.0},
-        "octaves": {"description": "Pitch range in octaves", "default_value": 2},
-        "max_notes": {"description": "Maximum new notes per frame", "default_value": 2},
-        "max_rate": {"description": "Notes per second at full density", "default_value": 4.0},
-        "chord_bias": {"description": "Chance (0-1) that a note off the chord moves to a chord tone", "default_value": 0.6},
+        "octaves": {"description": "Pitch range in octaves", "data_type": "i32", "default_value": 2},
+        "max_notes": {"description": "Maximum new notes per frame", "data_type": "i32", "default_value": 2},
+        "max_rate": {"description": "Notes per second at full density", "data_type": "f64", "default_value": 4.0},
+        "chord_bias": {"description": "Chance (0-1) that a note off the chord moves to a chord tone", "data_type": "f64", "default_value": 0.6},
         "run_threshold": {"description": "Flow length (0-1) from which a cell plays a run; above 1 = no runs",
+                          "data_type": "f64",
                           "default_value": 0.6},
-        "run_notes": {"description": "Notes added by a run", "default_value": 2},
-        "run_step": {"description": "Seconds between the notes of a run", "default_value": 0.13},
-        "run_gap": {"description": "Shortest time between the starts of two runs in seconds", "default_value": 2.0},
-        "rate": {"description": "onsets values per second (the frame rate)", "default_value": 15.0},
-        "seed": {"description": "Random seed for the chord leaning (0 = different every run)", "default_value": 0},
+        "run_notes": {"description": "Notes added by a run", "data_type": "i32", "default_value": 2},
+        "run_step": {"description": "Seconds between the notes of a run", "data_type": "f64", "default_value": 0.13},
+        "run_gap": {"description": "Shortest time between the starts of two runs in seconds", "data_type": "f64", "default_value": 2.0},
+        "rate": {"description": "onsets values per second (the frame rate)", "data_type": "f64", "default_value": 15.0},
+        "seed": {"description": "Random seed for the chord leaning (0 = different every run)", "data_type": "i32", "default_value": 0},
     }
 
     def __init__(self, name: str):
@@ -666,12 +668,12 @@ class SceneChangeDetectorNode(BaseNode):
         )
 
     PROPERTIES = {
-        "threshold": {"description": "Relative change that counts as a new scene", "default_value": 0.35},
-        "cooldown": {"description": "Minimum seconds between automatic triggers", "default_value": 30.0},
-        "warmup": {"description": "Seconds of features before the first trigger", "default_value": 5.0},
-        "force_guard": {"description": "Minimum seconds between forced triggers", "default_value": 2.0},
-        "fast": {"description": "Fast average weight per update (0-1)", "default_value": 0.3},
-        "slow": {"description": "Slow average weight per update (0-1)", "default_value": 0.02},
+        "threshold": {"description": "Relative change that counts as a new scene", "data_type": "f64", "default_value": 0.35},
+        "cooldown": {"description": "Minimum seconds between automatic triggers", "data_type": "f64", "default_value": 30.0},
+        "warmup": {"description": "Seconds of features before the first trigger", "data_type": "f64", "default_value": 5.0},
+        "force_guard": {"description": "Minimum seconds between forced triggers", "data_type": "f64", "default_value": 2.0},
+        "fast": {"description": "Fast average weight per update (0-1)", "data_type": "f64", "default_value": 0.3},
+        "slow": {"description": "Slow average weight per update (0-1)", "data_type": "f64", "default_value": 0.02},
     }
 
     def __init__(self, name: str, clock=time.monotonic):

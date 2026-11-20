@@ -129,12 +129,12 @@ class FluctuationAnalyzerNode(BaseNode):
         )
 
     PROPERTIES = {
-        "rate": {"description": "Sample rate of the input signal in Hz", "default_value": 15.0},
-        "window": {"description": "Analysis window in samples", "default_value": 512},
-        "hop": {"description": "Samples between analyses", "default_value": 15},
-        "f_lo": {"description": "Lowest frequency of the slope fit (Hz)", "default_value": 0.05},
-        "f_hi": {"description": "Highest frequency of the slope fit (Hz)", "default_value": 3.0},
-        "min_fill": {"description": "Minimum window fill (0-1) before reporting", "default_value": 0.25},
+        "rate": {"description": "Sample rate of the input signal in Hz", "data_type": "f64", "default_value": 15.0},
+        "window": {"description": "Analysis window in samples", "data_type": "i32", "default_value": 512},
+        "hop": {"description": "Samples between analyses", "data_type": "i32", "default_value": 15},
+        "f_lo": {"description": "Lowest frequency of the slope fit (Hz)", "data_type": "f64", "default_value": 0.05},
+        "f_hi": {"description": "Highest frequency of the slope fit (Hz)", "data_type": "f64", "default_value": 3.0},
+        "min_fill": {"description": "Minimum window fill (0-1) before reporting", "data_type": "f64", "default_value": 0.25},
     }
 
     def __init__(self, name: str):
@@ -257,12 +257,12 @@ class FluctuationLFONode(BaseNode):
         )
 
     PROPERTIES = {
-        "beta": {"description": "Initial exponent", "default_value": 1.0},
-        "depth": {"description": "Output scale", "default_value": 1.0},
-        "shortest": {"description": "Shortest time constant in seconds", "default_value": 0.1},
-        "octaves": {"description": "Number of octave-spaced components", "default_value": 8},
-        "sample_rate": {"description": "Sample rate of the clock in Hz", "default_value": 44100},
-        "seed": {"description": "Random seed (0 = different every run)", "default_value": 0},
+        "beta": {"description": "Initial exponent", "data_type": "f64", "default_value": 1.0},
+        "depth": {"description": "Output scale", "data_type": "f64", "default_value": 1.0},
+        "shortest": {"description": "Shortest time constant in seconds", "data_type": "f64", "default_value": 0.1},
+        "octaves": {"description": "Number of octave-spaced components", "data_type": "i32", "default_value": 8},
+        "sample_rate": {"description": "Sample rate of the clock in Hz", "data_type": "i32", "default_value": 44100},
+        "seed": {"description": "Random seed (0 = different every run)", "data_type": "i32", "default_value": 0},
     }
 
     def __init__(self, name: str):

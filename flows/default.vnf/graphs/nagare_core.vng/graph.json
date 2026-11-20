@@ -108,27 +108,30 @@
       "type": "Oscillator",
       "properties": {
         "waveform": "saw",
+        "frequency": 220.0,
         "amplitude": 0.0,
-        "sample_rate": 44100,
-        "glide": 0.3
+        "glide": 0.3,
+        "sample_rate": 44100
       }
     },
     "Oscillator_2": {
       "type": "Oscillator",
       "properties": {
         "waveform": "saw",
+        "frequency": 220.0,
         "amplitude": 0.0,
-        "sample_rate": 44100,
-        "glide": 0.3
+        "glide": 0.3,
+        "sample_rate": 44100
       }
     },
     "Oscillator_3": {
       "type": "Oscillator",
       "properties": {
         "waveform": "triangle",
+        "frequency": 220.0,
         "amplitude": 0.0,
-        "sample_rate": 44100,
-        "glide": 0.3
+        "glide": 0.3,
+        "sample_rate": 44100
       }
     },
     "Mixer_1": {
@@ -215,6 +218,14 @@
       "properties": {
         "drive": 1.0,
         "channels": 2
+      }
+    },
+    "RealNumberValue_4": {
+      "type": "RealNumberValue",
+      "properties": {
+        "value_type": "i32",
+        "default": 44100,
+        "dispatch_on_init": true
       }
     }
   },
@@ -612,6 +623,22 @@
     {
       "source": "ScaleQuantizer_1.played",
       "target": ".onsets"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Oscillator_1.@sample_rate"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Oscillator_2.@sample_rate"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Oscillator_3.@sample_rate"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Noise_1.@sample_rate"
     }
   ]
 }

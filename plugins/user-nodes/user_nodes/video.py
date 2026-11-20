@@ -43,7 +43,7 @@ class VideoPacerNode(BaseNode):
         )
 
     PROPERTIES = {
-        "rate": {"description": "Clock ticks per second", "default_value": 15.0},
+        "rate": {"description": "Clock ticks per second", "data_type": "f64", "default_value": 15.0},
     }
 
     def __init__(self, name: str):
