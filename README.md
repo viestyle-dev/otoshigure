@@ -181,8 +181,9 @@ cd tools/portability && uv run pytest -q              # nagare_core on the embed
 ```
 
 - `tools/layout/`: writes the graphs' editor layouts (`settings.json`) from
-  `graph.json` and `node_shapes.json` (each node's ports). Run it with the
-  engine stopped; it replaces the layout arranged in the editor.
+  `graph.json` and `node_shapes.json` (each node's ports), on the editor's
+  grid. Run it with the engine stopped; it replaces the layout arranged in
+  the editor.
 - `tools/portability/`: runs `nagare_core` with nonoha-core and portable
   nodes only, as an embedded host would.
 - `tools/dev/`: tools for nonoha development: `feed_frames.ts` feeds

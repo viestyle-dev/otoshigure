@@ -8,25 +8,61 @@
 - Order within layers by barycenter sweeps, then y by iterative alignment
   to the connected handles.
 - Dummies become editor waypoints ($wp:...), referenced by editor_edges.
+- Everything is placed on the editor's grid, so what it writes is what a drag
+  in the editor would leave.
 """
 
 from __future__ import annotations
 
 import json
+import math
 from collections import defaultdict
 
-# Rendered geometry of nonoha-editor nodes (measured at zoom 1).
-OUT_FIRST, OUT_PITCH = 47, 19.8
-IN_FIRST, IN_PITCH = 45, 16.0
-PROP_FROM_BOTTOM, PROP_PITCH = 40, 24
-PORT_SIZE = 64
+# The editor's grid (nonoha-editor src/lib/graph/grid.ts). A node's top-left is
+# on a multiple of ROW. Its ports are in rows of ROW: inputs and outputs side by
+# side from PORTS_TOP below the node's top, then the "Properties" row and one
+# row per shown property; a port is in the middle of its row. A graph port node
+# is three rows across with its ports in the middle. A waypoint is stored as
+# its center, in the middle of a row. A port with several values has a row per
+# value under its own (a shape's "input_rows" / "output_rows": rows per port).
+ROW = 20
+PORTS_TOP = 2 * ROW
+PORT_SIZE = 3 * ROW
 BADGE = 48  # rate slot shown at >= 100% zoom
-WAYPOINT_HALF = 12
-GAP_X = 120
-GAP_NODE = 34
-GAP_DUMMY = 18
-DUMMY_H = 8
-TOP = 70
+GAP_X = 6 * ROW
+GAP_NODE = 2 * ROW
+TOP = 4 * ROW
+
+
+def snap(value: float) -> int:
+    """`value` on the nearest grid line."""
+    return math.floor(value / ROW + 0.5) * ROW
+
+
+def rows(size: float) -> int:
+    """`size` up to whole rows."""
+    return math.ceil(size / ROW) * ROW
+
+
+def row_center(value: float) -> int:
+    """`value` on the nearest row's middle (where ports and waypoints are)."""
+    return snap(value - ROW / 2) + ROW // 2
+
+
+def port_rows(shape: dict, side: str) -> list[int]:
+    """Rows each port of `side` ("input" / "output") takes: its own and one per value when it has several."""
+    return shape.get(f"{side}_rows") or [1] * len(shape[f"{side}s"])
+
+
+# Nodes that show their value under their ports (two rows for one line of it)
+VALUE_NODES = {"RealNumberValue", "ComplexNumberValue", "StringValue", "ArrayValue"}
+
+
+def body_rows(shape: dict) -> int:
+    """Rows between the header and the properties: the ports (inputs and
+    outputs side by side) and, on a value node, its value."""
+    ports = max(sum(port_rows(shape, "input")), sum(port_rows(shape, "output")))
+    return ports + (2 if shape["type"] in VALUE_NODES else 0)
 
 
 def split(endpoint: str) -> tuple[str, str]:
@@ -60,19 +96,19 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
     def width_of(n):
         if n.startswith("$"):
             return PORT_SIZE
-        return sizes.get(n, (176, 100))[0] + BADGE
+        return rows(sizes.get(n, (176, 100))[0] + BADGE)
 
     def height_of(n):
         if n.startswith("$"):
             return PORT_SIZE
-        return sizes.get(n, (176, 100))[1]
+        return rows(sizes.get(n, (176, 100))[1])
 
     def out_dy(n, port):
         if n.startswith("$"):
             return PORT_SIZE / 2
         outs = shapes[n]["outputs"]
         i = outs.index(port) if port in outs else 0
-        return OUT_FIRST + i * OUT_PITCH
+        return PORTS_TOP + sum(port_rows(shapes[n], "output")[:i]) * ROW + ROW / 2
 
     def in_dy(n, port):
         if n.startswith("$"):
@@ -80,12 +116,18 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
         shape = shapes[n]
         base = port.split(".")[0]
         if base.startswith("@"):
-            props = shape["props"]
-            k = props.index(base) if base in props else 0
-            return height_of(n) - PROP_FROM_BOTTOM + k * PROP_PITCH
+            # Below the port rows and the "Properties" row; of the properties, the connected ones show
+            shown = [p for p in shape["props"] if p in connected_props[n]]
+            k = shown.index(base) if base in shown else 0
+            return PORTS_TOP + (body_rows(shape) + 1 + k) * ROW + ROW / 2
         ins = shape["inputs"]
         j = ins.index(base) if base in ins else 0
-        return IN_FIRST + j * IN_PITCH
+        return PORTS_TOP + sum(port_rows(shape, "input")[:j]) * ROW + ROW / 2
+
+    connected_props = defaultdict(set)
+    for _, _, t, tp in edges:
+        if tp and tp.startswith("@"):
+            connected_props[t].add(tp.split(".")[0])
 
     # --- feedback edges -----------------------------------------------------------
     # Depth-first from the graph inputs (then from nodes without inputs): an
@@ -170,12 +212,12 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
             key = ("dummy", s, sp, l)
             d = items.get(key)
             if d is None:
-                d = items[key] = Item(key, "dummy", 0, DUMMY_H, l)
+                d = items[key] = Item(key, "dummy", 0, ROW, l)  # a waypoint: one row
             if not any(p is prev for p, _, _ in d.preds):
-                d.preds.append((prev, prev_dy, DUMMY_H / 2))
-                prev.succs.append((d, DUMMY_H / 2, prev_dy))
+                d.preds.append((prev, prev_dy, ROW / 2))
+                prev.succs.append((d, ROW / 2, prev_dy))
             chain.append(key)
-            prev, prev_dy = d, DUMMY_H / 2
+            prev, prev_dy = d, ROW / 2
         t_dy = in_dy(t, tp) if tp else PORT_SIZE / 2
         b.preds.append((prev, prev_dy, t_dy))
         prev.succs.append((b, t_dy, prev_dy))
@@ -207,7 +249,9 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
 
     # --- y: align to connected handles, keep order and spacing ------------------------
     def gap(a, b):
-        return GAP_DUMMY if a.kind == "dummy" or b.kind == "dummy" else GAP_NODE
+        # Waypoints of a bus sit on adjacent rows; a row is left free beside a node
+        dummies = (a.kind == "dummy") + (b.kind == "dummy")
+        return (GAP_NODE, ROW, 0)[dummies]
 
     for l in range(n_layers):
         y = TOP
@@ -235,7 +279,7 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
                 top = sum(desired[k] - offsets[k - p[0]] for k in members) / len(offsets)
                 blocks[-2:] = [[p[0], c[1], top]]
         for start, end, top in blocks:
-            y = max(top, TOP)
+            y = max(snap(top), TOP)
             for k in range(start, end + 1):
                 ls[k].y = y
                 if k < end:
@@ -264,10 +308,10 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
         it.y += shift
 
     # --- x ----------------------------------------------------------------------------------
-    col_x, x = [], 40.0
+    col_x, x = [], 2 * ROW
     for l in range(n_layers):
         col_x.append(x)
-        w = max((it.width for it in layers[l] if it.kind != "dummy"), default=60)
+        w = max((it.width for it in layers[l] if it.kind != "dummy"), default=PORT_SIZE)
         x += w + GAP_X
     total_width = x
 
@@ -275,36 +319,36 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
     for it in items.values():
         if it.kind == "dummy":
             continue
-        entry = {"type": "BasicEngineNode" if it.kind == "node" else "BasicPortNode", "x": round(col_x[it.layer]), "y": round(it.y)}
+        entry = {"type": "BasicEngineNode" if it.kind == "node" else "BasicPortNode", "x": col_x[it.layer], "y": int(it.y)}
         settings_nodes[it.key] = entry
 
-    # Waypoints: one per dummy, centered in its column at the dummy's y.
+    # Waypoints: one per dummy, in the middle of its column and of the dummy's
+    # row. The editor keeps a waypoint's center.
     wp_ids = {}
     for key, it in items.items():
         if it.kind != "dummy":
             continue
-        layer_w = max((o.width for o in layers[it.layer] if o.kind != "dummy"), default=60)
+        layer_w = max((o.width for o in layers[it.layer] if o.kind != "dummy"), default=PORT_SIZE)
         _, src, port, l = key
         wp_id = f"$wp:{src}_{port or 'out'}_{l}".replace(".", "_")
         wp_ids[key] = wp_id
-        cy = it.y + DUMMY_H / 2
         settings_nodes[wp_id] = {
             "type": "WaypointNode",
-            "x": round(col_x[l] + layer_w / 2 - WAYPOINT_HALF),
-            "y": round(cy - WAYPOINT_HALF),
+            "x": row_center(col_x[l] + layer_w / 2),
+            "y": int(it.y) + ROW // 2,
         }
 
     bottom_y = max(it.y + it.height for it in items.values() if it.kind != "dummy")
     for k, edge in enumerate(sorted(back)):
         s, sp, t, tp = edge
         a, b = items[s], items[t]
-        lane = bottom_y + 40 + 24 * k
+        lane = int(bottom_y) + (2 + k) * ROW + ROW // 2  # one row per loop, below the graph
         right = col_x[a.layer] + a.width + 30
         left = col_x[b.layer] - 30
         ids = []
         for j, x_c in enumerate((right, left)):
             wp_id = f"$wp:back_{s}_{sp or 'out'}_{j}".replace(".", "_")
-            settings_nodes[wp_id] = {"type": "WaypointNode", "x": round(x_c - WAYPOINT_HALF), "y": round(lane - WAYPOINT_HALF)}
+            settings_nodes[wp_id] = {"type": "WaypointNode", "x": row_center(x_c), "y": lane}
             ids.append(wp_id)
         wp_ids[("back",) + edge] = None
         chains[edge] = ids
@@ -322,14 +366,20 @@ def layout(graph: dict, shapes: dict, sizes: dict) -> dict:
             "waypoints": [k if isinstance(k, str) else wp_ids[k] for k in chain],
         }
 
-    bottom = max(it.y + it.height for it in items.values()) + 24 * len(back) + (40 if back else 0)
-    settings_nodes["$graph"] = {"x": 20, "y": 20, "width": round(total_width), "height": round(bottom + 60)}
+    bottom = max(it.y + it.height for it in items.values()) + ROW * len(back) + (2 * ROW if back else 0)
+    settings_nodes["$graph"] = {"x": ROW, "y": ROW, "width": rows(total_width), "height": rows(bottom + 3 * ROW)}
     geometry = {
         it.key: (col_x[it.layer], it.y, it.width, it.height)
         for it in items.values()
         if it.kind != "dummy"
     }
-    return {"nodes": settings_nodes, "editor_edges": editor_edges, "width": total_width, "height": bottom + 60, "geometry": geometry}
+    return {
+        "nodes": settings_nodes,
+        "editor_edges": editor_edges,
+        "width": rows(total_width),
+        "height": rows(bottom + 3 * ROW),
+        "geometry": geometry,
+    }
 
 
 def edge_id(source, source_handle, target, target_handle):

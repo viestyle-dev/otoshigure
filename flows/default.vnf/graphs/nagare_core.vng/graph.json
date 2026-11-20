@@ -60,17 +60,17 @@
     "ScenePreset_1": {
       "type": "ScenePreset",
       "properties": {
-        "scene": "forest",
+        "scene": "crosswalk",
         "follow_ai": true
       }
     },
     "FlowToMusic_1": {
       "type": "FlowToMusic",
       "properties": {
-        "root_hz": 196.0,
-        "scale": "yo",
-        "energy_gain": 0.85,
-        "noise_gain": 1.0,
+        "root_hz": 220.0,
+        "scale": "minyo",
+        "energy_gain": 0.95,
+        "noise_gain": 0.6,
         "energy_floor": 0.08,
         "adapt_seconds": 12.0,
         "count_ref": 12.0,
@@ -83,8 +83,8 @@
     "ScaleQuantizer_1": {
       "type": "ScaleQuantizer",
       "properties": {
-        "scale": "yo",
-        "root_hz": 196.0,
+        "scale": "minyo",
+        "root_hz": 220.0,
         "octaves": 2,
         "max_notes": 2,
         "max_rate": 4.0,
@@ -161,7 +161,7 @@
     "Noise_1": {
       "type": "Noise",
       "properties": {
-        "color": "pink",
+        "color": "white",
         "amplitude": 0.0,
         "glide": 0.3,
         "seed": 0,
@@ -189,7 +189,7 @@
     "PolyVoice_1": {
       "type": "PolyVoice",
       "properties": {
-        "voice": "chime",
+        "voice": "pluck",
         "decay": 2.5,
         "brightness": 0.6,
         "gain": 0.18,
@@ -227,6 +227,22 @@
         "default": 44100,
         "dispatch_on_init": true
       }
+    },
+    "AudioGain_5": {
+      "type": "AudioGain",
+      "properties": {
+        "channels": 2,
+        "sample_rate": 44100,
+        "ramp_seconds": 0.05
+      }
+    },
+    "RealNumberValue_6": {
+      "type": "RealNumberValue",
+      "properties": {
+        "value_type": "f32",
+        "default": 1.0,
+        "dispatch_on_init": true
+      }
     }
   },
   "inputs": {
@@ -253,6 +269,11 @@
     "ai_json": {
       "types": [
         "str"
+      ]
+    },
+    "audio_gain": {
+      "types": [
+        "f32"
       ]
     }
   },
@@ -541,10 +562,6 @@
       "target": "SoftClip_1.frames"
     },
     {
-      "source": "SoftClip_1.frames",
-      "target": ".audio"
-    },
-    {
       "source": "AudioClock_1.primed",
       "target": ".primed"
     },
@@ -639,6 +656,22 @@
     {
       "source": "RealNumberValue_4.value",
       "target": "Noise_1.@sample_rate"
+    },
+    {
+      "source": ".audio_gain",
+      "target": "AudioGain_5.gain"
+    },
+    {
+      "source": "RealNumberValue_6.value",
+      "target": "AudioGain_5.gain"
+    },
+    {
+      "source": "SoftClip_1.frames",
+      "target": "AudioGain_5.frames"
+    },
+    {
+      "source": "AudioGain_5.frames",
+      "target": ".audio"
     }
   ]
 }

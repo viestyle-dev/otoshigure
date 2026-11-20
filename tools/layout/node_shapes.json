@@ -8,7 +8,16 @@
    "outputs": [
     "flow"
    ],
-   "props": []
+   "props": [
+    "@downscale",
+    "@pyr_scale",
+    "@levels",
+    "@winsize",
+    "@iterations",
+    "@poly_n",
+    "@poly_sigma",
+    "@threaded"
+   ]
   },
   "MotionGrid_1": {
    "type": "MotionGrid",
@@ -24,7 +33,13 @@
     "speed",
     "coherence"
    ],
-   "props": []
+   "props": [
+    "@rows",
+    "@cols",
+    "@onset_threshold",
+    "@rearm_ratio",
+    "@smoothing"
+   ]
   },
   "MotionOnsets_1": {
    "type": "MotionOnsets",
@@ -37,7 +52,13 @@
     "strength",
     "flow"
    ],
-   "props": []
+   "props": [
+    "@rise",
+    "@rearm",
+    "@floor",
+    "@baseline_seconds",
+    "@rate"
+   ]
   },
   "BlobCounter_1": {
    "type": "BlobCounter",
@@ -49,7 +70,13 @@
     "boxes",
     "mask"
    ],
-   "props": []
+   "props": [
+    "@min_area",
+    "@history",
+    "@var_threshold",
+    "@learning_rate",
+    "@threaded"
+   ]
   },
   "FluctuationAnalyzer_1": {
    "type": "FluctuationAnalyzer",
@@ -63,7 +90,14 @@
     "psd",
     "fill"
    ],
-   "props": []
+   "props": [
+    "@rate",
+    "@window",
+    "@hop",
+    "@f_lo",
+    "@f_hi",
+    "@min_fill"
+   ]
   },
   "AudioClock_1": {
    "type": "AudioClock",
@@ -76,7 +110,12 @@
     "time",
     "primed"
    ],
-   "props": []
+   "props": [
+    "@sample_rate",
+    "@block_size",
+    "@prefill_blocks",
+    "@blocks_per_demand"
+   ]
   },
   "FluctuationLFO_1": {
    "type": "FluctuationLFO",
@@ -87,7 +126,14 @@
    "outputs": [
     "value"
    ],
-   "props": []
+   "props": [
+    "@beta",
+    "@depth",
+    "@shortest",
+    "@octaves",
+    "@sample_rate",
+    "@seed"
+   ]
   },
   "ScenePreset_1": {
    "type": "ScenePreset",
@@ -135,9 +181,16 @@
    ],
    "props": [
     "@root_hz",
-    "@energy_gain",
     "@scale",
-    "@noise_gain"
+    "@energy_gain",
+    "@noise_gain",
+    "@energy_floor",
+    "@adapt_seconds",
+    "@count_ref",
+    "@breath",
+    "@chord_hold",
+    "@rate",
+    "@seed"
    ]
   },
   "ScaleQuantizer_1": {
@@ -155,7 +208,17 @@
    ],
    "props": [
     "@scale",
-    "@root_hz"
+    "@root_hz",
+    "@octaves",
+    "@max_notes",
+    "@max_rate",
+    "@chord_bias",
+    "@run_threshold",
+    "@run_notes",
+    "@run_step",
+    "@run_gap",
+    "@rate",
+    "@seed"
    ]
   },
   "SceneChangeDetector_1": {
@@ -168,7 +231,14 @@
     "trigger",
     "change"
    ],
-   "props": []
+   "props": [
+    "@threshold",
+    "@cooldown",
+    "@warmup",
+    "@force_guard",
+    "@fast",
+    "@slow"
+   ]
   },
   "Oscillator_1": {
    "type": "Oscillator",
@@ -180,7 +250,13 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@waveform",
+    "@frequency",
+    "@amplitude",
+    "@glide",
+    "@sample_rate"
+   ]
   },
   "Oscillator_2": {
    "type": "Oscillator",
@@ -192,7 +268,13 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@waveform",
+    "@frequency",
+    "@amplitude",
+    "@glide",
+    "@sample_rate"
+   ]
   },
   "Oscillator_3": {
    "type": "Oscillator",
@@ -204,7 +286,13 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@waveform",
+    "@frequency",
+    "@amplitude",
+    "@glide",
+    "@sample_rate"
+   ]
   },
   "Mixer_1": {
    "type": "Mixer",
@@ -216,7 +304,11 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@inputs",
+    "@gain",
+    "@channels"
+   ]
   },
   "ModFilter_1": {
    "type": "ModFilter",
@@ -228,7 +320,14 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@mode",
+    "@cutoff",
+    "@q",
+    "@glide",
+    "@channels",
+    "@sample_rate"
+   ]
   },
   "Panner_1": {
    "type": "Panner",
@@ -239,7 +338,11 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@pan",
+    "@glide",
+    "@sample_rate"
+   ]
   },
   "Noise_1": {
    "type": "Noise",
@@ -251,7 +354,11 @@
     "frames"
    ],
    "props": [
-    "@color"
+    "@color",
+    "@amplitude",
+    "@glide",
+    "@seed",
+    "@sample_rate"
    ]
   },
   "ModFilter_2": {
@@ -264,7 +371,14 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@mode",
+    "@cutoff",
+    "@q",
+    "@glide",
+    "@channels",
+    "@sample_rate"
+   ]
   },
   "Panner_2": {
    "type": "Panner",
@@ -275,7 +389,11 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@pan",
+    "@glide",
+    "@sample_rate"
+   ]
   },
   "PolyVoice_1": {
    "type": "PolyVoice",
@@ -288,7 +406,12 @@
     "active"
    ],
    "props": [
-    "@voice"
+    "@voice",
+    "@decay",
+    "@brightness",
+    "@gain",
+    "@max_voices",
+    "@sample_rate"
    ]
   },
   "Mixer_2": {
@@ -301,7 +424,11 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@inputs",
+    "@gain",
+    "@channels"
+   ]
   },
   "Reverb_1": {
    "type": "Reverb",
@@ -312,7 +439,13 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@room_size",
+    "@damping",
+    "@width",
+    "@mix",
+    "@sample_rate"
+   ]
   },
   "SoftClip_1": {
    "type": "SoftClip",
@@ -322,7 +455,24 @@
    "outputs": [
     "frames"
    ],
-   "props": []
+   "props": [
+    "@drive",
+    "@channels"
+   ]
+  },
+  "RealNumberValue_4": {
+   "type": "RealNumberValue",
+   "inputs": [
+    "dispatch"
+   ],
+   "outputs": [
+    "value"
+   ],
+   "props": [
+    "@value_type",
+    "@default",
+    "@dispatch_on_init"
+   ]
   }
  },
  "app": {
@@ -349,7 +499,13 @@
    "outputs": [
     "count"
    ],
-   "props": []
+   "props": [
+    "@rate"
+   ],
+   "input_rows": [
+    1,
+    5
+   ]
   },
   "VideoFileCapture_1": {
    "type": "VideoFileCapture",
@@ -365,7 +521,19 @@
     "position"
    ],
    "props": [
-    "@file_path"
+    "@file_path",
+    "@backend",
+    "@width",
+    "@height",
+    "@loop",
+    "@fit"
+   ],
+   "output_rows": [
+    1,
+    1,
+    5,
+    1,
+    1
    ]
   },
   "CameraCapture_1": {
@@ -377,6 +545,10 @@
     "fps"
    ],
    "props": [
+    "@camera_index",
+    "@width",
+    "@height",
+    "@fps",
     "@enabled"
    ]
   },
@@ -395,6 +567,18 @@
     "@input_count"
    ]
   },
+  "ValuesGetLast_1": {
+   "type": "ValuesGetLast",
+   "inputs": [
+    "values"
+   ],
+   "outputs": [
+    "values"
+   ],
+   "props": [
+    "@value_type_list"
+   ]
+  },
   "Resize_1": {
    "type": "Resize",
    "inputs": [
@@ -403,7 +587,12 @@
    "outputs": [
     "dst"
    ],
-   "props": []
+   "props": [
+    "@width",
+    "@height",
+    "@channels",
+    "@interpolation"
+   ]
   },
   "CvtColor_1": {
    "type": "CvtColor",
@@ -413,7 +602,11 @@
    "outputs": [
     "dst"
    ],
-   "props": []
+   "props": [
+    "@code",
+    "@width",
+    "@height"
+   ]
   },
   "Resize_2": {
    "type": "Resize",
@@ -423,7 +616,12 @@
    "outputs": [
     "dst"
    ],
-   "props": []
+   "props": [
+    "@width",
+    "@height",
+    "@channels",
+    "@interpolation"
+   ]
   },
   "Imencode_1": {
    "type": "Imencode",
@@ -433,7 +631,11 @@
    "outputs": [
     "buf"
    ],
-   "props": []
+   "props": [
+    "@format",
+    "@quality",
+    "@channels"
+   ]
   },
   "GraphProxy_1": {
    "type": "GraphProxy",
@@ -459,7 +661,9 @@
     "psd",
     "notes"
    ],
-   "props": []
+   "props": [
+    "@graph_name"
+   ]
   },
   "AudioDevicePlayStream_1": {
    "type": "AudioDevicePlayStream",
@@ -501,7 +705,17 @@
     "out_caption"
    ],
    "props": [
+    "@provider",
+    "@model",
+    "@api_key_env",
+    "@system",
+    "@min_interval_s",
+    "@max_requests_per_day",
+    "@timeout_s",
+    "@max_tokens",
     "@prompt",
+    "@labels",
+    "@schema",
     "@send_images"
    ]
   },
@@ -513,7 +727,9 @@
    "outputs": [
     "out"
    ],
-   "props": []
+   "props": [
+    "@in_type"
+   ]
   },
   "RealNumberValue_2": {
    "type": "RealNumberValue",
@@ -523,7 +739,11 @@
    "outputs": [
     "value"
    ],
-   "props": []
+   "props": [
+    "@value_type",
+    "@default",
+    "@dispatch_on_init"
+   ]
   }
  }
 }

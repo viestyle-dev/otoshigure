@@ -7,313 +7,313 @@
     },
     "VideoFileCapture_1": {
       "type": "BasicEngineNode",
-      "x": 912,
-      "y": 308
+      "x": 860,
+      "y": 260
     },
     "CameraCapture_1": {
       "type": "BasicEngineNode",
-      "x": 224,
-      "y": 438
+      "x": 220,
+      "y": 440
     },
     "ValuesGate_1": {
       "type": "BasicEngineNode",
-      "x": 1256,
-      "y": 386
+      "x": 1260,
+      "y": 360
     },
     "ValuesGetLast_1": {
       "type": "BasicEngineNode",
-      "x": 1600,
-      "y": 386
+      "x": 1480,
+      "y": 360
     },
     "Resize_1": {
       "type": "BasicEngineNode",
-      "x": 1944,
-      "y": 225
+      "x": 1740,
+      "y": 300
     },
     "CvtColor_1": {
       "type": "BasicEngineNode",
-      "x": 2288,
-      "y": 226
+      "x": 2020,
+      "y": 300
     },
     "Resize_2": {
       "type": "BasicEngineNode",
-      "x": 1940,
-      "y": 560
+      "x": 1740,
+      "y": 540
     },
     "Imencode_1": {
       "type": "BasicEngineNode",
-      "x": 2288,
-      "y": 552
+      "x": 2020,
+      "y": 540
     },
     "GraphProxy_1": {
       "type": "BasicEngineNode",
-      "x": 2632,
-      "y": 125
+      "x": 2640,
+      "y": 120
     },
     "AudioDevicePlayStream_1": {
       "type": "BasicEngineNode",
-      "x": 2976,
-      "y": 174
+      "x": 2980,
+      "y": 180
     },
     "LLMInterpret_1": {
       "type": "BasicEngineNode",
-      "x": 2976,
-      "y": 397
+      "x": 2980,
+      "y": 400
     },
     "$input:video": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 364
+      "y": 360
     },
     "$input:start": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 168
+      "y": 180
     },
     "$input:camera": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 429
+      "y": 440
     },
     "$input:source": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 527
+      "y": 520
     },
     "$input:scene": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 266
+      "y": 260
     },
     "$input:stop": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 70
+      "y": 80
     },
     "$input:interpret": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 625
+      "y": 620
     },
     "$input:send_images": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 723
+      "y": 720
     },
     "$output:preview_jpeg": {
       "type": "BasicPortNode",
-      "x": 2632,
-      "y": 618
+      "x": 2400,
+      "y": 660
     },
     "$output:player_state": {
       "type": "BasicPortNode",
       "x": 3320,
-      "y": 209
+      "y": 220
     },
     "$output:caption": {
       "type": "BasicPortNode",
       "x": 3320,
-      "y": 307
+      "y": 300
     },
     "$output:ai_scene": {
       "type": "BasicPortNode",
       "x": 3320,
-      "y": 405
+      "y": 400
     },
     "$output:mood": {
       "type": "BasicPortNode",
       "x": 3320,
-      "y": 503
+      "y": 500
     },
     "$output:ai_error": {
       "type": "BasicPortNode",
       "x": 3320,
-      "y": 601
+      "y": 600
     },
     "$output:ai_busy": {
       "type": "BasicPortNode",
       "x": 3320,
-      "y": 699
+      "y": 700
     },
     "$wp:$input:video_out_1": {
       "type": "WaypointNode",
-      "x": 324,
-      "y": 289
+      "x": 330,
+      "y": 290
     },
     "$wp:$input:video_out_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 357
+      "x": 670,
+      "y": 350
     },
     "$wp:CameraCapture_1_frame_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 458
+      "x": 610,
+      "y": 550
     },
     "$wp:CameraCapture_1_frame_3": {
       "type": "WaypointNode",
-      "x": 1012,
-      "y": 458
+      "x": 990,
+      "y": 550
     },
     "$wp:$input:source_out_1": {
       "type": "WaypointNode",
-      "x": 324,
-      "y": 592
+      "x": 330,
+      "y": 590
     },
     "$wp:$input:source_out_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 484
+      "x": 610,
+      "y": 590
     },
     "$wp:$input:source_out_3": {
       "type": "WaypointNode",
-      "x": 1012,
-      "y": 484
+      "x": 990,
+      "y": 590
     },
     "$wp:$input:start_out_1": {
       "type": "WaypointNode",
       "x": 470,
-      "y": 126
+      "y": 130
     },
     "$wp:$input:start_out_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 165
+      "x": 670,
+      "y": 170
     },
     "$wp:$input:start_out_6": {
       "type": "WaypointNode",
-      "x": 2388,
-      "y": 166
+      "x": 2390,
+      "y": 170
     },
     "$wp:$input:scene_out_1": {
       "type": "WaypointNode",
       "x": 470,
-      "y": 152
+      "y": 150
     },
     "$wp:$input:scene_out_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 191
+      "x": 670,
+      "y": 190
     },
     "$wp:$input:scene_out_6": {
       "type": "WaypointNode",
-      "x": 2388,
-      "y": 192
+      "x": 2390,
+      "y": 190
     },
     "$wp:$input:stop_out_1": {
       "type": "WaypointNode",
       "x": 470,
-      "y": 91
+      "y": 90
     },
     "$wp:$input:stop_out_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 91
+      "x": 670,
+      "y": 90
     },
     "$wp:$input:stop_out_6": {
       "type": "WaypointNode",
-      "x": 2388,
-      "y": 91
+      "x": 2390,
+      "y": 90
     },
     "$wp:$input:stop_out_7": {
       "type": "WaypointNode",
-      "x": 2732,
-      "y": 91
+      "x": 2730,
+      "y": 90
     },
     "$wp:Imencode_1_buf_7": {
       "type": "WaypointNode",
-      "x": 2732,
-      "y": 532
+      "x": 2730,
+      "y": 530
     },
     "$wp:$input:interpret_out_1": {
       "type": "WaypointNode",
-      "x": 324,
-      "y": 618
+      "x": 330,
+      "y": 610
     },
     "$wp:$input:interpret_out_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 517
+      "x": 610,
+      "y": 610
     },
     "$wp:$input:interpret_out_3": {
       "type": "WaypointNode",
-      "x": 1012,
-      "y": 517
+      "x": 990,
+      "y": 610
     },
     "$wp:$input:interpret_out_4": {
       "type": "WaypointNode",
-      "x": 1356,
-      "y": 517
+      "x": 1350,
+      "y": 510
     },
     "$wp:$input:interpret_out_5": {
       "type": "WaypointNode",
-      "x": 2044,
-      "y": 517
+      "x": 2050,
+      "y": 510
     },
     "$wp:$input:interpret_out_6": {
       "type": "WaypointNode",
-      "x": 2388,
-      "y": 518
+      "x": 2390,
+      "y": 510
     },
     "$wp:$input:interpret_out_7": {
       "type": "WaypointNode",
-      "x": 2732,
-      "y": 558
+      "x": 2730,
+      "y": 550
     },
     "$wp:$input:send_images_out_1": {
       "type": "WaypointNode",
-      "x": 324,
-      "y": 644
+      "x": 330,
+      "y": 650
     },
     "$wp:$input:send_images_out_2": {
       "type": "WaypointNode",
-      "x": 668,
-      "y": 623
+      "x": 670,
+      "y": 630
     },
     "$wp:$input:send_images_out_3": {
       "type": "WaypointNode",
-      "x": 1012,
-      "y": 623
+      "x": 1010,
+      "y": 630
     },
     "$wp:$input:send_images_out_4": {
       "type": "WaypointNode",
-      "x": 1356,
-      "y": 623
+      "x": 1350,
+      "y": 630
     },
     "$wp:$input:send_images_out_5": {
       "type": "WaypointNode",
-      "x": 2044,
-      "y": 623
+      "x": 2050,
+      "y": 630
     },
     "$wp:$input:send_images_out_6": {
       "type": "WaypointNode",
-      "x": 2388,
-      "y": 623
+      "x": 2390,
+      "y": 630
     },
     "$wp:$input:send_images_out_7": {
       "type": "WaypointNode",
-      "x": 2732,
-      "y": 584
+      "x": 2730,
+      "y": 590
     },
     "$wp:back_AudioDevicePlayStream_1_buffer_low_0": {
       "type": "WaypointNode",
-      "x": 3218,
-      "y": 815
+      "x": 3210,
+      "y": 810
     },
     "$wp:back_AudioDevicePlayStream_1_buffer_low_1": {
       "type": "WaypointNode",
       "x": 2590,
-      "y": 815
+      "y": 810
     },
     "$wp:back_LLMInterpret_1_json_0": {
       "type": "WaypointNode",
-      "x": 3218,
-      "y": 839
+      "x": 3210,
+      "y": 830
     },
     "$wp:back_LLMInterpret_1_json_1": {
       "type": "WaypointNode",
       "x": 2590,
-      "y": 839
+      "y": 830
     },
     "$graph": {
       "x": 20,
@@ -335,7 +335,7 @@
     },
     "$editor:ValuesLogDisplayNode_appcaption": {
       "type": "ValuesLogDisplayNode",
-      "x": 4044,
+      "x": 4040,
       "y": 40,
       "label": "caption",
       "width": 320,
@@ -346,7 +346,7 @@
     },
     "$editor:ValuesLogDisplayNode_appaiscene": {
       "type": "ValuesLogDisplayNode",
-      "x": 4044,
+      "x": 4040,
       "y": 220,
       "label": "ai scene",
       "width": 320,
@@ -357,7 +357,7 @@
     },
     "$editor:ValuesLogDisplayNode_appmood": {
       "type": "ValuesLogDisplayNode",
-      "x": 4044,
+      "x": 4040,
       "y": 400,
       "label": "mood",
       "width": 320,
@@ -368,7 +368,7 @@
     },
     "$editor:ValuesLogDisplayNode_appaierror": {
       "type": "ValuesLogDisplayNode",
-      "x": 4044,
+      "x": 4040,
       "y": 580,
       "label": "ai error",
       "width": 320,
@@ -379,11 +379,11 @@
     },
     "$editor:ValuesListDisplayNode_appstate": {
       "type": "ValuesListDisplayNode",
-      "x": 3604,
+      "x": 3600,
       "y": 380,
       "label": "player state",
       "width": 200,
-      "height": 110
+      "height": 150
     },
     "$editor:TriggerNode_appstop": {
       "type": "TriggerNode",
@@ -406,7 +406,7 @@
     "$editor:StringInputNode_appscene": {
       "type": "StringInputNode",
       "x": -220,
-      "y": 370,
+      "y": 360,
       "label": "scene",
       "data": {
         "inputValue": "forest"
@@ -424,7 +424,7 @@
     "$editor:NumberInputNode_appsource": {
       "type": "NumberInputNode",
       "x": -220,
-      "y": 670,
+      "y": 660,
       "label": "source",
       "data": {
         "inputValue": "0",
@@ -442,19 +442,19 @@
     },
     "LogicalNot_1": {
       "type": "BasicEngineNode",
-      "x": 224,
+      "x": 220,
       "y": 40,
       "drawAs": null
     },
     "RealNumberValue_2": {
       "type": "BasicEngineNode",
-      "x": 912,
+      "x": 920,
       "y": 680
     },
     "VideoPacer_1": {
       "type": "BasicEngineNode",
-      "x": 568,
-      "y": 266
+      "x": 560,
+      "y": 260
     }
   },
   "editor_edges": {

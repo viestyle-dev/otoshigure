@@ -17,7 +17,7 @@
     "VideoFileCapture_1": {
       "type": "VideoFileCapture",
       "properties": {
-        "file_path": "footage/317508.mp4",
+        "file_path": "footage/13227661_3840_2160_24fps.mp4",
         "backend": "auto",
         "width": 640,
         "height": 360,

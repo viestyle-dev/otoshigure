@@ -496,7 +496,7 @@ wheels = [
 
 [[package]]
 name = "nonoha-core"
-version = "1.2.0"
+version = "1.2.1"
 source = { directory = "nonoha-engine/packages/nonoha-core" }
 dependencies = [
     { name = "numpy" },
@@ -517,7 +517,7 @@ dev = [
 
 [[package]]
 name = "nonoha-engine"
-version = "1.2.0"
+version = "1.2.1"
 source = { directory = "nonoha-engine" }
 dependencies = [
     { name = "cryptography" },
