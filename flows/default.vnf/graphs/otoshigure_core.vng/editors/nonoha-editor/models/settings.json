@@ -633,13 +633,13 @@
     },
     "$editor:CommentNode_mwoiw7wagxp546": {
       "type": "CommentNode",
-      "x": 1200,
-      "y": 80,
+      "x": 1240,
+      "y": 60,
       "data": {
         "comment": "Sampling rate"
       },
-      "width": 454,
-      "height": 134
+      "width": 434,
+      "height": 174
     },
     "$wp:mwoypmng_l6t2": {
       "type": "WaypointNode",
@@ -804,7 +804,7 @@
       "data": {
         "max": 1,
         "step": 0.01,
-        "value": 0.66
+        "value": 0.18
       }
     }
   },

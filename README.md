@@ -73,7 +73,7 @@ otoshigure/
 │   ├── app/                    # the web app (index.html + nonoha-client)
 │   └── graphs/
 │       ├── otoshigure_core.vng/    # analysis and music (portable)
-│       └── app.vng/            # devices, files, AI; data/footage/ holds your clips
+│       └── app.vng/            # devices, files, AI; data/footage/ holds the clips (local/: not published)
 ├── plugins/
 │   ├── user-nodes/             # this workspace's nodes and views (fluctuation, music mapping)
 │   ├── cv-nodes/               # submodule: OpenCV nodes
@@ -126,9 +126,11 @@ library (`sudo apt install libportaudio2 libgl1`).
 
 ## Footage
 
-Stock clips are not redistributed with the workspace. Put video files in
-`flows/default.vnf/graphs/app.vng/data/footage/`; the app lists them in its
-clip menu. `tools/make_test_footage.py` writes a synthetic clip
+Clips go in `flows/default.vnf/graphs/app.vng/data/footage/`; the app lists
+them in its clip menu. The workspace on nonoha Hub comes with sample clips
+there (see below), and the app opens with the river. A git clone does not
+include them (videos are not kept in git): download them from the links into
+that folder. `tools/make_test_footage.py` writes a synthetic clip
 (`test_sway.mp4`) with swaying, flowing and crossing motion, and the camera
 works without any file.
 
@@ -150,7 +152,22 @@ to 640×360 as it is read (see cv-nodes' VideoFileCapture readers):
   1080p30 on a Raspberry Pi Zero 2 W or 4. Without `ffmpeg`, OpenCV's FFmpeg
   converts every full frame on the CPU (about one core for 4K at 24–30 fps).
 
-Clips that work well:
+Sample clips (bundled on nonoha Hub; 720p, from Mixkit unless noted):
+
+| Scene | Clip | Notes |
+| --- | --- | --- |
+| forest | [Autumn maple leaves being moved by the wind](https://mixkit.co/free-stock-video/autumn-maple-leaves-being-moved-by-the-wind-1611/) (51 s) | Looking up, leaves swaying |
+| forest | [Sunlight through the branches being moved by the wind](https://mixkit.co/free-stock-video/sunlight-through-the-branches-being-moved-by-the-wind-3969/) (16 s) | Branches swaying against the light |
+| forest | [Gloomy forest full of trees during a rainy afternoon](https://mixkit.co/free-stock-video/gloomy-forest-full-of-trees-during-a-rainy-afternoon-22729/) (8 s) | Quiet: trunks in the rain, little motion; stabilized and edited to loop |
+| forest | [The wind gently moves the forest's lush vegetation on a foggy day](https://mixkit.co/free-stock-video/the-wind-gently-moves-the-forests-lush-vegetation-on-a-50870/) (14 s) | Quiet: a foggy forest, leaves barely moving; edited to loop |
+| river | [Small river in the forest](https://mixkit.co/free-stock-video/small-river-in-the-forest-4374/) (21 s) | Continuous flow; the app opens with it |
+| crosswalk | [Crowds of people cross a street junction](https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/) (20 s) | Time-lapse from above; people are small |
+| crosswalk | [Shibuya Crossing, Tokyo, Japan](https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_(video).webm) by Basile Morin (Wikimedia Commons, CC BY-SA 4.0; 19 s) | Real time, from above; only its wide shots, joined |
+| traffic | [Aerial view of city traffic at night](https://mixkit.co/free-stock-video/aerial-view-of-city-traffic-at-night-11/) (13 s) | Avenues and bridges |
+| traffic | [City traffic at night](https://mixkit.co/free-stock-video/city-traffic-at-night-1151/) (27 s) | Aerial, city lights |
+
+Other clips that work well (not bundled; download them yourself into
+`data/footage/local/`):
 
 | Scene | Clip | Notes |
 | --- | --- | --- |
@@ -159,18 +176,22 @@ Clips that work well:
 | river | [Flowing river, river stream](https://pixabay.com/videos/flowing-river-river-river-stream-317508/) (Pixabay, 4K) | Continuous flow |
 | river | [Flowing water over rocks](https://pixabay.com/videos/flowing-water-river-stream-323177/) (Pixabay, 2880×2160) | Clear water, rocks |
 | crosswalk | [Aerial view of urban pedestrian crossing](https://www.pexels.com/video/aerial-view-of-urban-pedestrian-crossing-30935166/) (Pexels, 4K, 17 s) | Top-down: no identifiable faces |
-| traffic | [Aerial view of city traffic at night](https://mixkit.co/free-stock-video/aerial-view-of-city-traffic-at-night-11/) (Mixkit, 1080p, 13 s) | Avenues and bridges |
-| traffic | [City traffic at night](https://mixkit.co/free-stock-video/city-traffic-at-night-1151/) (Mixkit, 1080p, 27 s) | Aerial, city lights |
 
 Each clip is under its site's license:
+[Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree),
 [Pexels License](https://www.pexels.com/license/),
-[Pixabay Content License](https://pixabay.com/service/license-summary/),
-[Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)
-(some Mixkit clips are under a restricted license; check each page).
+[Pixabay Content License](https://pixabay.com/service/license-summary/).
+The Mixkit samples are under its Free License, which allows redistributing
+them, and the Shibuya clip is under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (credit and
+changes in [NOTICE](NOTICE)); other Mixkit clips may be under its Restricted License (personal use
+only), so check each page. Pexels and Pixabay clips may not be redistributed
+as files: put them (and any clip you may not share) in `data/footage/local/`.
+The app lists that folder's clips too, and the published workspace leaves the
+folder out (`[tool.nonoha-hub.publish].exclude` in pyproject.toml).
 
-The workspace's thumbnail and gallery (`media/`) show the app playing
-*Swaying leaves of the trees in the forest* (Pexels), *Flowing river, river
-stream* (Pixabay) and *Aerial view of city traffic at night* (Mixkit).
+The workspace's thumbnail and gallery (`media/`) show the app playing the
+sample clips.
 
 ## AI (optional)
 
@@ -221,4 +242,6 @@ See [SECURITY.md](SECURITY.md) for how to report vulnerabilities.
 Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). The
 submodules have their own licenses: nonoha-engine is AGPL-3.0 (or a
 commercial license), and cv-nodes, audio-nodes and genai-nodes are
-Apache-2.0.
+Apache-2.0. The sample clips in `data/footage/` have their own licenses: the Mixkit Stock
+Video Free License (`mixkit-*.mp4`) and CC BY-SA 4.0 (`commons-*.mp4`); see
+[NOTICE](NOTICE).

@@ -17,7 +17,7 @@
     "VideoFileCapture_1": {
       "type": "VideoFileCapture",
       "properties": {
-        "file_path": "footage/323177.mp4",
+        "file_path": "footage/mixkit-small-river-in-the-forest-4374-hd-ready.mp4",
         "backend": "auto",
         "width": 640,
         "height": 360,

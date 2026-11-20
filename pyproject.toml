@@ -48,13 +48,13 @@ cv-nodes = { type = "registry", registry = "official", owner = "nonoha-official"
 genai-nodes = { type = "registry", registry = "official", owner = "nonoha-official", version = "0.2.0" }
 user-nodes = { type = "local" }
 
-# The pictures under the stage: stock clips (README.md, Footage)
+# The pictures under the stage: the bundled sample clips (README.md, Footage)
 [tool.nonoha-hub.media]
 thumbnail = "media/forest.webp"
 
 [[tool.nonoha-hub.media.gallery]]
 path = "media/forest.webp"
-caption = "The app plays a forest swaying in the wind: cells glow where it moves, streaks follow the flow, and each note starts a ripple"
+caption = "The app plays maple leaves swaying in the wind: cells glow where they move, streaks follow the flow, and each note starts a ripple"
 
 [[tool.nonoha-hub.media.gallery]]
 path = "media/editor.webp"
@@ -62,12 +62,22 @@ caption = "otoshigure_core in the editor: the motion grid drives the synth up to
 
 [[tool.nonoha-hub.media.gallery]]
 path = "media/river.webp"
-caption = "A river: the water's motion sets the pad and the noise, and onsets play notes on the scene's scale"
+caption = "A small river in a forest: the water's motion sets the pad and the noise, and onsets play notes on the scene's scale"
+
+[[tool.nonoha-hub.media.gallery]]
+path = "media/crosswalk.webp"
+caption = "A busy crossing from above: people crossing in waves set how many notes play"
 
 [[tool.nonoha-hub.media.gallery]]
 path = "media/traffic.webp"
 caption = "City traffic at night from above: the moving cars set how many notes play"
 
 [tool.nonoha-hub.publish]
-exclude = ["flows/default.vnf/graphs/app.vng/data/genai-nodes-usage.json", "tools"]
+# data/footage/local/ holds clips that may not be redistributed (Pexels,
+# Pixabay, your own): the app plays them, the published workspace leaves them out.
+exclude = [
+    "flows/default.vnf/graphs/app.vng/data/genai-nodes-usage.json",
+    "flows/default.vnf/graphs/app.vng/data/footage/local",
+    "tools",
+]
 

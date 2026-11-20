@@ -60,7 +60,7 @@ otoshigure/
 │   ├── app/                    # Webアプリ（index.html + nonoha-client）
 │   └── graphs/
 │       ├── otoshigure_core.vng/    # 解析と音楽（どこでも動く）
-│       └── app.vng/            # デバイス、ファイル、AI。data/footage/ にクリップを置く
+│       └── app.vng/            # デバイス、ファイル、AI。data/footage/ にクリップがある（local/ は公開しない）
 ├── plugins/
 │   ├── user-nodes/             # このワークスペースのノードとビュー（揺らぎ、音楽への対応づけ）
 │   ├── cv-nodes/               # submodule: OpenCVのノード
@@ -107,7 +107,9 @@ Linuxでは、音のノードとOpenCVのノードに、PortAudioとOpenGLのラ
 
 ## 映像の素材
 
-素材のクリップは、ワークスペースと一緒には配っていません。映像ファイルを `flows/default.vnf/graphs/app.vng/data/footage/` に置くと、アプリのクリップのメニューに出ます。`tools/make_test_footage.py` は、揺れる・流れる・横切る動きの入った合成クリップ（`test_sway.mp4`）を書き出します。カメラは、ファイルがなくても使えます。
+映像ファイルを `flows/default.vnf/graphs/app.vng/data/footage/` に置くと、アプリのクリップのメニューに出ます。nonoha Hubで取得したワークスペースには、ここにサンプルのクリップが入っています（下の表）。アプリは、川のクリップで開きます。
+
+git cloneでは、サンプルのクリップは入りません（映像はgitで管理していません）。表のリンクから、同じフォルダーにダウンロードしてください。`tools/make_test_footage.py` は、揺れる・流れる・横切る動きの入った合成クリップ（`test_sway.mp4`）を書き出します。カメラは、ファイルがなくても使えます。
 
 解析は、320×180の白黒画像にオプティカルフローをかけて行います。そのため、固定したカメラ（三脚か、安定したドローン）で撮った、穏やかで途切れない動きが向いています。人物を特定できないクリップを選んでください。AIを使うと、プレビューの画像がLLMの提供元に送られます（無料枠では、入力が学習に使われることがあります）。
 
@@ -119,7 +121,21 @@ Linuxでは、音のノードとOpenCVのノードに、PortAudioとOpenGLのラ
   - Raspberry Pi Zero 2 Wと4は、1080p30までのH.264です。
   - `ffmpeg` がなければ、OpenCVのFFmpegが全フレームをCPUで変換します（4Kの24〜30 fpsで、約1コア分）。
 
-向いているクリップ:
+サンプルのクリップ（nonoha Hubのワークスペースに同梱。720p。断りがなければMixkit）:
+
+| 場面 | クリップ | 備考 |
+| --- | --- | --- |
+| forest | [Autumn maple leaves being moved by the wind](https://mixkit.co/free-stock-video/autumn-maple-leaves-being-moved-by-the-wind-1611/)（51秒） | 見上げる構図、揺れる葉 |
+| forest | [Sunlight through the branches being moved by the wind](https://mixkit.co/free-stock-video/sunlight-through-the-branches-being-moved-by-the-wind-3969/)（16秒） | 逆光の中で揺れる枝 |
+| forest | [Gloomy forest full of trees during a rainy afternoon](https://mixkit.co/free-stock-video/gloomy-forest-full-of-trees-during-a-rainy-afternoon-22729/)（8秒） | 静かな場面。雨の木立で、動きは小さい。カメラのずれを取り除き、つなぎ目をなめらかに加工 |
+| forest | [The wind gently moves the forest's lush vegetation on a foggy day](https://mixkit.co/free-stock-video/the-wind-gently-moves-the-forests-lush-vegetation-on-a-50870/)（14秒） | 静かな場面。霧の森で、葉がわずかに揺れる。つなぎ目をなめらかに加工 |
+| river | [Small river in the forest](https://mixkit.co/free-stock-video/small-river-in-the-forest-4374/)（21秒） | 途切れない流れ。アプリはこれで開く |
+| crosswalk | [Crowds of people cross a street junction](https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/)（20秒） | 高い位置からのタイムラプス。人は小さい |
+| crosswalk | [Shibuya Crossing, Tokyo, Japan](https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo,_Japan_(video).webm)（Basile Morin撮影、Wikimedia Commons、CC BY-SA 4.0、19秒） | 等速。高い位置から。広い構図のカットだけをつないだもの |
+| traffic | [Aerial view of city traffic at night](https://mixkit.co/free-stock-video/aerial-view-of-city-traffic-at-night-11/)（13秒） | 大通りと橋 |
+| traffic | [City traffic at night](https://mixkit.co/free-stock-video/city-traffic-at-night-1151/)（27秒） | 空撮、街の明かり |
+
+ほかに向いているクリップ（同梱していません。各自で `data/footage/local/` にダウンロードしてください）:
 
 | 場面 | クリップ | 備考 |
 | --- | --- | --- |
@@ -128,16 +144,16 @@ Linuxでは、音のノードとOpenCVのノードに、PortAudioとOpenGLのラ
 | river | [Flowing river, river stream](https://pixabay.com/videos/flowing-river-river-river-stream-317508/)（Pixabay、4K） | 途切れない流れ |
 | river | [Flowing water over rocks](https://pixabay.com/videos/flowing-water-river-stream-323177/)（Pixabay、2880×2160） | 澄んだ水、岩 |
 | crosswalk | [Aerial view of urban pedestrian crossing](https://www.pexels.com/video/aerial-view-of-urban-pedestrian-crossing-30935166/)（Pexels、4K、17秒） | 真上から。顔は特定できない |
-| traffic | [Aerial view of city traffic at night](https://mixkit.co/free-stock-video/aerial-view-of-city-traffic-at-night-11/)（Mixkit、1080p、13秒） | 大通りと橋 |
-| traffic | [City traffic at night](https://mixkit.co/free-stock-video/city-traffic-at-night-1151/)（Mixkit、1080p、27秒） | 空撮、街の明かり |
 
 各クリップには、それぞれのサイトのライセンスが適用されます:
+[Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)、
 [Pexels License](https://www.pexels.com/license/)、
-[Pixabay Content License](https://pixabay.com/service/license-summary/)、
-[Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)
-（Mixkitには、制限つきライセンスのクリップもあります。各ページで確かめてください）。
+[Pixabay Content License](https://pixabay.com/service/license-summary/)。
 
-ワークスペースのサムネイルとギャラリー（`media/`）は、アプリが次のクリップを再生している画面です: *Swaying leaves of the trees in the forest*（Pexels）、*Flowing river, river stream*（Pixabay）、*Aerial view of city traffic at night*（Mixkit）。
+- Mixkitのサンプルは、配布が認められているFree Licenseのクリップです。渋谷のクリップは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) です（クレジットと変更点は [NOTICE](NOTICE)）。Mixkitには、個人利用に限るRestricted Licenseのクリップもあるので、各ページで確かめてください。
+- PexelsとPixabayのクリップは、ファイルのまま配ることができません。これらと、配れないほかのクリップは、`data/footage/local/` に置いてください。アプリはこのフォルダーのクリップもメニューに出し、公開するワークスペースからはフォルダーごと外れます（pyproject.tomlの `[tool.nonoha-hub.publish].exclude`）。
+
+ワークスペースのサムネイルとギャラリー（`media/`）は、アプリがサンプルのクリップを再生している画面です。
 
 ## AI（任意）
 
@@ -172,4 +188,4 @@ cd tools/portability && uv run pytest -q              # 組み込みランタイ
 
 ## ライセンス
 
-Apache License 2.0です。[LICENSE](LICENSE) と [NOTICE](NOTICE) を見てください。submoduleには、それぞれのライセンスがあります。nonoha-engineはAGPL-3.0（または商用ライセンス）、cv-nodes・audio-nodes・genai-nodesはApache-2.0です。
+Apache License 2.0です。[LICENSE](LICENSE) と [NOTICE](NOTICE) を見てください。submoduleには、それぞれのライセンスがあります。nonoha-engineはAGPL-3.0（または商用ライセンス）、cv-nodes・audio-nodes・genai-nodesはApache-2.0です。`data/footage/` のサンプルのクリップには、それぞれのライセンスが適用されます。`mixkit-*.mp4` はMixkit Stock Video Free License、`commons-*.mp4` はCC BY-SA 4.0です（[NOTICE](NOTICE) を参照）。

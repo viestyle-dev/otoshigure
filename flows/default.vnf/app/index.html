@@ -115,7 +115,7 @@
       <button id="srcCamera">Camera</button>
     </span>
     <button id="pictureBtn" aria-pressed="true" title="Show the video or camera picture under the visuals">Picture</button>
-    <select id="clipSelect" aria-label="video clip" title="Video clips in app.vng/data/footage (refreshes when opened)">
+    <select id="clipSelect" aria-label="video clip" title="Video clips in app.vng/data/footage and its folders (refreshes when opened)">
       <option value="">clip…</option>
     </select>
     <select id="sceneSelect" aria-label="scene" title="AI can change the scene after it interprets the view">
@@ -197,16 +197,23 @@
     $('srcVideo').onclick = () => setSource(false)
     $('srcCamera').onclick = () => setSource(true)
 
-    // --- video clips: files in app.vng/data/footage --------------------------------------------
+    // --- video clips: files in app.vng/data/footage and its folders ---------------------------
+    // (footage/local holds clips that are left out of the published workspace)
     const VIDEO_EXT = /\.(mp4|mov|m4v|avi|mkv|webm)$/i
     const footage = N.graphDataClient(gateway, 'app')
+    const listDir = path => footage.fetchPath(path).then(listing => (listing.type === 'directory' ? listing.entries : []))
+    const clipNames = (entries, prefix) =>
+      entries.filter(e => e.type === 'file' && VIDEO_EXT.test(e.name)).map(e => prefix + e.name).sort()
     const refreshClips = () =>
-      footage.fetchPath('footage')
-        .then(listing => {
+      listDir('footage')
+        .then(entries => Promise.all([
+          clipNames(entries, ''),
+          ...entries.filter(e => e.type === 'directory').map(dir =>
+            listDir(`footage/${dir.name}`).then(sub => clipNames(sub, `${dir.name}/`), () => [])),
+        ]))
+        .then(groups => {
           const select = $('clipSelect')
-          const files = listing.type === 'directory'
-            ? listing.entries.filter(e => e.type === 'file' && VIDEO_EXT.test(e.name)).map(e => e.name).sort()
-            : []
+          const files = groups.flat()
           select.replaceChildren(...files.map(name => {
             const option = document.createElement('option')
             option.value = `footage/${name}`
