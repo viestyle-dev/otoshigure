@@ -1,4 +1,4 @@
-"""Motion events for the Nagare demo.
+"""Motion events for otoshigure.
 
 MotionOnsets  cells whose motion rises well above their own recent level
 """
@@ -35,7 +35,7 @@ class MotionOnsetsNode(BaseNode):
                 "Evaluated once both energy and vectors of a frame have arrived, in "
                 "either order."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "energy": "Motion energy per cell (MotionGrid.energy)",
                 "vectors": "Mean flow (dx, dy) per cell (MotionGrid.vectors)",
@@ -48,11 +48,11 @@ class MotionOnsetsNode(BaseNode):
         )
 
     PROPERTIES = {
-        "rise": {"description": "Energy over the cell's baseline that fires an onset (ratio)", "default_value": 1.8},
-        "rearm": {"description": "Ratio to the baseline below which the cell can fire again", "default_value": 1.2},
-        "floor": {"description": "Smallest rise in pixels per frame (ignores flicker in still areas)", "default_value": 0.03},
-        "baseline_seconds": {"description": "Time constant of each cell's baseline in seconds", "default_value": 4.0},
-        "rate": {"description": "energy values per second (the frame rate)", "default_value": 15.0},
+        "rise": {"description": "Energy over the cell's baseline that fires an onset (ratio)", "data_type": "f64", "default_value": 1.8},
+        "rearm": {"description": "Ratio to the baseline below which the cell can fire again", "data_type": "f64", "default_value": 1.2},
+        "floor": {"description": "Smallest rise in pixels per frame (ignores flicker in still areas)", "data_type": "f64", "default_value": 0.03},
+        "baseline_seconds": {"description": "Time constant of each cell's baseline in seconds", "data_type": "f64", "default_value": 4.0},
+        "rate": {"description": "energy values per second (the frame rate)", "data_type": "f64", "default_value": 15.0},
     }
 
     def __init__(self, name: str):
@@ -89,11 +89,13 @@ class MotionOnsetsNode(BaseNode):
     # MotionGrid sends energy, then vectors; evaluating once both are in uses the
     # frame's own direction (an onset's previous vectors are still small).
     def _on_energy(self, values: list[PortValue]):
-        self._energy = np.maximum(values[0][-1].astype(np.float32), 0.0)  # a new array
+        self._energy = np.maximum(values[0][-1], 0.0, dtype=np.float32)  # a new array
         self._evaluate()
 
     def _on_vectors(self, values: list[PortValue]):
-        self._vectors = values[0][-1].copy()
+        vectors = values[0][-1]
+        # Kept past this dispatch only when the energy has not come yet.
+        self._vectors = vectors if self._energy is not None else vectors.copy()
         self._evaluate()
 
     def _evaluate(self):
@@ -102,22 +104,28 @@ class MotionOnsetsNode(BaseNode):
             return
         self._energy = self._vectors = None
         baseline = self._baseline
+        # sum / size: the value of mean() without its overhead (48 cells)
+        mean = float(energy.sum() / energy.size)
         if baseline is None or baseline.shape != energy.shape:
             self._baseline = energy.copy()
             self._armed = np.ones(energy.shape, dtype=bool)
-            self._mean = float(energy.mean())
+            self._mean = mean
             baseline = self._baseline
         armed = self._armed
-        self._mean += self._k_mean * (float(energy.mean()) - self._mean)
+        self._mean += self._k_mean * (mean - self._mean)
 
         onsets = armed & (energy > self._rise * baseline + self._floor)
-        armed &= ~onsets
+        armed ^= onsets  # onsets are armed cells: clear them
         armed |= energy < self._rearm * baseline + 0.5 * self._floor
-        strength = np.clip((energy - baseline) / (energy + 1e-9), 0.0, 1.0)
+        rise = energy - baseline
+        strength = rise / (energy + 1e-9)
+        np.maximum(strength, 0.0, out=strength)
+        np.minimum(strength, 1.0, out=strength)  # clip(0, 1)
         # The baselines are averages, so the grid's short average sits near theirs;
         # a third below it for a while means a calmer scene, not one cell's lull.
-        calmer = 1.5 * self._mean < float(baseline.mean())
-        baseline += (self._k_fall if calmer else self._k) * (energy - baseline)
+        calmer = 1.5 * self._mean < float(baseline.sum() / baseline.size)
+        rise *= self._k_fall if calmer else self._k
+        baseline += rise
 
         if vectors.shape[:2] == energy.shape:
             flow = vectors / np.maximum(energy, self._floor + 1e-6)[..., np.newaxis]
@@ -127,8 +135,9 @@ class MotionOnsetsNode(BaseNode):
             flow = np.zeros((*energy.shape, 2), dtype=np.float32)
 
         # The quantizer reads strength and flow when the onsets arrive: send them first.
-        self._out_flow.dispatch([flow.astype(np.float32)[np.newaxis]])
-        self._out_strength.dispatch([strength.astype(np.float32)[np.newaxis]])
+        # Both are new float32 arrays (energy is float32), so no copy is needed.
+        self._out_flow.dispatch([flow[np.newaxis]])
+        self._out_strength.dispatch([strength[np.newaxis]])
         self._out_onsets.dispatch([onsets[np.newaxis]])
 
     def set_properties(self, properties: dict[str, PropertyDataType]):

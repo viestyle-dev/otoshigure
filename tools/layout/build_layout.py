@@ -1,10 +1,10 @@
-"""Write editor layouts (settings.json) for the Nagare demo graphs.
+"""Write editor layouts (settings.json) for otoshigure's graphs.
 
 Engine nodes and graph ports: layered layout with waypoint-routed long edges
 (layered_layout.py). Display and input editor nodes sit outside the $graph
 frame. Run with the engine stopped.
 
-usage: python build_nagare_layout.py <workspace> <node_shapes.json>
+usage: python build_layout.py <workspace> <node_shapes.json>
 """
 
 import json
@@ -12,32 +12,29 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from layered_layout import edge_id, layout  # noqa: E402
+from layered_layout import PORTS_TOP, ROW, body_rows, edge_id, layout, snap  # noqa: E402
 
 WS = Path(sys.argv[1])
 SHAPES = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 GRAPHS = WS / "flows/default.vnf/graphs"
 
-# Sizes measured in the editor at zoom 1 (without the rate slot).
-MEASURED = {
-    "OpticalFlowFarneback_1": (176, 81), "MotionGrid_1": (176, 200), "BlobCounter_1": (176, 120),
-    "FluctuationAnalyzer_1": (176, 160), "AudioClock_1": (176, 109), "FluctuationLFO_1": (176, 93),
-    "ScenePreset_1": (181, 224), "FlowToMusic_1": (217, 308), "ScaleQuantizer_1": (176, 157),
-    "SceneChangeDetector_1": (176, 101), "Oscillator_1": (176, 109), "Oscillator_2": (176, 109),
-    "Oscillator_3": (176, 109), "Mixer_1": (176, 109), "ModFilter_1": (176, 109), "Panner_1": (176, 93),
-    "Noise_1": (176, 117), "ModFilter_2": (176, 109), "Panner_2": (176, 93), "PolyVoice_1": (176, 125),
-    "Mixer_2": (176, 109), "Reverb_1": (176, 93), "SoftClip_1": (176, 81),
+# Widths wider than the editor's least (176), measured at zoom 1 without the
+# rate slot: a node is as wide as its longest port names.
+WIDTHS = {
+    "ScenePreset_1": 181, "FlowToMusic_1": 217, "VideoFileCapture_1": 235, "LLMInterpret_1": 187,
+    "MotionGrid_1": 208, "BlobCounter_1": 208,
 }
 
-
 # Outputs previewed inside the node (settings.json nodes.<name>.preview); a
-# preview adds about this much height to the node.
-PREVIEWS = {"nagare_core": {"BlobCounter_1": "mask", "MotionGrid_1": "energy"}}
+# preview adds this much height to the node.
+PREVIEWS = {"otoshigure_core": {"BlobCounter_1": "mask", "MotionGrid_1": "energy"}}
 PREVIEW_H = 108
 
 
-def estimated_sizes(graph, shapes, previews=()):
-    """Size from port counts, for nodes not measured (fits the measured ones within ~5 px)."""
+def node_sizes(graph, shapes, previews=()):
+    """Each node's size as the editor draws it, closed: its rows give its height
+    (the ports and a value node's value; with properties, the "Properties"
+    row, a row per connected property and 4 px under them)."""
     connected_props = {}
     for e in graph["edges"]:
         node, _, port = e["target"].partition(".")
@@ -45,13 +42,10 @@ def estimated_sizes(graph, shapes, previews=()):
             connected_props.setdefault(node, set()).add(port)
     sizes = {}
     for name, shape in shapes.items():
-        if name in MEASURED:
-            w, h = MEASURED[name]
-            sizes[name] = (w, h + (PREVIEW_H if name in previews else 0))
-            continue
-        rows = max(16 * len(shape["inputs"]), 19.8 * len(shape["outputs"]))
-        props = len(connected_props.get(name, ()))
-        sizes[name] = (176, round(41 + rows + (20 if shape["props"] else 0) + 24 * props))
+        height = PORTS_TOP + body_rows(shape) * ROW
+        if shape["props"]:
+            height += ROW + ROW * len(connected_props.get(name, ())) + 4
+        sizes[name] = (WIDTHS.get(name, 176), height + (PREVIEW_H if name in previews else 0))
     return sizes
 
 
@@ -59,14 +53,14 @@ def build(name):
     graph = json.loads((GRAPHS / f"{name}.vng/graph.json").read_text(encoding="utf-8"))
     shapes = SHAPES[name]
     previews = PREVIEWS.get(name, {})
-    result = layout(graph, shapes, estimated_sizes(graph, shapes, previews))
+    result = layout(graph, shapes, node_sizes(graph, shapes, previews))
     for node, port in previews.items():
         result["nodes"][node]["preview"] = port
     return result["nodes"], result["editor_edges"], result["width"], result["height"], result["geometry"]
 
 
 def editor_node(nodes, node_id, node_type, x, y, data=None, size=None, label=None):
-    entry = {"type": node_type, "x": round(x), "y": round(y)}
+    entry = {"type": node_type, "x": snap(x), "y": snap(y)}
     if label:
         entry["label"] = label
     if size:
@@ -88,13 +82,14 @@ def connect(edges, source, source_handle, target, target_handle):
 def write(name, nodes, edges):
     path = GRAPHS / f"{name}.vng/editors/nonoha-editor/models/settings.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"nodes": nodes, "editor_edges": edges}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # As the engine saves it (its next save then changes only what was edited)
+    path.write_text(json.dumps({"nodes": nodes, "editor_edges": edges}, indent=2), encoding="utf-8")
     wps = sum(1 for k in nodes if k.startswith("$wp:"))
     print(f"wrote {path} ({len(nodes)} nodes, {wps} waypoints, {len(edges)} editor edges)")
 
 
-# --- nagare_core -------------------------------------------------------------------
-nodes, edges, width, height, geometry = build("nagare_core")
+# --- otoshigure_core -------------------------------------------------------------------
+nodes, edges, width, height, geometry = build("otoshigure_core")
 # Monitors go below the frame, under their source (absolute coordinates; the
 # frame is at (20, 20)), left to right without overlapping.
 BELOW = 20 + height + 60
@@ -106,7 +101,7 @@ monitors = [
      [("MotionGrid_1", "mean_energy", "series")], 420),
     ("ncflow", "PluginViewNode", view("cv_nodes/flow-overlay"), "flow (internal)",
      [("MotionGrid_1", "vectors", "vectors")], (360, 260)),
-    ("ncstage", "PluginViewNode", view("user_nodes/nagare-stage"), "stage",
+    ("ncstage", "PluginViewNode", view("user_nodes/otoshigure-stage"), "stage",
      [("$output:energy", None, "energy"), ("$output:onsets", None, "onsets"), ("$output:vectors", None, "vectors"),
       ("$output:count", None, "count"), ("$output:scene", None, "scene")], (480, 300)),
     ("ncloglog", "PluginViewNode", view("user_nodes/fluctuation-loglog"), "fluctuation (log-log)",
@@ -132,7 +127,7 @@ for suffix, ntype, data, label, links, size in sorted(
     placed_right = x + w + 40
     for source, source_handle, target_handle in links:
         connect(edges, source, source_handle, nid, target_handle)
-write("nagare_core", nodes, edges)
+write("otoshigure_core", nodes, edges)
 
 # --- app -----------------------------------------------------------------------------
 nodes, edges, width, height, geometry = build("app")
@@ -157,7 +152,7 @@ controls = [
     ("TriggerNode", "appinterpret", "trigger", "interpret", {"boolValue": True}),
     ("StringInputNode", "appvideo", "value", "video", {"inputValue": "footage/test_sway.mp4"}),
 ]
-CONTROL_H = 150  # rendered height of the input controls (~130) plus a gap
+CONTROL_H = 160  # rendered height of the input controls (~140) plus a gap
 next_y = -10**9
 for ntype, suffix, handle, port, data in sorted(controls, key=lambda c: geometry[f"$input:{c[3]}"][1]):
     nid = f"$editor:{ntype}_{suffix}"

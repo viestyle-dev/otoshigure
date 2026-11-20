@@ -1,4 +1,4 @@
-// nagare-stage: the Nagare demo's stage visual (nonoha view SDK 1).
+// otoshigure-stage: otoshigure's stage visual (nonoha view SDK 1).
 //
 // Plain ES module without imports: the engine serves it as a static file and
 // the browser imports it directly. Helpers are top-level functions.
@@ -119,32 +119,29 @@ function easeToward(shown, target, ease, epsilon) {
   return moving
 }
 
-function readNumber(settings, key, fallback, min, max) {
-  const v = typeof settings[key] === "number" ? settings[key] : parseFloat(settings[key])
-  return isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback
-}
-
 const now = () => performance.now()
 
 export default {
   sdk: 1,
-  id: "nagare-stage",
-  title: "Nagare stage",
+  id: "otoshigure-stage",
+  title: "Otoshigure stage",
   description: "Calm generative stage: cells glow with motion energy, onsets ripple, flow drifts as soft streaks.",
   inputs: [
-    { name: "energy", accepts: ["f32[?x?]"], description: "Motion energy per grid cell" },
-    { name: "onsets", accepts: ["bool[?x?]"], description: "True for cells that just fired (starts a ripple)" },
-    { name: "vectors", accepts: ["f32[?x?x2]"], description: "Mean flow (dx, dy) per grid cell" },
-    { name: "count", accepts: ["i32", "f32"], optional: true, description: "Object count caption" },
-    { name: "scene", accepts: ["str"], optional: true, description: "Scene name caption" },
+    { name: "energy", accepts: ["f32[?x?]"], delivery: "latest", description: "Motion energy per grid cell" },
+    { name: "onsets", accepts: ["bool[?x?]"], delivery: "every", description: "True for cells that just fired (starts a ripple)" },
+    { name: "vectors", accepts: ["f32[?x?x2]"], delivery: "latest", description: "Mean flow (dx, dy) per grid cell" },
+    { name: "count", accepts: ["i32", "f32"], delivery: "latest", optional: true, description: "Object count caption" },
+    { name: "scene", accepts: ["str"], delivery: "latest", optional: true, description: "Scene name caption" },
   ],
   settings: {
-    energyMax: { type: "number", default: 0, description: "Energy shown at full glow; 0 = auto (slowly decaying peak)" },
-    particles: { type: "number", default: 220, description: "Number of flow streak particles" },
-    glow: { type: "number", default: 1, description: "Glow intensity" },
+    energyMax: { type: "number", default: 0, min: 0, max: 1e9, description: "Energy shown at full glow; 0 = auto (slowly decaying peak)" },
+    particles: { type: "number", default: 220, min: 0, max: 3000, description: "Number of flow streak particles" },
+    glow: { type: "number", default: 1, min: 0, max: 4, description: "Glow intensity" },
     pixelRatio: {
       type: "number",
       default: 1,
+      min: 0.25,
+      max: 4,
       description:
         "Canvas pixels per CSS pixel, at most the screen's. Soft glows look the same at 1; " +
         "1.5 or 2 draw 2.25 or 4 times the pixels",
@@ -157,6 +154,7 @@ export default {
     captions: { type: "boolean", default: true, description: "Show the scene and object count" },
   },
   size: { width: 480, height: 300 },
+  suits: [{ node: "MotionGrid", port: "energy" }],
   mount(el, ctx) {
     const canvas = document.createElement("canvas")
     canvas.style.display = "block"
@@ -252,14 +250,15 @@ export default {
       pAge[i] = pLife[i] * ageFraction
     }
 
+    // Settings arrive resolved by the host (numbers within min..max).
     function readSettings(s) {
-      energyMax = readNumber(s, "energyMax", 0, 0, 1e9)
-      glow = readNumber(s, "glow", 1, 0, 4)
-      backdrop = s.backdrop !== false
-      captions = s.captions !== false
-      const n = Math.round(readNumber(s, "particles", 220, 0, 3000))
+      energyMax = s.energyMax
+      glow = s.glow
+      backdrop = s.backdrop
+      captions = s.captions
+      const n = Math.round(s.particles)
       if (n !== particleCount) setParticles(n)
-      const ratio = readNumber(s, "pixelRatio", 1, 0.25, 4)
+      const ratio = s.pixelRatio
       if (ratio !== maxPixelRatio) {
         maxPixelRatio = ratio
         if (width > 0) setSize(width, height)

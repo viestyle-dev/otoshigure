@@ -1,6 +1,10 @@
-# motion_synth
+# おとしぐれ (otoshigure)
 
-**ながれ (nagare)** — everyday and natural flows, played as music.
+**The motion of the world, falling as sound.**
+
+*Otoshigure* (音時雨) is a passing shower of sound. Like *shigure*, the
+on-and-off rain of late autumn, notes fall where things move and pause
+when they settle.
 
 A [nonoha](https://hub.nonoha.dev/) workspace that turns the motion in a
 video or a camera into music in real time. Optical flow and motion grids
@@ -49,20 +53,20 @@ How the music follows the picture:
   streaks follow the flow, and each note starts a ripple where it came from.
   **Picture** turns the picture off.
 
-- **`nagare_core`**: analysis and music. It uses portable nodes only (no
+- **`otoshigure_core`**: analysis and music. It uses portable nodes only (no
   devices or files), so the same graph also runs in embedded hosts.
 - **`app`**: devices, files and the AI around it: video file or camera in,
-  audio out, the LLM request, and the app's controls. It runs `nagare_core`
+  audio out, the LLM request, and the app's controls. It runs `otoshigure_core`
   through a GraphProxy node.
 - **The app** (`/app`): start and stop, video or camera, clip choice, the
   picture under the stage, the scene, mood and caption, and the AI key.
 
 ```text
-motion_synth/
+otoshigure/
 ├── flows/default.vnf/
 │   ├── app/                    # the web app (index.html + nonoha-client)
 │   └── graphs/
-│       ├── nagare_core.vng/    # analysis and music (portable)
+│       ├── otoshigure_core.vng/    # analysis and music (portable)
 │       └── app.vng/            # devices, files, AI; data/footage/ holds your clips
 ├── plugins/
 │   ├── user-nodes/             # this workspace's nodes and views (fluctuation, music mapping)
@@ -86,12 +90,12 @@ submodule).
 
 ## Getting started
 
-Clone with the submodules, into a folder named `motion_synth` (nonoha uses
+Clone with the submodules, into a folder named `otoshigure` (nonoha uses
 the folder name as the workspace name):
 
 ```bash
-git clone --recurse-submodules https://github.com/viestyle-dev/motion_synth.git motion_synth
-cd motion_synth
+git clone --recurse-submodules https://github.com/viestyle-dev/otoshigure.git otoshigure
+cd otoshigure
 uv sync
 uv run python tools/make_test_footage.py   # a synthetic test clip (see Footage)
 ```
@@ -128,9 +132,17 @@ clips without identifiable people: with the AI on, preview frames are sent to
 the LLM provider (free tiers may use inputs for training).
 
 Clips play at their own speed: on a 15 Hz clock, a 30 fps clip reads two
-frames per tick and the analysis takes the newest. Every frame is decoded, so
-4K clips cost CPU (with FFmpeg, about one core at 24–30 fps); a copy at
-1280×720 plays the same and decodes far faster.
+frames per tick, and `ValuesGetLast` passes on only the newest (the preview
+and the analysis handle one frame per tick). Every frame is decoded, scaled
+to 640×360 as it is read (see cv-nodes' VideoFileCapture readers):
+
+- Windows (Media Foundation) and macOS (AVFoundation) decode and scale on
+  the GPU, so a 4K clip costs about what a small one does.
+- Linux and Raspberry Pi read with the `ffmpeg` command when it is installed
+  (`sudo apt install ffmpeg`), on the hardware decoder where there is one:
+  HEVC on a Raspberry Pi 5 (H.264 is decoded on the CPU there), H.264 up to
+  1080p30 on a Raspberry Pi Zero 2 W or 4. Without `ffmpeg`, OpenCV's FFmpeg
+  converts every full frame on the CPU (about one core for 4K at 24–30 fps).
 
 Clips that work well:
 
@@ -150,6 +162,10 @@ Each clip is under its site's license:
 [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)
 (some Mixkit clips are under a restricted license; check each page).
 
+The workspace's thumbnail and gallery (`media/`) show the app playing
+*Swaying leaves of the trees in the forest* (Pexels), *Flowing river, river
+stream* (Pixabay) and *Aerial view of city traffic at night* (Mixkit).
+
 ## AI (optional)
 
 With the AI on, `LLMInterpret` sends the latest preview frame and the motion
@@ -165,17 +181,24 @@ costs and limits.
 
 ```bash
 uv run --with pytest pytest plugins/user-nodes/tests   # this workspace's nodes
-cd tools/portability && uv run pytest -q              # nagare_core on the embedded runtime's Python (3.13)
+cd tools/portability && uv run pytest -q              # otoshigure_core on the embedded runtime's Python (3.13)
 ```
 
 - `tools/layout/`: writes the graphs' editor layouts (`settings.json`) from
-  `graph.json` and `node_shapes.json` (each node's ports). Run it with the
-  engine stopped; it replaces the layout arranged in the editor.
-- `tools/portability/`: runs `nagare_core` with nonoha-core and portable
+  `graph.json` and `node_shapes.json` (each node's ports), on the editor's
+  grid. Run it with the engine stopped; it replaces the layout arranged in
+  the editor.
+- `tools/portability/`: runs `otoshigure_core` with nonoha-core and portable
   nodes only, as an embedded host would.
 - `tools/dev/`: tools for nonoha development: `feed_frames.ts` feeds
-  synthetic frames into a running engine; `gen_view_manifests.mjs`
-  regenerates the plugins' view manifests after a view changes.
+  synthetic frames into a running engine; `measure_reader.py <clip>` shows
+  which video readers work on this machine, whether they decode in hardware
+  and the CPU per frame; `measure_core.py [clip]` shows the CPU `otoshigure_core`
+  needs per second of play (for checking a Mac or a Raspberry Pi).
+- View manifests (`<package>/static/views/manifest.json`, inside each
+  plugin's Python package) are generated from the view
+  modules with nonoha-editor's `packages/nonoha-views/bin/view-manifest.mjs`
+  (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Contributing
 

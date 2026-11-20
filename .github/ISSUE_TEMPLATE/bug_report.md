@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a problem in motion_synth
+about: Report a problem in otoshigure
 labels: bug
 ---
 

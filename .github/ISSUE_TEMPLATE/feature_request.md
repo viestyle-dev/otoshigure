@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement for motion_synth
+about: Suggest an improvement for otoshigure
 labels: enhancement
 ---
 

@@ -2,480 +2,453 @@
   "nodes": {
     "OpticalFlowFarneback_1": {
       "type": "BasicEngineNode",
-      "x": 224,
-      "y": 616
+      "x": 220,
+      "y": 620
     },
     "MotionGrid_1": {
       "type": "BasicEngineNode",
-      "x": 573,
-      "y": 533,
+      "x": 580,
+      "y": 540,
       "preview": "energy"
     },
     "BlobCounter_1": {
       "type": "BasicEngineNode",
-      "x": 224,
-      "y": 177,
+      "x": 220,
+      "y": 180,
       "preview": "mask"
     },
     "FluctuationAnalyzer_1": {
       "type": "BasicEngineNode",
-      "x": 917,
-      "y": 889
+      "x": 920,
+      "y": 880
     },
     "AudioClock_1": {
       "type": "BasicEngineNode",
-      "x": 224,
-      "y": 473
+      "x": 220,
+      "y": 480
     },
     "FluctuationLFO_1": {
       "type": "BasicEngineNode",
-      "x": 1261,
-      "y": 643
+      "x": 1260,
+      "y": 640
     },
     "ScenePreset_1": {
       "type": "BasicEngineNode",
-      "x": 224,
-      "y": 842
+      "x": 220,
+      "y": 840
     },
     "FlowToMusic_1": {
       "type": "BasicEngineNode",
-      "x": 1605,
-      "y": 482
+      "x": 1600,
+      "y": 440
     },
     "ScaleQuantizer_1": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 1087
+      "x": 2000,
+      "y": 1080
     },
     "SceneChangeDetector_1": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 70
+      "x": 2000,
+      "y": 60
     },
     "Oscillator_1": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 435
+      "x": 2000,
+      "y": 420
     },
     "Oscillator_2": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 578
+      "x": 2000,
+      "y": 580
     },
     "Oscillator_3": {
       "type": "BasicEngineNode",
-      "x": 1990,
-      "y": 721
+      "x": 2000,
+      "y": 740
     },
     "Mixer_1": {
       "type": "BasicEngineNode",
-      "x": 2334,
-      "y": 630
+      "x": 2340,
+      "y": 620
     },
     "ModFilter_1": {
       "type": "BasicEngineNode",
-      "x": 2678,
-      "y": 666
+      "x": 2680,
+      "y": 660
     },
     "Panner_1": {
       "type": "BasicEngineNode",
-      "x": 3022,
-      "y": 743
+      "x": 3020,
+      "y": 740
     },
     "Noise_1": {
       "type": "BasicEngineNode",
-      "x": 1990,
+      "x": 2000,
       "y": 900
     },
     "ModFilter_2": {
       "type": "BasicEngineNode",
-      "x": 2334,
-      "y": 783
+      "x": 2340,
+      "y": 800
     },
     "Panner_2": {
       "type": "BasicEngineNode",
-      "x": 2678,
-      "y": 809
+      "x": 2680,
+      "y": 800,
+      "preview": null
     },
     "PolyVoice_1": {
       "type": "BasicEngineNode",
-      "x": 2334,
-      "y": 926
+      "x": 2340,
+      "y": 960
     },
     "Mixer_2": {
       "type": "BasicEngineNode",
-      "x": 3366,
-      "y": 783
+      "x": 3260,
+      "y": 780,
+      "preview": null
     },
     "Reverb_1": {
       "type": "BasicEngineNode",
-      "x": 3710,
-      "y": 819
+      "x": 3480,
+      "y": 780
     },
     "SoftClip_1": {
       "type": "BasicEngineNode",
-      "x": 4054,
-      "y": 821
+      "x": 3720,
+      "y": 780,
+      "preview": "frames"
     },
     "$input:frame": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 368
+      "y": 380
     },
     "$input:start": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 466
+      "y": 460
     },
     "$input:demand": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 564
+      "y": 560
     },
     "$input:scene": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 875
+      "y": 880
     },
     "$input:ai_json": {
       "type": "BasicPortNode",
       "x": 40,
-      "y": 973
+      "y": 980
     },
     "$output:audio": {
       "type": "BasicPortNode",
-      "x": 4398,
-      "y": 836
+      "x": 4260,
+      "y": 820
     },
     "$output:primed": {
       "type": "BasicPortNode",
-      "x": 573,
-      "y": 337
+      "x": 580,
+      "y": 340
     },
     "$output:trigger": {
       "type": "BasicPortNode",
-      "x": 2334,
-      "y": 85
+      "x": 2240,
+      "y": 60
     },
     "$output:summary": {
       "type": "BasicPortNode",
-      "x": 1990,
-      "y": 327
+      "x": 2000,
+      "y": 320
     },
     "$output:scene": {
       "type": "BasicPortNode",
-      "x": 573,
-      "y": 435
+      "x": 580,
+      "y": 440
     },
     "$output:energy": {
       "type": "BasicPortNode",
-      "x": 917,
-      "y": 393
+      "x": 880,
+      "y": 420
     },
     "$output:onsets": {
       "type": "BasicPortNode",
-      "x": 917,
-      "y": 579
+      "x": 920,
+      "y": 580
     },
     "$output:vectors": {
       "type": "BasicPortNode",
-      "x": 917,
-      "y": 677
+      "x": 920,
+      "y": 680
     },
     "$output:count": {
       "type": "BasicPortNode",
-      "x": 573,
-      "y": 101
+      "x": 520,
+      "y": 160
     },
     "$output:beta": {
       "type": "BasicPortNode",
-      "x": 1261,
-      "y": 992
+      "x": 1260,
+      "y": 980
     },
     "$output:freqs": {
       "type": "BasicPortNode",
-      "x": 1261,
-      "y": 1090
+      "x": 1260,
+      "y": 1060
     },
     "$output:psd": {
       "type": "BasicPortNode",
-      "x": 1261,
-      "y": 1198
+      "x": 1260,
+      "y": 1180
     },
     "$output:notes": {
       "type": "BasicPortNode",
-      "x": 2334,
-      "y": 1095
+      "x": 2320,
+      "y": 1100
     },
     "$wp:AudioClock_1_time_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 851
+      "x": 530,
+      "y": 790
     },
     "$wp:AudioClock_1_time_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 751
+      "x": 1030,
+      "y": 810
     },
     "$wp:ScenePreset_1_root_hz_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 929
+      "x": 670,
+      "y": 930
     },
     "$wp:ScenePreset_1_root_hz_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 829
+      "x": 1010,
+      "y": 830
     },
     "$wp:ScenePreset_1_root_hz_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 880
+      "x": 1370,
+      "y": 890
     },
     "$wp:ScenePreset_1_energy_gain_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 877
+      "x": 670,
+      "y": 870
     },
     "$wp:ScenePreset_1_energy_gain_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 777
+      "x": 1010,
+      "y": 770
     },
     "$wp:ScenePreset_1_energy_gain_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 762
+      "x": 1370,
+      "y": 770
     },
     "$wp:ScenePreset_1_root_hz_5": {
       "type": "WaypointNode",
-      "x": 1726,
-      "y": 1191
+      "x": 1730,
+      "y": 1190
     },
     "$wp:ScenePreset_1_scale_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 1164
+      "x": 670,
+      "y": 1170
     },
     "$wp:ScenePreset_1_scale_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 1164
+      "x": 1010,
+      "y": 1170
     },
     "$wp:ScenePreset_1_scale_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 1164
+      "x": 1370,
+      "y": 1150
     },
     "$wp:ScenePreset_1_scale_5": {
       "type": "WaypointNode",
-      "x": 1726,
-      "y": 1217
+      "x": 1730,
+      "y": 1210
     },
     "$wp:ScenePreset_1_voice_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 955
+      "x": 670,
+      "y": 950
     },
     "$wp:ScenePreset_1_voice_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 855
+      "x": 1010,
+      "y": 850
     },
     "$wp:ScenePreset_1_voice_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 906
+      "x": 1370,
+      "y": 910
     },
     "$wp:ScenePreset_1_voice_5": {
       "type": "WaypointNode",
-      "x": 1726,
-      "y": 1053
+      "x": 1730,
+      "y": 1050
     },
     "$wp:ScenePreset_1_voice_6": {
       "type": "WaypointNode",
       "x": 2090,
-      "y": 1053
+      "y": 1050
     },
     "$wp:ScenePreset_1_noise_color_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 903
+      "x": 670,
+      "y": 910
     },
     "$wp:ScenePreset_1_noise_color_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 803
+      "x": 1010,
+      "y": 810
     },
     "$wp:ScenePreset_1_noise_color_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 854
+      "x": 1370,
+      "y": 850
     },
     "$wp:ScenePreset_1_noise_color_5": {
       "type": "WaypointNode",
-      "x": 1726,
-      "y": 965
+      "x": 1730,
+      "y": 970
     },
     "$wp:ScenePreset_1_reverb_mix_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 1272
-    },
-    "$wp:ScenePreset_1_reverb_mix_3": {
-      "type": "WaypointNode",
-      "x": 1017,
-      "y": 1272
-    },
-    "$wp:ScenePreset_1_reverb_mix_4": {
-      "type": "WaypointNode",
-      "x": 1361,
-      "y": 1272
-    },
-    "$wp:ScenePreset_1_reverb_mix_5": {
-      "type": "WaypointNode",
-      "x": 1726,
-      "y": 1254
+      "x": 710,
+      "y": 1250
     },
     "$wp:ScenePreset_1_reverb_mix_6": {
       "type": "WaypointNode",
-      "x": 2090,
-      "y": 1254
-    },
-    "$wp:ScenePreset_1_reverb_mix_7": {
-      "type": "WaypointNode",
-      "x": 2434,
-      "y": 1061
+      "x": 2290,
+      "y": 1310
     },
     "$wp:ScenePreset_1_reverb_mix_8": {
       "type": "WaypointNode",
-      "x": 2778,
-      "y": 938
-    },
-    "$wp:ScenePreset_1_reverb_mix_9": {
-      "type": "WaypointNode",
-      "x": 3122,
-      "y": 902
+      "x": 2770,
+      "y": 930
     },
     "$wp:ScenePreset_1_reverb_mix_10": {
       "type": "WaypointNode",
-      "x": 3466,
-      "y": 902
+      "x": 3430,
+      "y": 930
     },
     "$wp:MotionGrid_1_speed_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 467
+      "x": 1010,
+      "y": 470
     },
     "$wp:MotionGrid_1_speed_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 505
+      "x": 1370,
+      "y": 510
     },
     "$wp:MotionGrid_1_direction_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 493
+      "x": 1010,
+      "y": 490
     },
     "$wp:MotionGrid_1_direction_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 531
+      "x": 1370,
+      "y": 530
     },
     "$wp:MotionGrid_1_coherence_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 519
+      "x": 1010,
+      "y": 510
     },
     "$wp:MotionGrid_1_coherence_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 557
+      "x": 1370,
+      "y": 550
     },
     "$wp:BlobCounter_1_count_2": {
       "type": "WaypointNode",
-      "x": 673,
-      "y": 303
+      "x": 670,
+      "y": 310
     },
     "$wp:BlobCounter_1_count_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 359
+      "x": 1010,
+      "y": 350
     },
     "$wp:BlobCounter_1_count_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 479
+      "x": 1370,
+      "y": 470
     },
     "$wp:FluctuationAnalyzer_1_beta_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 609
+      "x": 1370,
+      "y": 610
     },
     "$wp:MotionGrid_1_mean_energy_3": {
       "type": "WaypointNode",
-      "x": 1017,
-      "y": 545
+      "x": 1010,
+      "y": 550
     },
     "$wp:MotionGrid_1_mean_energy_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 583
+      "x": 1370,
+      "y": 590
     },
     "$wp:AudioClock_1_time_4": {
       "type": "WaypointNode",
-      "x": 1361,
-      "y": 800
+      "x": 1370,
+      "y": 810
     },
     "$wp:AudioClock_1_time_5": {
       "type": "WaypointNode",
-      "x": 1726,
-      "y": 800
+      "x": 1930,
+      "y": 810
     },
     "$wp:FlowToMusic_1_pad_cutoff_6": {
       "type": "WaypointNode",
-      "x": 2090,
-      "y": 401
+      "x": 1890,
+      "y": 410
     },
     "$wp:FlowToMusic_1_pad_cutoff_7": {
       "type": "WaypointNode",
-      "x": 2434,
-      "y": 596
+      "x": 2550,
+      "y": 410
     },
     "$wp:FlowToMusic_1_noise_cutoff_6": {
       "type": "WaypointNode",
       "x": 2090,
-      "y": 866
+      "y": 870
     },
     "$wp:FlowToMusic_1_noise_pan_6": {
       "type": "WaypointNode",
       "x": 2090,
-      "y": 840
+      "y": 850
     },
     "$wp:FlowToMusic_1_noise_pan_7": {
       "type": "WaypointNode",
-      "x": 2434,
-      "y": 749
+      "x": 2430,
+      "y": 770
     },
     "$wp:AudioClock_1_time_6": {
       "type": "WaypointNode",
       "x": 2090,
-      "y": 1027
-    },
-    "$wp:Panner_2_frames_9": {
-      "type": "WaypointNode",
-      "x": 3122,
-      "y": 846
+      "y": 1030
     },
     "$wp:PolyVoice_1_frames_8": {
       "type": "WaypointNode",
-      "x": 2778,
-      "y": 912
+      "x": 2770,
+      "y": 910
     },
     "$wp:PolyVoice_1_frames_9": {
       "type": "WaypointNode",
-      "x": 3122,
-      "y": 872
+      "x": 3130,
+      "y": 870
     },
     "$graph": {
       "x": 20,
@@ -485,8 +458,8 @@
     },
     "$editor:FastTimeSeriesGraphNode_ncmean": {
       "type": "FastTimeSeriesGraphNode",
-      "x": 777,
-      "y": 1428,
+      "x": 780,
+      "y": 1420,
       "label": "motion energy (internal)",
       "data": {
         "xLength": 450,
@@ -498,8 +471,8 @@
     },
     "$editor:PluginViewNode_ncflow": {
       "type": "PluginViewNode",
-      "x": 1237,
-      "y": 1428,
+      "x": 1240,
+      "y": 1420,
       "label": "flow (internal)",
       "width": 360,
       "height": 260,
@@ -510,20 +483,20 @@
     },
     "$editor:PluginViewNode_ncstage": {
       "type": "PluginViewNode",
-      "x": 1637,
-      "y": 1428,
+      "x": 1640,
+      "y": 1420,
       "label": "stage",
       "width": 480,
       "height": 300,
       "data": {
-        "view": "user_nodes/nagare-stage",
+        "view": "user_nodes/otoshigure-stage",
         "settings": {}
       }
     },
     "$editor:PluginViewNode_ncloglog": {
       "type": "PluginViewNode",
-      "x": 2157,
-      "y": 1428,
+      "x": 2160,
+      "y": 1420,
       "label": "fluctuation (log-log)",
       "width": 420,
       "height": 300,
@@ -534,8 +507,8 @@
     },
     "$editor:FastTimeSeriesGraphNode_ncbeta": {
       "type": "FastTimeSeriesGraphNode",
-      "x": 2617,
-      "y": 1428,
+      "x": 2620,
+      "y": 1420,
       "label": "beta (1/f exponent)",
       "data": {
         "xLength": 450,
@@ -548,8 +521,8 @@
     },
     "$editor:FastTimeSeriesGraphNode_nclfo": {
       "type": "FastTimeSeriesGraphNode",
-      "x": 3077,
-      "y": 1428,
+      "x": 3080,
+      "y": 1420,
       "label": "1/f LFO (internal)",
       "data": {
         "xLength": 450,
@@ -562,8 +535,8 @@
     },
     "$editor:FastTimeSeriesGraphNode_ncpad": {
       "type": "FastTimeSeriesGraphNode",
-      "x": 3537,
-      "y": 1428,
+      "x": 3540,
+      "y": 1420,
       "label": "pad level (internal)",
       "data": {
         "xLength": 450,
@@ -575,8 +548,8 @@
     },
     "$editor:PluginViewNode_nclevel": {
       "type": "PluginViewNode",
-      "x": 4442,
-      "y": 1428,
+      "x": 4020,
+      "y": 1420,
       "label": "audio level",
       "width": 220,
       "height": 300,
@@ -587,8 +560,252 @@
     },
     "MotionOnsets_1": {
       "type": "BasicEngineNode",
-      "x": 1361,
-      "y": 932
+      "x": 1360,
+      "y": 920
+    },
+    "RealNumberValue_4": {
+      "type": "BasicEngineNode",
+      "x": 1380,
+      "y": 60,
+      "data": {
+        "name": "RealNumberValue_4",
+        "type": "RealNumberValue",
+        "properties": {
+          "value_type": "f32",
+          "default": 0,
+          "dispatch_on_init": true
+        },
+        "inputs": [
+          {
+            "name": "@value_type",
+            "values": [
+              {
+                "name": null,
+                "type": "str",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@default",
+            "values": [
+              {
+                "name": null,
+                "type": "f64",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@dispatch_on_init",
+            "values": [
+              {
+                "name": null,
+                "type": "bool",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "dispatch",
+            "values": [
+              {
+                "name": null,
+                "type": "any",
+                "dispatch_flag": false
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "value",
+            "values": [
+              {
+                "name": null,
+                "type": "f32"
+              }
+            ]
+          }
+        ],
+        "property_groups": []
+      }
+    },
+    "$editor:CommentNode_mwoiw7wagxp546": {
+      "type": "CommentNode",
+      "x": 1200,
+      "y": 80,
+      "data": {
+        "comment": "Sampling rate"
+      },
+      "width": 454,
+      "height": 134
+    },
+    "$wp:mwoypmng_l6t2": {
+      "type": "WaypointNode",
+      "x": 1450,
+      "y": 1330
+    },
+    "AudioGain_5": {
+      "type": "BasicEngineNode",
+      "x": 4000,
+      "y": 780,
+      "data": {
+        "name": "AudioGain_5",
+        "type": "AudioGain",
+        "properties": {
+          "channels": 2,
+          "sample_rate": 44100,
+          "ramp_seconds": 0.05
+        },
+        "inputs": [
+          {
+            "name": "@channels",
+            "values": [
+              {
+                "name": null,
+                "type": "i32",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@sample_rate",
+            "values": [
+              {
+                "name": null,
+                "type": "i32",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@ramp_seconds",
+            "values": [
+              {
+                "name": null,
+                "type": "f64",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "frames",
+            "values": [
+              {
+                "name": null,
+                "type": "f32[2]",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "gain",
+            "values": [
+              {
+                "name": null,
+                "type": "f32",
+                "dispatch_flag": false
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "frames",
+            "values": [
+              {
+                "name": null,
+                "type": "f32[2]"
+              }
+            ]
+          }
+        ],
+        "property_groups": []
+      }
+    },
+    "RealNumberValue_6": {
+      "type": "BasicEngineNode",
+      "x": 3820,
+      "y": 560,
+      "data": {
+        "name": "RealNumberValue_6",
+        "type": "RealNumberValue",
+        "properties": {
+          "value_type": "f32",
+          "default": 0,
+          "dispatch_on_init": true
+        },
+        "inputs": [
+          {
+            "name": "@value_type",
+            "values": [
+              {
+                "name": null,
+                "type": "str",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@default",
+            "values": [
+              {
+                "name": null,
+                "type": "f64",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "@dispatch_on_init",
+            "values": [
+              {
+                "name": null,
+                "type": "bool",
+                "dispatch_flag": false
+              }
+            ]
+          },
+          {
+            "name": "dispatch",
+            "values": [
+              {
+                "name": null,
+                "type": "any",
+                "dispatch_flag": false
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "value",
+            "values": [
+              {
+                "name": null,
+                "type": "f32"
+              }
+            ]
+          }
+        ],
+        "property_groups": []
+      }
+    },
+    "$input:audio_gain": {
+      "type": "BasicPortNode",
+      "x": 3700,
+      "y": 640
+    },
+    "$editor:FaderNode_mwoyvun97nq1gi": {
+      "type": "FaderNode",
+      "x": 3420,
+      "y": 640,
+      "data": {
+        "max": 1,
+        "step": 0.01,
+        "value": 0.66
+      }
     }
   },
   "editor_edges": {
@@ -680,13 +897,8 @@
       "targetHandle": "mix",
       "waypoints": [
         "$wp:ScenePreset_1_reverb_mix_2",
-        "$wp:ScenePreset_1_reverb_mix_3",
-        "$wp:ScenePreset_1_reverb_mix_4",
-        "$wp:ScenePreset_1_reverb_mix_5",
         "$wp:ScenePreset_1_reverb_mix_6",
-        "$wp:ScenePreset_1_reverb_mix_7",
         "$wp:ScenePreset_1_reverb_mix_8",
-        "$wp:ScenePreset_1_reverb_mix_9",
         "$wp:ScenePreset_1_reverb_mix_10"
       ]
     },
@@ -840,15 +1052,6 @@
         "$wp:AudioClock_1_time_6"
       ]
     },
-    "Panner_2:frames-Mixer_2:in1": {
-      "source": "Panner_2",
-      "sourceHandle": "frames",
-      "target": "Mixer_2",
-      "targetHandle": "in1",
-      "waypoints": [
-        "$wp:Panner_2_frames_9"
-      ]
-    },
     "PolyVoice_1:frames-Mixer_2:in2": {
       "source": "PolyVoice_1",
       "sourceHandle": "frames",
@@ -893,7 +1096,10 @@
       "source": "$output:count",
       "sourceHandle": null,
       "target": "$editor:PluginViewNode_ncstage",
-      "targetHandle": "count"
+      "targetHandle": "count",
+      "waypoints": [
+        "$wp:mwoypmng_l6t2"
+      ]
     },
     "$output:scene-$editor:PluginViewNode_ncstage:scene": {
       "source": "$output:scene",
@@ -941,7 +1147,15 @@
       "source": "$output:audio",
       "sourceHandle": null,
       "target": "$editor:PluginViewNode_nclevel",
-      "targetHandle": "frames"
+      "targetHandle": "frames",
+      "waypoints": []
+    },
+    "$editor:FaderNode_mwoyvun97nq1gi:value-$input:audio_gain": {
+      "source": "$editor:FaderNode_mwoyvun97nq1gi",
+      "sourceHandle": "value",
+      "target": "$input:audio_gain",
+      "targetHandle": null,
+      "waypoints": []
     }
   }
 }

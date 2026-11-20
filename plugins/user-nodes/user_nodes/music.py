@@ -1,4 +1,4 @@
-"""Flow-to-music mapping for the Nagare demo.
+"""Flow-to-music mapping for otoshigure.
 
 ScenePreset    scene name (manual or from AI) -> musical settings
 FlowToMusic    motion features + fluctuation -> synth controls, the current chord (+ a summary for AI)
@@ -92,7 +92,7 @@ class ScenePresetNode(BaseNode):
                 "level, reverb, energy gain). Scenes: " + ", ".join(SCENES) + ". "
                 "'ai_json' accepts {\"scene\": ...} from an AI node when follow_ai is on."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={"ai_json": "JSON text from an AI node; its 'scene' field selects the scene"},
             outputs={
                 "scene": "Current scene name",
@@ -238,7 +238,7 @@ class FlowToMusicNode(BaseNode):
                 "nearest tone of the next chord. Evaluated on each mean_energy value (one "
                 "per frame); other inputs are latched."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "mean_energy": "Mean motion energy (e.g. MotionGrid.mean_energy)",
                 "speed": "Mean flow speed (MotionGrid.speed), for the summary",
@@ -270,14 +270,15 @@ class FlowToMusicNode(BaseNode):
         "energy_gain": {"description": "How lively the motion plays (wire from ScenePreset)", "data_type": "f64", "default_value": 1.0},
         "noise_gain": {"description": "Noise level (wire from ScenePreset)", "data_type": "f64", "default_value": 1.0},
         "energy_floor": {"description": "Smallest motion reference in pixels per frame: motion below it stays quiet",
+                         "data_type": "f64",
                          "default_value": 0.08},
         "adapt_seconds": {"description": "Seconds for the motion reference to settle when the motion calms down "
-                          "(it rises 8 times faster)", "default_value": 12.0},
-        "count_ref": {"description": "Object count that gives full note density", "default_value": 12.0},
-        "breath": {"description": "How strongly the lfo moves the pad level (0-1)", "default_value": 0.3},
-        "chord_hold": {"description": "Shortest time on a chord in seconds (0 = the harmony stays)", "default_value": 8.0},
-        "rate": {"description": "mean_energy values per second (the frame rate)", "default_value": 15.0},
-        "seed": {"description": "Random seed for the chord choices (0 = different every run)", "default_value": 0},
+                          "(it rises 8 times faster)", "data_type": "f64", "default_value": 12.0},
+        "count_ref": {"description": "Object count that gives full note density", "data_type": "f64", "default_value": 12.0},
+        "breath": {"description": "How strongly the lfo moves the pad level (0-1)", "data_type": "f64", "default_value": 0.3},
+        "chord_hold": {"description": "Shortest time on a chord in seconds (0 = the harmony stays)", "data_type": "f64", "default_value": 8.0},
+        "rate": {"description": "mean_energy values per second (the frame rate)", "data_type": "f64", "default_value": 15.0},
+        "seed": {"description": "Random seed for the chord choices (0 = different every run)", "data_type": "i32", "default_value": 0},
     }
 
     def __init__(self, name: str):
@@ -299,6 +300,11 @@ class FlowToMusicNode(BaseNode):
         self._out_density = outs["density"]
         self._out_chord = _out(self, "chord", PortValueType(DataType.Int32))
         self._out_summary = _out(self, "summary", PortValueType(DataType.Float32, (len(SUMMARY_LABELS),)))
+        # Output values, rewritten per frame (valid during the dispatch: receivers copy what they keep).
+        self._value_of = {outs[n]: np.zeros(1, dtype=np.float32) for n in names}
+        self._chord_value = np.zeros(1, dtype=np.int32)
+        self._summary_value = np.zeros((1, len(SUMMARY_LABELS)), dtype=np.float32)
+        self._voice_ratios: tuple[float, ...] = ()
         self._ref: float | None = None  # motion reference (pixels per frame)
         self._mean = 0.0  # the motion's short average
         self._e_slow = 0.0
@@ -330,14 +336,23 @@ class FlowToMusicNode(BaseNode):
             self._steps = steps
             self._degree = 0
             self._frames_on_chord = 0
-            self._voices = lead_voices(self._voices, chord_pitch_classes(steps, 0))
+            self._set_voices(lead_voices(self._voices, chord_pitch_classes(steps, 0)))
+
+    def _set_voices(self, voices: tuple[int, int, int]):
+        self._voices = voices
+        self._voice_ratios = tuple(2.0 ** (semis / 12.0) for semis in voices)
+
+    def _send(self, port: StaticTypeOutputPort, value: float):
+        buffer = self._value_of[port]
+        buffer[0] = value
+        port.dispatch([buffer])
 
     def _latch(self, key: str, values: list[PortValue]):
         self._latched[key] = float(values[0][-1])
 
     def _scaled_energy(self, energy: float) -> float:
         """Motion relative to the scene's own: typical motion about 0.5, surges up to 1."""
-        x = max(0.0, energy)
+        x = energy if energy > 0.0 else 0.0  # max(0.0, energy)
         if self._ref is None:
             self._ref = self._mean = x
         self._mean += self._k_mean * (x - self._mean)
@@ -345,8 +360,10 @@ class FlowToMusicNode(BaseNode):
         # Up fast; down slowly through ordinary lulls, but fast once the average stays
         # under half the reference: a calmer scene (another clip, the camera turned).
         k = self._k_up if x > ref or 2.0 * self._mean < ref else self._k_down
-        self._ref = ref + k * (x - ref)
-        return min(1.0, self._gain * x / (1.25 * max(self._floor, self._ref)))
+        ref = self._ref = ref + k * (x - ref)
+        floor = self._floor
+        scaled = self._gain * x / (1.25 * (ref if ref > floor else floor))  # max(floor, ref)
+        return scaled if scaled < 1.0 else 1.0  # min(1.0, scaled)
 
     def _next_degree(self) -> int:
         steps, current = self._steps, self._degree
@@ -369,32 +386,44 @@ class FlowToMusicNode(BaseNode):
         if turned or surge or self._frames_on_chord >= 3 * hold:
             self._degree = self._next_degree()
             self._frames_on_chord = 0
-            self._voices = lead_voices(self._voices, chord_pitch_classes(self._steps, self._degree))
+            self._set_voices(lead_voices(self._voices, chord_pitch_classes(self._steps, self._degree)))
 
     def _on_energy(self, values: list[PortValue]):
+        # Clamps are conditionals in min/max argument order (a NaN gives the same result).
         s = self._latched
-        coherence, count, lfo = s["coherence"], s["count"], max(-2.0, min(2.0, s["lfo"]))
+        coherence, count, lfo = s["coherence"], s["count"], s["lfo"]
+        lfo = lfo if lfo < 2.0 else 2.0
+        lfo = lfo if lfo > -2.0 else -2.0  # max(-2.0, min(2.0, lfo))
         energy = float(values[0][-1])
         e = self._scaled_energy(energy)
         self._move_harmony(e, lfo)
 
+        send = self._send
         detune = self._root_hz * (1.0 + 0.003 * lfo)
-        for port, semis in zip(self._out_pad_freqs, self._voices):
-            port.dispatch([_f32(detune * 2.0 ** (semis / 12.0))])
-        self._out_pad_amp.dispatch([_f32((0.03 + 0.09 * e) * max(0.0, 1.0 + self._breath * lfo))])
-        self._out_pad_cutoff.dispatch([_f32((250.0 + 3500.0 * e ** 0.7) * (1.0 + 0.15 * lfo))])
-        self._out_noise_amp.dispatch([_f32(self._noise_gain * (0.03 + 0.3 * e))])
-        self._out_noise_cutoff.dispatch([_f32(300.0 + 3000.0 * e ** 0.8)])
-        pan = math.cos(s["direction"]) * min(1.0, max(0.0, coherence))
-        self._out_noise_pan.dispatch([_f32(max(-1.0, min(1.0, pan)))])
-        density = 1.0 if count < 0 else 0.35 + 0.65 * min(1.0, count * self._inv_count_ref)
-        self._out_density.dispatch([_f32(density)])
-        self._out_chord.dispatch([np.array([self._degree], dtype=np.int32)])
+        for port, ratio in zip(self._out_pad_freqs, self._voice_ratios):
+            send(port, detune * ratio)
+        breath = 1.0 + self._breath * lfo
+        send(self._out_pad_amp, (0.03 + 0.09 * e) * (breath if breath > 0.0 else 0.0))
+        send(self._out_pad_cutoff, (250.0 + 3500.0 * e**0.7) * (1.0 + 0.15 * lfo))
+        send(self._out_noise_amp, self._noise_gain * (0.03 + 0.3 * e))
+        send(self._out_noise_cutoff, 300.0 + 3000.0 * e**0.8)
+        weight = coherence if coherence > 0.0 else 0.0
+        pan = math.cos(s["direction"]) * (weight if weight < 1.0 else 1.0)
+        pan = pan if pan < 1.0 else 1.0
+        send(self._out_noise_pan, pan if pan > -1.0 else -1.0)
+        if count < 0:
+            density = 1.0
+        else:
+            share = count * self._inv_count_ref
+            density = 0.35 + 0.65 * (share if share < 1.0 else 1.0)
+        send(self._out_density, density)
+        self._chord_value[0] = self._degree
+        self._out_chord.dispatch([self._chord_value])
         beta = s["beta"]
         if not math.isfinite(beta):
             beta = 0.0
-        summary = np.array([[energy, s["speed"], s["direction"], coherence, max(0.0, count), beta, e]], dtype=np.float32)
-        self._out_summary.dispatch([summary])
+        self._summary_value[0] = (energy, s["speed"], s["direction"], coherence, count if count > 0.0 else 0.0, beta, e)
+        self._out_summary.dispatch([self._summary_value])
 
     def set_properties(self, properties: dict[str, PropertyDataType]):
         if "scale" in properties:
@@ -436,7 +465,7 @@ class ScaleQuantizerNode(BaseNode):
                 "on each onsets value; the other inputs are latched. Scales: "
                 + ", ".join(SCALES) + "."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "onsets": "Cells that just rose, bool[rows x cols] (MotionOnsets.onsets)",
                 "strength": "Onset strength 0-1 per cell (MotionOnsets.strength)",
@@ -453,17 +482,18 @@ class ScaleQuantizerNode(BaseNode):
     PROPERTIES = {
         "scale": {"description": "Scale: " + ", ".join(SCALES), "data_type": "str", "default_value": "yo"},
         "root_hz": {"description": "Lowest note in Hz", "data_type": "f64", "default_value": 196.0},
-        "octaves": {"description": "Pitch range in octaves", "default_value": 2},
-        "max_notes": {"description": "Maximum new notes per frame", "default_value": 2},
-        "max_rate": {"description": "Notes per second at full density", "default_value": 4.0},
-        "chord_bias": {"description": "Chance (0-1) that a note off the chord moves to a chord tone", "default_value": 0.6},
+        "octaves": {"description": "Pitch range in octaves", "data_type": "i32", "default_value": 2},
+        "max_notes": {"description": "Maximum new notes per frame", "data_type": "i32", "default_value": 2},
+        "max_rate": {"description": "Notes per second at full density", "data_type": "f64", "default_value": 4.0},
+        "chord_bias": {"description": "Chance (0-1) that a note off the chord moves to a chord tone", "data_type": "f64", "default_value": 0.6},
         "run_threshold": {"description": "Flow length (0-1) from which a cell plays a run; above 1 = no runs",
+                          "data_type": "f64",
                           "default_value": 0.6},
-        "run_notes": {"description": "Notes added by a run", "default_value": 2},
-        "run_step": {"description": "Seconds between the notes of a run", "default_value": 0.13},
-        "run_gap": {"description": "Shortest time between the starts of two runs in seconds", "default_value": 2.0},
-        "rate": {"description": "onsets values per second (the frame rate)", "default_value": 15.0},
-        "seed": {"description": "Random seed for the chord leaning (0 = different every run)", "default_value": 0},
+        "run_notes": {"description": "Notes added by a run", "data_type": "i32", "default_value": 2},
+        "run_step": {"description": "Seconds between the notes of a run", "data_type": "f64", "default_value": 0.13},
+        "run_gap": {"description": "Shortest time between the starts of two runs in seconds", "data_type": "f64", "default_value": 2.0},
+        "rate": {"description": "onsets values per second (the frame rate)", "data_type": "f64", "default_value": 15.0},
+        "seed": {"description": "Random seed for the chord leaning (0 = different every run)", "data_type": "i32", "default_value": 0},
     }
 
     def __init__(self, name: str):
@@ -492,6 +522,7 @@ class ScaleQuantizerNode(BaseNode):
         self._octaves = max(1, int(p["octaves"]))
         self._root_hz = float(p["root_hz"])
         self._max_notes = max(1, int(p["max_notes"]))
+        self._token_limit = float(self._max_notes)  # notes that can play at once
         self._rate = max(1e-3, float(p["rate"]))
         self._max_rate = max(0.0, float(p["max_rate"]))
         self._chord_bias = min(1.0, max(0.0, float(p["chord_bias"])))
@@ -548,25 +579,29 @@ class ScaleQuantizerNode(BaseNode):
         for onsets in values[0]:
             self._frame += 1
             rows, cols = onsets.shape
-            limit = max(1.0, float(self._max_notes))
-            self._tokens = min(limit, self._tokens + self._max_rate * self._density / self._rate)
-            notes = [(f, v, p) for (due, f, v, p) in self._runs if due <= self._frame]
-            self._runs = [r for r in self._runs if r[0] > self._frame]
+            tokens = self._tokens + self._max_rate * self._density / self._rate
+            self._tokens = tokens if tokens < self._token_limit else self._token_limit
+            if self._runs:
+                notes = [(f, v, p) for (due, f, v, p) in self._runs if due <= self._frame]
+                self._runs = [r for r in self._runs if r[0] > self._frame]
+            else:
+                notes = []
             played = np.zeros((rows, cols), dtype=bool)
 
-            cells = np.argwhere(onsets)
+            # Most frames have no onset: skip the cell search then.
+            cells = np.argwhere(onsets) if np.count_nonzero(onsets) else np.zeros((0, 2), np.intp)
             strength, flow = self._grids["strength"], self._grids["flow"]
             if strength is not None and strength.shape != (rows, cols):
                 strength = None
             if flow is not None and flow.shape != (rows, cols, 2):
                 flow = None
             if len(cells) and strength is not None:
-                cells = cells[np.argsort(-strength[cells[:, 0], cells[:, 1]], kind="stable")]
-            for r, c in cells[: self._max_notes]:
+                cells = cells[np.argsort(-strength[onsets], kind="stable")]  # strength[onsets] is in argwhere order
+            for r, c in cells[: self._max_notes].tolist():
                 if self._tokens < 1.0:
                     break
                 self._tokens -= 1.0
-                index = self.scale_index(int(r), rows)
+                index = self.scale_index(r, rows)
                 velocity = 0.7 if strength is None else 0.25 + 0.75 * float(strength[r, c])
                 pan = -1.0 + 2.0 * c / max(1, cols - 1)
                 notes.append((self.frequency(index), velocity, pan))
@@ -621,7 +656,7 @@ class SceneChangeDetectorNode(BaseNode):
                 "slow average), at most once per cooldown; once after warm-up; "
                 "and on 'force' (e.g. a button) after a short guard."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "features": "Feature values (any shape; flattened), e.g. FlowToMusic.summary",
                 "force": "Any value: fire now (still at most once per 'force_guard' seconds)",
@@ -633,12 +668,12 @@ class SceneChangeDetectorNode(BaseNode):
         )
 
     PROPERTIES = {
-        "threshold": {"description": "Relative change that counts as a new scene", "default_value": 0.35},
-        "cooldown": {"description": "Minimum seconds between automatic triggers", "default_value": 30.0},
-        "warmup": {"description": "Seconds of features before the first trigger", "default_value": 5.0},
-        "force_guard": {"description": "Minimum seconds between forced triggers", "default_value": 2.0},
-        "fast": {"description": "Fast average weight per update (0-1)", "default_value": 0.3},
-        "slow": {"description": "Slow average weight per update (0-1)", "default_value": 0.02},
+        "threshold": {"description": "Relative change that counts as a new scene", "data_type": "f64", "default_value": 0.35},
+        "cooldown": {"description": "Minimum seconds between automatic triggers", "data_type": "f64", "default_value": 30.0},
+        "warmup": {"description": "Seconds of features before the first trigger", "data_type": "f64", "default_value": 5.0},
+        "force_guard": {"description": "Minimum seconds between forced triggers", "data_type": "f64", "default_value": 2.0},
+        "fast": {"description": "Fast average weight per update (0-1)", "data_type": "f64", "default_value": 0.3},
+        "slow": {"description": "Slow average weight per update (0-1)", "data_type": "f64", "default_value": 0.02},
     }
 
     def __init__(self, name: str, clock=time.monotonic):

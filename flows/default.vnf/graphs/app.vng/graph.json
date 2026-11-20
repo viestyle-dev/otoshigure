@@ -17,7 +17,7 @@
     "VideoFileCapture_1": {
       "type": "VideoFileCapture",
       "properties": {
-        "file_path": "footage/317508.mp4",
+        "file_path": "footage/323177.mp4",
         "backend": "auto",
         "width": 640,
         "height": 360,
@@ -40,6 +40,12 @@
       "properties": {
         "value_type_list": "u8[360x640x3]",
         "input_count": 2
+      }
+    },
+    "ValuesGetLast_1": {
+      "type": "ValuesGetLast",
+      "properties": {
+        "value_type_list": "u8[360x640x3]"
       }
     },
     "Resize_1": {
@@ -77,7 +83,7 @@
     "GraphProxy_1": {
       "type": "GraphProxy",
       "properties": {
-        "graph_name": "nagare_core"
+        "graph_name": "otoshigure_core"
       }
     },
     "AudioDevicePlayStream_1": {
@@ -94,13 +100,17 @@
       "type": "LLMInterpret",
       "properties": {
         "provider": "gemini",
+        "model": "",
+        "api_key_env": "",
+        "system": "",
+        "min_interval_s": 20.0,
+        "max_requests_per_day": 100,
+        "timeout_s": 30.0,
+        "max_tokens": 512,
         "prompt": "You are the conductor of a generative music installation that turns everyday and natural flows into sound. Look at the camera frame and the motion measurements, then choose the closest scene (forest, river, crosswalk or traffic), describe the mood in two or three words, and write one short, poetic caption in Japanese (at most 30 characters) about how the scene is flowing now. Do not make health or medical claims.",
         "labels": "motion_energy,flow_speed,flow_direction_rad,flow_coherence,moving_objects,fluctuation_beta,energy_0to1",
         "schema": "{\"type\": \"object\", \"properties\": {\"scene\": {\"type\": \"string\", \"enum\": [\"forest\", \"river\", \"crosswalk\", \"traffic\"]}, \"mood\": {\"type\": \"string\"}, \"caption\": {\"type\": \"string\"}}, \"required\": [\"scene\", \"mood\", \"caption\"]}",
-        "send_images": true,
-        "min_interval_s": 20.0,
-        "max_requests_per_day": 100,
-        "max_tokens": 512
+        "send_images": false
       }
     },
     "LogicalNot_1": {
@@ -222,6 +232,10 @@
     },
     {
       "source": "ValuesGate_1.out",
+      "target": "ValuesGetLast_1.values"
+    },
+    {
+      "source": "ValuesGetLast_1.values",
       "target": "Resize_1.src"
     },
     {
@@ -233,7 +247,7 @@
       "target": "GraphProxy_1.frame"
     },
     {
-      "source": "ValuesGate_1.out",
+      "source": "ValuesGetLast_1.values",
       "target": "Resize_2.src"
     },
     {

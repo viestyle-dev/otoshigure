@@ -10,7 +10,8 @@ fluctuation, so the music breathes the way the scene moves.
 from __future__ import annotations
 
 import numpy as np
-from scipy.signal import welch
+from numpy.lib.stride_tricks import sliding_window_view
+from scipy.signal import get_window, welch
 
 from nonoha_core.data_type import DataType, PortValueType, PropertyDataType
 from nonoha_core.node import BaseNode, NodeDoc
@@ -51,6 +52,60 @@ def spectral_slope(x: np.ndarray, rate: float, f_lo: float, f_hi: float) -> tupl
     return float(-slope), dominant, freqs, psd
 
 
+class _FixedLengthSpectrum:
+    """:func:`spectral_slope` for one signal length, rate and band, as a matrix product.
+
+    welch(x, nperseg=N, detrend="linear") averages |rfft(hann * detrend(segment))|^2
+    over half-overlapping segments. Removing the least-squares line and windowing
+    are linear, so with the DFT they are one matrix: the spectra of all segments
+    are ``segments @ transform``. The log-log fit over the band is a dot product
+    with the centered log frequencies. Same results as spectral_slope up to
+    rounding (~1e-14), at about a fifteenth of the time; the analyzer uses it
+    once its window is full (until then the length changes at every analysis).
+    """
+
+    def __init__(self, n: int, rate: float, f_lo: float, f_hi: float):
+        self.key = (n, rate, f_lo, f_hi)
+        nperseg = min(n, max(16, n // 4))
+        self._nperseg = nperseg
+        self._step = nperseg - nperseg // 2  # welch's default overlap: half a segment
+        window = get_window("hann", nperseg)
+        t = np.arange(nperseg, dtype=np.float64)
+        line = np.stack([t, np.ones(nperseg)], axis=1)
+        detrend = np.eye(nperseg) - line @ np.linalg.pinv(line)
+        self._transform = np.fft.rfft(window[:, None] * detrend, axis=0).T.copy()  # (nperseg, nfreq)
+        # Density scaling, doubled for the one-sided spectrum (not DC, not Nyquist).
+        weights = np.full(self._transform.shape[1], 2.0 / (rate * float(window @ window)))
+        weights[0] *= 0.5
+        if nperseg % 2 == 0:
+            weights[-1] *= 0.5
+        self._weights = weights
+        self.freqs = np.fft.rfftfreq(nperseg, 1.0 / rate)
+        self.freqs_f32 = self.freqs.astype(np.float32)[np.newaxis]
+        self._band = (self.freqs > 0) & (self.freqs >= f_lo) & (self.freqs <= f_hi)
+        log_freqs = np.log10(self.freqs[self._band])
+        self._centered = log_freqs - log_freqs.mean()
+        self._spread = float(self._centered @ self._centered)
+
+    def __call__(self, x: np.ndarray) -> tuple[float, float, np.ndarray, np.ndarray]:
+        x = np.nan_to_num(x - np.nanmean(x))
+        spectra = sliding_window_view(x, self._nperseg)[:: self._step] @ self._transform
+        psd = spectra.real**2
+        psd += spectra.imag**2
+        psd = psd.mean(axis=0)
+        psd *= self._weights
+        dominant = float(self.freqs[1 + np.argmax(psd[1:])])  # freqs[0] is 0 Hz
+        in_band = psd[self._band]
+        if len(in_band) >= 3 and bool((in_band > 0).all()):
+            slope = float(self._centered @ np.log10(in_band)) / self._spread
+        else:  # some band power is 0: fit the rest as spectral_slope does
+            band = self._band & (psd > 0)
+            if band.sum() < 3:
+                return float("nan"), float("nan"), self.freqs, psd
+            slope, _ = np.polyfit(np.log10(self.freqs[band]), np.log10(psd[band]), 1)
+        return float(-slope), dominant, self.freqs, psd
+
+
 class FluctuationAnalyzerNode(BaseNode):
     """Estimate the 1/f^beta exponent and dominant rate of a control signal."""
 
@@ -74,12 +129,12 @@ class FluctuationAnalyzerNode(BaseNode):
         )
 
     PROPERTIES = {
-        "rate": {"description": "Sample rate of the input signal in Hz", "default_value": 15.0},
-        "window": {"description": "Analysis window in samples", "default_value": 512},
-        "hop": {"description": "Samples between analyses", "default_value": 15},
-        "f_lo": {"description": "Lowest frequency of the slope fit (Hz)", "default_value": 0.05},
-        "f_hi": {"description": "Highest frequency of the slope fit (Hz)", "default_value": 3.0},
-        "min_fill": {"description": "Minimum window fill (0-1) before reporting", "default_value": 0.25},
+        "rate": {"description": "Sample rate of the input signal in Hz", "data_type": "f64", "default_value": 15.0},
+        "window": {"description": "Analysis window in samples", "data_type": "i32", "default_value": 512},
+        "hop": {"description": "Samples between analyses", "data_type": "i32", "default_value": 15},
+        "f_lo": {"description": "Lowest frequency of the slope fit (Hz)", "data_type": "f64", "default_value": 0.05},
+        "f_hi": {"description": "Highest frequency of the slope fit (Hz)", "data_type": "f64", "default_value": 3.0},
+        "min_fill": {"description": "Minimum window fill (0-1) before reporting", "data_type": "f64", "default_value": 0.25},
     }
 
     def __init__(self, name: str):
@@ -100,6 +155,11 @@ class FluctuationAnalyzerNode(BaseNode):
         self._f_lo = float(p["f_lo"])
         self._f_hi = float(p["f_hi"])
         self._min_fill = float(p["min_fill"])
+        self._spectrum: _FixedLengthSpectrum | None = None
+        # One-value outputs, rewritten per analysis (valid during the dispatch).
+        self._fill_value = np.zeros(1, dtype=np.float32)
+        self._beta_value = np.zeros(1, dtype=np.float32)
+        self._dominant_value = np.zeros(1, dtype=np.float32)
 
     def _on_signal(self, values: list[PortValue]):
         x = values[0]  # (batch,) scalar control values
@@ -123,18 +183,28 @@ class FluctuationAnalyzerNode(BaseNode):
             return
         self._since = 0
         fill = self._count / window
-        self._out_fill.dispatch([np.array([fill], dtype=np.float32)])
+        self._fill_value[0] = fill
+        self._out_fill.dispatch([self._fill_value])
         if fill < self._min_fill:
             return
         # Oldest-to-newest view of the window (one copy per analysis, not per sample).
         if self._count < window:
             ordered = self._buffer[: self._count]
+            beta, dominant, freqs, psd = spectral_slope(ordered, self._rate, self._f_lo, self._f_hi)
+            freqs_f32 = freqs.astype(np.float32)[np.newaxis]
         else:
             ordered = np.concatenate((self._buffer[self._pos :], self._buffer[: self._pos]))
-        beta, dominant, freqs, psd = spectral_slope(ordered, self._rate, self._f_lo, self._f_hi)
-        self._out_beta.dispatch([np.array([beta], dtype=np.float32)])
-        self._out_dominant.dispatch([np.array([dominant], dtype=np.float32)])
-        self._out_freqs.dispatch([freqs.astype(np.float32)[np.newaxis]])
+            spectrum = self._spectrum
+            key = (window, self._rate, self._f_lo, self._f_hi)
+            if spectrum is None or spectrum.key != key:
+                spectrum = self._spectrum = _FixedLengthSpectrum(*key)
+            beta, dominant, freqs, psd = spectrum(ordered)
+            freqs_f32 = spectrum.freqs_f32
+        self._beta_value[0] = beta
+        self._out_beta.dispatch([self._beta_value])
+        self._dominant_value[0] = dominant
+        self._out_dominant.dispatch([self._dominant_value])
+        self._out_freqs.dispatch([freqs_f32])
         self._out_psd.dispatch([np.log10(np.maximum(psd, 1e-12)).astype(np.float32)[np.newaxis]])
 
     def set_properties(self, properties: dict[str, PropertyDataType]):
@@ -187,12 +257,12 @@ class FluctuationLFONode(BaseNode):
         )
 
     PROPERTIES = {
-        "beta": {"description": "Initial exponent", "default_value": 1.0},
-        "depth": {"description": "Output scale", "default_value": 1.0},
-        "shortest": {"description": "Shortest time constant in seconds", "default_value": 0.1},
-        "octaves": {"description": "Number of octave-spaced components", "default_value": 8},
-        "sample_rate": {"description": "Sample rate of the clock in Hz", "default_value": 44100},
-        "seed": {"description": "Random seed (0 = different every run)", "default_value": 0},
+        "beta": {"description": "Initial exponent", "data_type": "f64", "default_value": 1.0},
+        "depth": {"description": "Output scale", "data_type": "f64", "default_value": 1.0},
+        "shortest": {"description": "Shortest time constant in seconds", "data_type": "f64", "default_value": 0.1},
+        "octaves": {"description": "Number of octave-spaced components", "data_type": "i32", "default_value": 8},
+        "sample_rate": {"description": "Sample rate of the clock in Hz", "data_type": "i32", "default_value": 44100},
+        "seed": {"description": "Random seed (0 = different every run)", "data_type": "i32", "default_value": 0},
     }
 
     def __init__(self, name: str):
@@ -204,6 +274,8 @@ class FluctuationLFONode(BaseNode):
         self._beta = self._clip(float(p["beta"]))
         self._rng = np.random.default_rng()
         self._state = np.zeros(int(p["octaves"]))
+        self._noise = np.zeros_like(self._state)
+        self._value = np.zeros(1, dtype=np.float32)  # the output, rewritten per block
         self._depth = float(p["depth"])
         self._mirror()
 
@@ -241,12 +313,13 @@ class FluctuationLFONode(BaseNode):
         beta = self._beta
         if self._coeff_key != (n, beta):
             self._coefficients(n, beta)
-        noise = self._rng.standard_normal(len(self._state))
+        noise = self._rng.standard_normal(out=self._noise)
         noise *= self._innovation
         state = self._state
         state *= self._decay
         state += noise
-        self._out.dispatch([np.array([float(state.sum()) * self._depth], dtype=np.float32)])
+        self._value[0] = float(state.sum()) * self._depth
+        self._out.dispatch([self._value])
 
     def set_properties(self, properties: dict[str, PropertyDataType]):
         if "depth" in properties:
@@ -263,6 +336,7 @@ class FluctuationLFONode(BaseNode):
             octaves = max(1, int(properties["octaves"]))
             self.properties["octaves"] = octaves
             self._state = np.zeros(octaves)
+            self._noise = np.zeros(octaves)
         self._mirror()
         if "seed" in properties:
             seed = int(properties["seed"])

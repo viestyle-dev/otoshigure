@@ -108,27 +108,30 @@
       "type": "Oscillator",
       "properties": {
         "waveform": "saw",
+        "frequency": 220.0,
         "amplitude": 0.0,
-        "sample_rate": 44100,
-        "glide": 0.3
+        "glide": 0.3,
+        "sample_rate": 44100
       }
     },
     "Oscillator_2": {
       "type": "Oscillator",
       "properties": {
         "waveform": "saw",
+        "frequency": 220.0,
         "amplitude": 0.0,
-        "sample_rate": 44100,
-        "glide": 0.3
+        "glide": 0.3,
+        "sample_rate": 44100
       }
     },
     "Oscillator_3": {
       "type": "Oscillator",
       "properties": {
         "waveform": "triangle",
+        "frequency": 220.0,
         "amplitude": 0.0,
-        "sample_rate": 44100,
-        "glide": 0.3
+        "glide": 0.3,
+        "sample_rate": 44100
       }
     },
     "Mixer_1": {
@@ -216,6 +219,30 @@
         "drive": 1.0,
         "channels": 2
       }
+    },
+    "RealNumberValue_4": {
+      "type": "RealNumberValue",
+      "properties": {
+        "value_type": "i32",
+        "default": 44100,
+        "dispatch_on_init": true
+      }
+    },
+    "AudioGain_5": {
+      "type": "AudioGain",
+      "properties": {
+        "channels": 2,
+        "sample_rate": 44100,
+        "ramp_seconds": 0.05
+      }
+    },
+    "RealNumberValue_6": {
+      "type": "RealNumberValue",
+      "properties": {
+        "value_type": "f32",
+        "default": 1.0,
+        "dispatch_on_init": true
+      }
     }
   },
   "inputs": {
@@ -242,6 +269,11 @@
     "ai_json": {
       "types": [
         "str"
+      ]
+    },
+    "audio_gain": {
+      "types": [
+        "f32"
       ]
     }
   },
@@ -530,10 +562,6 @@
       "target": "SoftClip_1.frames"
     },
     {
-      "source": "SoftClip_1.frames",
-      "target": ".audio"
-    },
-    {
       "source": "AudioClock_1.primed",
       "target": ".primed"
     },
@@ -612,6 +640,38 @@
     {
       "source": "ScaleQuantizer_1.played",
       "target": ".onsets"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Oscillator_1.@sample_rate"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Oscillator_2.@sample_rate"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Oscillator_3.@sample_rate"
+    },
+    {
+      "source": "RealNumberValue_4.value",
+      "target": "Noise_1.@sample_rate"
+    },
+    {
+      "source": ".audio_gain",
+      "target": "AudioGain_5.gain"
+    },
+    {
+      "source": "RealNumberValue_6.value",
+      "target": "AudioGain_5.gain"
+    },
+    {
+      "source": "SoftClip_1.frames",
+      "target": "AudioGain_5.frames"
+    },
+    {
+      "source": "AudioGain_5.frames",
+      "target": ".audio"
     }
   ]
 }

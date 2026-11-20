@@ -112,12 +112,13 @@ export default {
   title: "Fluctuation (log-log)",
   description: "Power spectrum on log-log axes with the fitted 1/f^beta line and 1/f, 1/f² references.",
   inputs: [
-    { name: "freqs", accepts: ["f32[?]", "f64[?]"], description: "Frequency of each bin in Hz" },
-    { name: "psd", accepts: ["f32[?]", "f64[?]"], description: "log10 power per bin" },
-    { name: "beta", accepts: ["f32", "f64"], optional: true, description: "Fitted exponent of 1/f^beta (NaN = not yet)" },
+    { name: "freqs", accepts: ["f32[?]", "f64[?]"], delivery: "latest", description: "Frequency of each bin in Hz" },
+    { name: "psd", accepts: ["f32[?]", "f64[?]"], delivery: "latest", description: "log10 power per bin" },
+    { name: "beta", accepts: ["f32", "f64"], delivery: "latest", optional: true, description: "Fitted exponent of 1/f^beta (NaN = not yet)" },
   ],
   settings: {},
   size: { width: 360, height: 240 },
+  suits: [{ node: "FluctuationAnalyzer", port: "psd" }],
   mount(el, ctx) {
     const canvas = document.createElement("canvas")
     canvas.style.display = "block"

@@ -1,7 +1,7 @@
 [project]
-name = "motion_synth"
+name = "otoshigure"
 version = "0.1.0"
-description = "A nonoha workspace that turns the motion in a video or a camera into music in real time: optical flow and motion grids drive a polyphonic synth, and an optional LLM interprets the scene."
+description = "Otoshigure (おとしぐれ): a nonoha workspace that turns the motion in a video or a camera into music in real time: optical flow and motion grids drive a polyphonic synth, and an optional LLM interprets the scene."
 readme = "README.md"
 authors = [{name = "VIE Inc."}]
 license = "Apache-2.0"
@@ -28,7 +28,8 @@ genai-nodes = { path = "./plugins/genai-nodes" }
 
 [tool.nonoha-hub]
 schema-version = 1
-engine = { type = "registry", registry = "official", owner = "nonoha-official", version = "1.0.0" }
+engine = { type = "registry", registry = "official", owner = "nonoha-official", version = "1.2.0" }
+published-as = { registry = "community", owner = "vie-ken", name = "motion_synth", version = "0.1.0" }
 
 [tool.nonoha-hub.build]
 builtin-plugins = ["cv_nodes", "audio_nodes"]
@@ -42,16 +43,31 @@ main-py-hash = "72b7310202750dda46f022e243fd9b08da677b82752e53ce0b6f05491d1b60f8
 main-spec-hash = "2b1ce0064e9e6970529e0307540ce7e9a87c678110fd5530f97a37d851def225"
 
 [tool.nonoha-hub.plugins]
-audio-nodes = { type = "local" }
-cv-nodes = { type = "local" }
-genai-nodes = { type = "local" }
+audio-nodes = { type = "registry", registry = "official", owner = "nonoha-official", version = "1.2.0" }
+cv-nodes = { type = "registry", registry = "official", owner = "nonoha-official", version = "1.1.0" }
+genai-nodes = { type = "registry", registry = "official", owner = "nonoha-official", version = "0.2.0" }
 user-nodes = { type = "local" }
 
+# The pictures under the stage: stock clips (README.md, Footage)
+[tool.nonoha-hub.media]
+thumbnail = "media/forest.webp"
+
+[[tool.nonoha-hub.media.gallery]]
+path = "media/forest.webp"
+caption = "The app plays a forest swaying in the wind: cells glow where it moves, streaks follow the flow, and each note starts a ripple"
+
+[[tool.nonoha-hub.media.gallery]]
+path = "media/editor.webp"
+caption = "otoshigure_core in the editor: the motion grid drives the synth up to the audio output, with its waveform and level and live views below"
+
+[[tool.nonoha-hub.media.gallery]]
+path = "media/river.webp"
+caption = "A river: the water's motion sets the pad and the noise, and onsets play notes on the scene's scale"
+
+[[tool.nonoha-hub.media.gallery]]
+path = "media/traffic.webp"
+caption = "City traffic at night from above: the moving cars set how many notes play"
+
 [tool.nonoha-hub.publish]
-exclude = [
-    ".gitmodules",
-    "tools",
-    "flows/default.vnf/graphs/app.vng/data/footage",
-    "flows/default.vnf/graphs/app.vng/data/genai-nodes-usage.json",
-]
+exclude = ["flows/default.vnf/graphs/app.vng/data/genai-nodes-usage.json", "tools"]
 
