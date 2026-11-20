@@ -158,6 +158,10 @@ Each clip is under its site's license:
 [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree)
 (some Mixkit clips are under a restricted license; check each page).
 
+The workspace's thumbnail and gallery (`media/`) show the app playing
+*Swaying leaves of the trees in the forest* (Pexels), *Flowing river, river
+stream* (Pixabay) and *Aerial view of city traffic at night* (Mixkit).
+
 ## AI (optional)
 
 With the AI on, `LLMInterpret` sends the latest preview frame and the motion
