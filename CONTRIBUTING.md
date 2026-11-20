@@ -1,4 +1,4 @@
-# Contributing to motion_synth
+# Contributing to otoshigure
 
 Thank you for considering a contribution! This document covers how to
 make changes to this repository (pull requests and issues). For setup and
@@ -41,7 +41,7 @@ to them to their own repositories:
 ## Pull request flow
 
 1. Fork the repository, clone it with `--recurse-submodules` into a folder
-   named `motion_synth`, and create a branch.
+   named `otoshigure`, and create a branch.
 2. Make your change and add tests.
 3. Ensure the tests pass:
 
@@ -61,7 +61,7 @@ to them to their own repositories:
   engine saves its own state over them.
 - Graphs keep an editor layout: a new node needs its position in
   `settings.json` (the editor writes it; `tools/layout/` generates it).
-- `nagare_core` must stay portable: no devices, files or engine-only nodes,
+- `otoshigure_core` must stay portable: no devices, files or engine-only nodes,
   so it runs in embedded hosts (`tools/portability` tests this).
 - A plugin's views live in `static/views/` inside its Python package
   (`plugins/user-nodes/user_nodes/static/views/`). After changing a view

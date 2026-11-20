@@ -1,4 +1,4 @@
-// nagare-stage: the Nagare demo's stage visual (nonoha view SDK 1).
+// otoshigure-stage: otoshigure's stage visual (nonoha view SDK 1).
 //
 // Plain ES module without imports: the engine serves it as a static file and
 // the browser imports it directly. Helpers are top-level functions.
@@ -123,8 +123,8 @@ const now = () => performance.now()
 
 export default {
   sdk: 1,
-  id: "nagare-stage",
-  title: "Nagare stage",
+  id: "otoshigure-stage",
+  title: "Otoshigure stage",
   description: "Calm generative stage: cells glow with motion energy, onsets ripple, flow drifts as soft streaks.",
   inputs: [
     { name: "energy", accepts: ["f32[?x?]"], delivery: "latest", description: "Motion energy per grid cell" },

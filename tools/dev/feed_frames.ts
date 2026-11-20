@@ -1,4 +1,4 @@
-// Feeds moving synthetic gray frames into nagare_core at 15 fps (no audio).
+// Feeds moving synthetic gray frames into otoshigure_core at 15 fps (no audio).
 // Run from a nonoha-client-js checkout (https://github.com/viestyle-dev/nonoha-client-js):
 //   npx esbuild <this file> --bundle --platform=node --format=esm --alias:nonoha-client-js=./src/index.ts --outfile=feed.mjs
 //   node feed.mjs [seconds]      (engine address: NONOHA_ENGINE, default 127.0.0.1:8765)
@@ -18,7 +18,7 @@ function texture(shift: number, out: Uint8Array) {
   }
 }
 
-const graph = new GraphClient(GATEWAY, 'nagare_core')
+const graph = new GraphClient(GATEWAY, 'otoshigure_core')
 graph.connect()
 const frame = new Uint8Array(W * H)
 let i = 0

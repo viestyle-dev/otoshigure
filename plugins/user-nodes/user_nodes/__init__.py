@@ -1,4 +1,4 @@
-"""user-nodes: app-specific nodes for the Nagare demo (all portable)."""
+"""user-nodes: app-specific nodes for otoshigure (all portable)."""
 
 from nonoha_core.node_registry import NodeRegistry
 

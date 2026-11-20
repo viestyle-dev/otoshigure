@@ -17,7 +17,7 @@
     "VideoFileCapture_1": {
       "type": "VideoFileCapture",
       "properties": {
-        "file_path": "footage/13227661_3840_2160_24fps.mp4",
+        "file_path": "footage/323177.mp4",
         "backend": "auto",
         "width": 640,
         "height": 360,
@@ -83,7 +83,7 @@
     "GraphProxy_1": {
       "type": "GraphProxy",
       "properties": {
-        "graph_name": "nagare_core"
+        "graph_name": "otoshigure_core"
       }
     },
     "AudioDevicePlayStream_1": {

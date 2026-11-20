@@ -1,4 +1,4 @@
-"""Flow-to-music mapping for the Nagare demo.
+"""Flow-to-music mapping for otoshigure.
 
 ScenePreset    scene name (manual or from AI) -> musical settings
 FlowToMusic    motion features + fluctuation -> synth controls, the current chord (+ a summary for AI)
@@ -92,7 +92,7 @@ class ScenePresetNode(BaseNode):
                 "level, reverb, energy gain). Scenes: " + ", ".join(SCENES) + ". "
                 "'ai_json' accepts {\"scene\": ...} from an AI node when follow_ai is on."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={"ai_json": "JSON text from an AI node; its 'scene' field selects the scene"},
             outputs={
                 "scene": "Current scene name",
@@ -238,7 +238,7 @@ class FlowToMusicNode(BaseNode):
                 "nearest tone of the next chord. Evaluated on each mean_energy value (one "
                 "per frame); other inputs are latched."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "mean_energy": "Mean motion energy (e.g. MotionGrid.mean_energy)",
                 "speed": "Mean flow speed (MotionGrid.speed), for the summary",
@@ -465,7 +465,7 @@ class ScaleQuantizerNode(BaseNode):
                 "on each onsets value; the other inputs are latched. Scales: "
                 + ", ".join(SCALES) + "."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "onsets": "Cells that just rose, bool[rows x cols] (MotionOnsets.onsets)",
                 "strength": "Onset strength 0-1 per cell (MotionOnsets.strength)",
@@ -656,7 +656,7 @@ class SceneChangeDetectorNode(BaseNode):
                 "slow average), at most once per cooldown; once after warm-up; "
                 "and on 'force' (e.g. a button) after a short guard."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "features": "Feature values (any shape; flattened), e.g. FlowToMusic.summary",
                 "force": "Any value: fire now (still at most once per 'force_guard' seconds)",

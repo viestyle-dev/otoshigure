@@ -1,4 +1,4 @@
-"""The Nagare core graph must run with portable nodes only (no devices, no
+"""The otoshigure_core graph must run with portable nodes only (no devices, no
 files, no engine), on the embedded runtime's Python version.
 
 Run from this folder:  uv run pytest -q
@@ -20,7 +20,7 @@ from host import WORKSPACE, activate, build_graph, portable_registry
 
 FOOTAGE = WORKSPACE / "flows" / "default.vnf" / "graphs" / "app.vng" / "data" / "footage" / "test_sway.mp4"
 FRAMES, DEMANDS = 60, 40
-CORE_GRAPH = WORKSPACE / "flows" / "default.vnf" / "graphs" / "nagare_core.vng" / "graph.json"
+CORE_GRAPH = WORKSPACE / "flows" / "default.vnf" / "graphs" / "otoshigure_core.vng" / "graph.json"
 
 
 def saved_scene() -> str:
@@ -51,7 +51,7 @@ def run_core(threaded: bool) -> dict[str, list]:
     async def main():
         registry = portable_registry()
         flow = BaseNodeFlow()
-        graph = build_graph(flow, registry, "nagare_core", {
+        graph = build_graph(flow, registry, "otoshigure_core", {
             "OpticalFlowFarneback": {"threaded": threaded},
             "BlobCounter": {"threaded": threaded},
         })

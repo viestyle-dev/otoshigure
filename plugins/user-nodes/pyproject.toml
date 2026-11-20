@@ -1,7 +1,7 @@
 [project]
 name = "user-nodes"
 version = "0.2.0"
-description = "App-specific nodes for the Nagare demo: fluctuation analysis of everyday and natural flows, and flow-to-music mapping."
+description = "App-specific nodes for otoshigure: fluctuation analysis of everyday and natural flows, and flow-to-music mapping."
 authors = [{name = "VIE Inc."}]
 license = "Apache-2.0"
 requires-python = ">=3.11"

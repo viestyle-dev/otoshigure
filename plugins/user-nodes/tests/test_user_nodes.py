@@ -1,4 +1,4 @@
-"""Tests for the Nagare demo nodes."""
+"""Tests for otoshigure's nodes."""
 
 import json
 

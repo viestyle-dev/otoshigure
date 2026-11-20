@@ -1,6 +1,10 @@
-# motion_synth
+# おとしぐれ (otoshigure)
 
-**ながれ (nagare)** — everyday and natural flows, played as music.
+**The motion of the world, falling as sound.**
+
+*Otoshigure* (音時雨) is a passing shower of sound. Like *shigure*, the
+on-and-off rain of late autumn, notes fall where things move and pause
+when they settle.
 
 A [nonoha](https://hub.nonoha.dev/) workspace that turns the motion in a
 video or a camera into music in real time. Optical flow and motion grids
@@ -49,20 +53,20 @@ How the music follows the picture:
   streaks follow the flow, and each note starts a ripple where it came from.
   **Picture** turns the picture off.
 
-- **`nagare_core`**: analysis and music. It uses portable nodes only (no
+- **`otoshigure_core`**: analysis and music. It uses portable nodes only (no
   devices or files), so the same graph also runs in embedded hosts.
 - **`app`**: devices, files and the AI around it: video file or camera in,
-  audio out, the LLM request, and the app's controls. It runs `nagare_core`
+  audio out, the LLM request, and the app's controls. It runs `otoshigure_core`
   through a GraphProxy node.
 - **The app** (`/app`): start and stop, video or camera, clip choice, the
   picture under the stage, the scene, mood and caption, and the AI key.
 
 ```text
-motion_synth/
+otoshigure/
 ├── flows/default.vnf/
 │   ├── app/                    # the web app (index.html + nonoha-client)
 │   └── graphs/
-│       ├── nagare_core.vng/    # analysis and music (portable)
+│       ├── otoshigure_core.vng/    # analysis and music (portable)
 │       └── app.vng/            # devices, files, AI; data/footage/ holds your clips
 ├── plugins/
 │   ├── user-nodes/             # this workspace's nodes and views (fluctuation, music mapping)
@@ -86,12 +90,12 @@ submodule).
 
 ## Getting started
 
-Clone with the submodules, into a folder named `motion_synth` (nonoha uses
+Clone with the submodules, into a folder named `otoshigure` (nonoha uses
 the folder name as the workspace name):
 
 ```bash
-git clone --recurse-submodules https://github.com/viestyle-dev/motion_synth.git motion_synth
-cd motion_synth
+git clone --recurse-submodules https://github.com/viestyle-dev/otoshigure.git otoshigure
+cd otoshigure
 uv sync
 uv run python tools/make_test_footage.py   # a synthetic test clip (see Footage)
 ```
@@ -177,19 +181,19 @@ costs and limits.
 
 ```bash
 uv run --with pytest pytest plugins/user-nodes/tests   # this workspace's nodes
-cd tools/portability && uv run pytest -q              # nagare_core on the embedded runtime's Python (3.13)
+cd tools/portability && uv run pytest -q              # otoshigure_core on the embedded runtime's Python (3.13)
 ```
 
 - `tools/layout/`: writes the graphs' editor layouts (`settings.json`) from
   `graph.json` and `node_shapes.json` (each node's ports), on the editor's
   grid. Run it with the engine stopped; it replaces the layout arranged in
   the editor.
-- `tools/portability/`: runs `nagare_core` with nonoha-core and portable
+- `tools/portability/`: runs `otoshigure_core` with nonoha-core and portable
   nodes only, as an embedded host would.
 - `tools/dev/`: tools for nonoha development: `feed_frames.ts` feeds
   synthetic frames into a running engine; `measure_reader.py <clip>` shows
   which video readers work on this machine, whether they decode in hardware
-  and the CPU per frame; `measure_core.py [clip]` shows the CPU `nagare_core`
+  and the CPU per frame; `measure_core.py [clip]` shows the CPU `otoshigure_core`
   needs per second of play (for checking a Mac or a Raspberry Pi).
 - View manifests (`<package>/static/views/manifest.json`, inside each
   plugin's Python package) are generated from the view

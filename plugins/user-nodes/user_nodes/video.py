@@ -1,4 +1,4 @@
-"""Video pacing for the Nagare demo.
+"""Video pacing for otoshigure.
 
 VideoPacer  clock ticks -> frames to read, so a clip plays at its own speed
 """
@@ -34,7 +34,7 @@ class VideoPacerNode(BaseNode):
                 "when the file reports no usable rate (outside 1-240 fps, as some "
                 "variable-rate files do)."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "tick": "Clock ticks (any value; one per tick, e.g. Clock.times)",
                 "video_info": "The loaded file's width, height, fps and frame count (VideoFileCapture.video_info)",

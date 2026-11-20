@@ -30,18 +30,18 @@ jobs:
           PERSONAL_ACCESS_TOKEN: ${{ steps.ledger-token.outputs.token }}
         with:
           path-to-signatures: signatures/nonoha-cla-v1.json
-          path-to-document: https://github.com/viestyle-dev/motion_synth/blob/main/CLA.md
+          path-to-document: https://github.com/viestyle-dev/otoshigure/blob/main/CLA.md
           remote-organization-name: viestyle-dev
           remote-repository-name: cla-signatures
           branch: main
           lock-pullrequest-aftermerge: true
           custom-notsigned-prcomment: >
             Thank you for your contribution! Before we can merge, please
-            read our [CLA](https://github.com/viestyle-dev/motion_synth/blob/main/CLA.md)
+            read our [CLA](https://github.com/viestyle-dev/otoshigure/blob/main/CLA.md)
             and sign by commenting the sentence below.
           custom-pr-sign-comment: "I have read the CLA Document and I hereby sign the CLA"
           custom-allsigned-prcomment: >
             All contributors have signed the CLA. Contributions in this pull
             request are covered by the
-            [nonoha CLA](https://github.com/viestyle-dev/motion_synth/blob/main/CLA.md)
+            [nonoha CLA](https://github.com/viestyle-dev/otoshigure/blob/main/CLA.md)
             that each author previously signed.

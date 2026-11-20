@@ -1,10 +1,10 @@
-"""Write editor layouts (settings.json) for the Nagare demo graphs.
+"""Write editor layouts (settings.json) for otoshigure's graphs.
 
 Engine nodes and graph ports: layered layout with waypoint-routed long edges
 (layered_layout.py). Display and input editor nodes sit outside the $graph
 frame. Run with the engine stopped.
 
-usage: python build_nagare_layout.py <workspace> <node_shapes.json>
+usage: python build_layout.py <workspace> <node_shapes.json>
 """
 
 import json
@@ -27,7 +27,7 @@ WIDTHS = {
 
 # Outputs previewed inside the node (settings.json nodes.<name>.preview); a
 # preview adds this much height to the node.
-PREVIEWS = {"nagare_core": {"BlobCounter_1": "mask", "MotionGrid_1": "energy"}}
+PREVIEWS = {"otoshigure_core": {"BlobCounter_1": "mask", "MotionGrid_1": "energy"}}
 PREVIEW_H = 108
 
 
@@ -88,8 +88,8 @@ def write(name, nodes, edges):
     print(f"wrote {path} ({len(nodes)} nodes, {wps} waypoints, {len(edges)} editor edges)")
 
 
-# --- nagare_core -------------------------------------------------------------------
-nodes, edges, width, height, geometry = build("nagare_core")
+# --- otoshigure_core -------------------------------------------------------------------
+nodes, edges, width, height, geometry = build("otoshigure_core")
 # Monitors go below the frame, under their source (absolute coordinates; the
 # frame is at (20, 20)), left to right without overlapping.
 BELOW = 20 + height + 60
@@ -101,7 +101,7 @@ monitors = [
      [("MotionGrid_1", "mean_energy", "series")], 420),
     ("ncflow", "PluginViewNode", view("cv_nodes/flow-overlay"), "flow (internal)",
      [("MotionGrid_1", "vectors", "vectors")], (360, 260)),
-    ("ncstage", "PluginViewNode", view("user_nodes/nagare-stage"), "stage",
+    ("ncstage", "PluginViewNode", view("user_nodes/otoshigure-stage"), "stage",
      [("$output:energy", None, "energy"), ("$output:onsets", None, "onsets"), ("$output:vectors", None, "vectors"),
       ("$output:count", None, "count"), ("$output:scene", None, "scene")], (480, 300)),
     ("ncloglog", "PluginViewNode", view("user_nodes/fluctuation-loglog"), "fluctuation (log-log)",
@@ -127,7 +127,7 @@ for suffix, ntype, data, label, links, size in sorted(
     placed_right = x + w + 40
     for source, source_handle, target_handle in links:
         connect(edges, source, source_handle, nid, target_handle)
-write("nagare_core", nodes, edges)
+write("otoshigure_core", nodes, edges)
 
 # --- app -----------------------------------------------------------------------------
 nodes, edges, width, height, geometry = build("app")

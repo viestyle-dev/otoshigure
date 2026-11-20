@@ -1,7 +1,7 @@
 [project]
-name = "motion_synth"
+name = "otoshigure"
 version = "0.1.0"
-description = "A nonoha workspace that turns the motion in a video or a camera into music in real time: optical flow and motion grids drive a polyphonic synth, and an optional LLM interprets the scene."
+description = "Otoshigure (おとしぐれ): a nonoha workspace that turns the motion in a video or a camera into music in real time: optical flow and motion grids drive a polyphonic synth, and an optional LLM interprets the scene."
 readme = "README.md"
 authors = [{name = "VIE Inc."}]
 license = "Apache-2.0"
@@ -58,7 +58,7 @@ caption = "The app plays a forest swaying in the wind: cells glow where it moves
 
 [[tool.nonoha-hub.media.gallery]]
 path = "media/editor.webp"
-caption = "nagare_core in the editor: the motion grid drives the synth up to the audio output, with its waveform and level and live views below"
+caption = "otoshigure_core in the editor: the motion grid drives the synth up to the audio output, with its waveform and level and live views below"
 
 [[tool.nonoha-hub.media.gallery]]
 path = "media/river.webp"

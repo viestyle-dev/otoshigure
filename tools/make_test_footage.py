@@ -1,4 +1,4 @@
-"""Generate a synthetic test clip for developing the Nagare demo.
+"""Generate a synthetic test clip for developing otoshigure.
 
 The clip has three kinds of motion, so every analysis node has something
 to measure:

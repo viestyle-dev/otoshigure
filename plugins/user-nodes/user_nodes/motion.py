@@ -1,4 +1,4 @@
-"""Motion events for the Nagare demo.
+"""Motion events for otoshigure.
 
 MotionOnsets  cells whose motion rises well above their own recent level
 """
@@ -35,7 +35,7 @@ class MotionOnsetsNode(BaseNode):
                 "Evaluated once both energy and vectors of a frame have arrived, in "
                 "either order."
             ),
-            category="Nagare",
+            category="Otoshigure",
             inputs={
                 "energy": "Motion energy per cell (MotionGrid.energy)",
                 "vectors": "Mean flow (dx, dy) per cell (MotionGrid.vectors)",

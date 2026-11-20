@@ -49,10 +49,10 @@
       ]
     },
     {
-      "id": "nagare-stage",
-      "title": "Nagare stage",
+      "id": "otoshigure-stage",
+      "title": "Otoshigure stage",
       "description": "Calm generative stage: cells glow with motion energy, onsets ripple, flow drifts as soft streaks.",
-      "module": "nagare-stage.js",
+      "module": "otoshigure-stage.js",
       "inputs": [
         {
           "name": "energy",

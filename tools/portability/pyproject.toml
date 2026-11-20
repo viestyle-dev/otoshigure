@@ -1,7 +1,7 @@
 [project]
-name = "nagare-portability"
+name = "otoshigure-portability"
 version = "0.1.0"
-description = "Checks that the Nagare core graph runs with portable nodes only, on the embedded runtime's Python (3.13)."
+description = "Checks that the otoshigure_core graph runs with portable nodes only, on the embedded runtime's Python (3.13)."
 requires-python = "==3.13.*"
 dependencies = [
     # Same pins as the embedded runtime.

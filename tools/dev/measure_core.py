@@ -1,4 +1,4 @@
-"""Measure the CPU that nagare_core (analysis and music) needs per second of play.
+"""Measure the CPU that otoshigure_core (analysis and music) needs per second of play.
 
 Runs the core graph as an embedded host would (tools/portability/host.py),
 feeding 320x180 gray frames at the 15 Hz analysis rate and asking for audio as
@@ -52,7 +52,7 @@ def frames(clip: str | None, n: int) -> list[np.ndarray]:
 
 
 async def run(clip: str | None, seconds: float) -> None:
-    graph = build_graph(BaseNodeFlow(), portable_registry(), "nagare_core",
+    graph = build_graph(BaseNodeFlow(), portable_registry(), "otoshigure_core",
                         {"OpticalFlowFarneback": {"threaded": False}, "BlobCounter": {"threaded": False}})
     activate(graph)
     graph.inputs["start"].dispatch([np.array([True])])
@@ -69,7 +69,7 @@ async def run(clip: str | None, seconds: float) -> None:
             demands += 1
     cpu, wall = time.process_time() - c0, time.perf_counter() - w0
     played = (len(feed) - warmup) / RATE
-    print(f"nagare_core: {played:.0f} s of play took {cpu:.2f} s of CPU ({cpu / played * 100:.0f}% of one core), "
+    print(f"otoshigure_core: {played:.0f} s of play took {cpu:.2f} s of CPU ({cpu / played * 100:.0f}% of one core), "
           f"{wall:.2f} s of time")
 
 

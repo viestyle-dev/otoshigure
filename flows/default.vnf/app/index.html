@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ながれ — nagare</title>
+  <title>おとしぐれ — otoshigure</title>
   <style>
     :root {
       --bg: #07090d;
@@ -93,8 +93,8 @@
   <div id="fallback" class="overlay"></div>
 
   <header class="overlay">
-    <h1>ながれ</h1>
-    <div class="sub">everyday and natural flows, played as music</div>
+    <h1>おとしぐれ</h1>
+    <div class="sub">the motion of the world, falling as sound</div>
     <div class="chips">
       <span class="chip" id="sceneChip">scene —</span>
       <span class="chip" id="moodChip">mood —</span>
@@ -151,7 +151,7 @@
     const port = window.location.port || '8000'
     const gateway = `${host}:${port}`
     const app = new N.GraphClient(gateway, 'app')
-    const core = new N.GraphClient(gateway, 'nagare_core')
+    const core = new N.GraphClient(gateway, 'otoshigure_core')
     const $ = id => document.getElementById(id)
     const state = { player: '—', aiError: '', aiBusy: false, connected: false, envSupported: false }
 
@@ -238,10 +238,10 @@
       document.body.classList.toggle('no-picture', !on)
       $('pictureBtn').setAttribute('aria-pressed', String(on))
       stageHost?.setSettings({ ...STAGE_SETTINGS, backdrop: !on })
-      try { localStorage.setItem('nagare.picture', on ? 'on' : 'off') } catch {}
+      try { localStorage.setItem('otoshigure.picture', on ? 'on' : 'off') } catch {}
     }
     let pictureOn = true
-    try { pictureOn = localStorage.getItem('nagare.picture') !== 'off' } catch {}
+    try { pictureOn = localStorage.getItem('otoshigure.picture') !== 'off' } catch {}
     setPicture(pictureOn)
     $('pictureBtn').onclick = () => { pictureOn = !pictureOn; setPicture(pictureOn) }
 
@@ -441,7 +441,7 @@
         onError: (id, error) => console.error(`[views] ${id}:`, error),
       }))
       .then(catalog => {
-        const stageView = catalog.get('user_nodes/nagare-stage')
+        const stageView = catalog.get('user_nodes/otoshigure-stage')
         const loglogView = catalog.get('user_nodes/fluctuation-loglog')
         if (!stageView || !loglogView) throw new Error('user-nodes views are not available (plugin static files missing)')
         // Values of the core graph's output ports, through the core client opened above.
