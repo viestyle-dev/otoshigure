@@ -77,7 +77,7 @@ otoshigure/
 - Webカメラ（任意）
 - AIのAPIキー（任意）: Gemini（無料枠）、OpenRouter、Anthropicのいずれか。キーがなくても、音は鳴り続けます。
 
-このワークスペースは、nonoha engine 1.1を使います（開発中。submoduleとして含まれます）。
+このワークスペースは、nonoha engine 1.2を使います（submoduleとして含まれます）。
 
 ## はじめかた
 

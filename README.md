@@ -91,8 +91,7 @@ otoshigure/
 - An API key for the AI (optional): Gemini (free tier), OpenRouter or
   Anthropic. Without a key the music keeps playing.
 
-The workspace uses nonoha engine 1.1 (in development; included as a
-submodule).
+The workspace uses nonoha engine 1.2 (included as a submodule).
 
 ## Getting started
 
