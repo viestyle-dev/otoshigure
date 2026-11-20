@@ -1,15 +1,21 @@
 # おとしぐれ (otoshigure)
 
-**The motion of the world, falling as sound.**
+English | [日本語](README.ja.md)
 
-*Otoshigure* (音時雨) is a passing shower of sound. Like *shigure*, the
-on-and-off rain of late autumn, notes fall where things move and pause
-when they settle.
+**The sway of the flow, played as sound.**
 
-A [nonoha](https://hub.nonoha.dev/) workspace that turns the motion in a
-video or a camera into music in real time. Optical flow and motion grids
+Trees swaying in the wind, the water of a river, people passing by.
+There are flows everywhere, and every flow sways.
+
+Otoshigure plays sound from that sway.
+From the scene comes the sound, and the sound brings the scene back to mind.
+
+## About this workspace
+
+A [nonoha](https://hub.nonoha.dev/) workspace that reads the motion in a
+video or a camera and plays it in real time. Optical flow and motion grids
 drive a polyphonic synth; the scene (forest, river, crosswalk, traffic)
-chooses the scale and the sound. An LLM can look at the picture now and then
+chooses the scale and the sound. At intervals, an LLM can look at the picture
 and choose the scene and mood for you (optional).
 
 ## How it works

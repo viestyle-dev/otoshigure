@@ -1,7 +1,7 @@
 [project]
 name = "otoshigure"
 version = "0.1.0"
-description = "Otoshigure (おとしぐれ): a nonoha workspace that turns the motion in a video or a camera into music in real time: optical flow and motion grids drive a polyphonic synth, and an optional LLM interprets the scene."
+description = "Otoshigure (おとしぐれ): plays sound from the sway of what flows (trees in the wind, a river, people passing by), and the sound brings the scene back to mind. A nonoha workspace: optical flow on a video or a camera drives a polyphonic synth in real time, and an optional LLM interprets the scene."
 readme = "README.md"
 authors = [{name = "VIE Inc."}]
 license = "Apache-2.0"
@@ -28,8 +28,8 @@ genai-nodes = { path = "./plugins/genai-nodes" }
 
 [tool.nonoha-hub]
 schema-version = 1
-engine = { type = "registry", registry = "official", owner = "nonoha-official", version = "1.2.0" }
-published-as = { registry = "community", owner = "vie-ken", name = "motion_synth", version = "0.1.0" }
+engine = { type = "registry", registry = "official", owner = "nonoha-official", version = "1.2.1" }
+published-as = { registry = "community", owner = "vie-ken", name = "otoshigure", version = "0.1.0" }
 
 [tool.nonoha-hub.build]
 builtin-plugins = ["cv_nodes", "audio_nodes"]
