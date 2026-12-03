@@ -1,6 +1,8 @@
 # Environment values (API keys): never commit
 .env
 
+.nonoha
+
 # Python
 __pycache__/
 *.pyc
