@@ -60,17 +60,17 @@
     "ScenePreset_1": {
       "type": "ScenePreset",
       "properties": {
-        "scene": "traffic",
+        "scene": "forest",
         "follow_ai": true
       }
     },
     "FlowToMusic_1": {
       "type": "FlowToMusic",
       "properties": {
-        "root_hz": 130.81,
-        "scale": "dorian",
-        "energy_gain": 0.9,
-        "noise_gain": 3.0,
+        "root_hz": 196.0,
+        "scale": "yo",
+        "energy_gain": 0.85,
+        "noise_gain": 1.0,
         "energy_floor": 0.08,
         "adapt_seconds": 12.0,
         "count_ref": 12.0,
@@ -83,8 +83,8 @@
     "ScaleQuantizer_1": {
       "type": "ScaleQuantizer",
       "properties": {
-        "scale": "dorian",
-        "root_hz": 130.81,
+        "scale": "yo",
+        "root_hz": 196.0,
         "octaves": 2,
         "max_notes": 2,
         "max_rate": 4.0,
@@ -161,7 +161,7 @@
     "Noise_1": {
       "type": "Noise",
       "properties": {
-        "color": "brown",
+        "color": "pink",
         "amplitude": 0.0,
         "glide": 0.3,
         "seed": 0,
@@ -189,7 +189,7 @@
     "PolyVoice_1": {
       "type": "PolyVoice",
       "properties": {
-        "voice": "bell",
+        "voice": "chime",
         "decay": 2.5,
         "brightness": 0.6,
         "gain": 0.18,
