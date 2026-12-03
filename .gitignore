@@ -1,6 +1,9 @@
 # Environment values (API keys): never commit
 .env
 
+/build
+/dist
+
 .nonoha
 
 # Python

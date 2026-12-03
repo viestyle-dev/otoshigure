@@ -32,15 +32,18 @@ engine = { type = "registry", registry = "official", owner = "nonoha-official", 
 published-as = { registry = "community", owner = "vie-ken", name = "otoshigure", version = "0.1.0" }
 
 [tool.nonoha-hub.build]
-builtin-plugins = ["cv_nodes", "audio_nodes"]
+builtin-plugins = ["audio_nodes", "cv_nodes", "user_nodes", "genai_nodes"]
 includes-fbc-commands = false
 default-host = "0.0.0.0"
 default-port = 8000
 auto-set-process-priority = true
 include-macos-setup = true
 include-editor-html = true
-main-py-hash = "72b7310202750dda46f022e243fd9b08da677b82752e53ce0b6f05491d1b60f8"
-main-spec-hash = "2b1ce0064e9e6970529e0307540ce7e9a87c678110fd5530f97a37d851def225"
+main-py-hash = "fa9a36825ad2a29d027ff4e11420d3cbed3ba36951b59edcb8653c300847e912"
+main-spec-hash = "8d3652e3ac4df8944640e397b0686eae8a6d461c4e2a7183a6a01cd053bf890f"
+sealed = true
+app-id = "otoshigure-7fe62b22"
+allow-hosts = []
 
 [tool.nonoha-hub.plugins]
 audio-nodes = { type = "registry", registry = "official", owner = "nonoha-official", version = "1.2.0" }
