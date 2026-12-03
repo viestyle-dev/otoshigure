@@ -147,9 +147,9 @@
   <script>
     const N = NonohaClient // engine communication
     const V = NonohaViews // plugin views
-    const host = window.location.hostname || 'localhost'
-    const port = window.location.port || '8000'
-    const gateway = `${host}:${port}`
+    // The engine that served this page, reached the way the page was (https and wss through a relay);
+    // a local engine when the file is opened by itself
+    const gateway = window.location.host || '127.0.0.1:8000'
     const app = new N.GraphClient(gateway, 'app')
     const core = new N.GraphClient(gateway, 'otoshigure_core')
     const $ = id => document.getElementById(id)
@@ -232,7 +232,7 @@
       send('video', currentClip) // VideoFileCapture_1.@file_path (path relative to app.vng/data; saved in the graph)
       setSource(false)
     }
-    fetch(`${window.location.protocol}//${gateway}/node-flow/graphs/app/nodes/VideoFileCapture_1/properties`)
+    N.engineFetch(gateway, '/node-flow/graphs/app/nodes/VideoFileCapture_1/properties')
       .then(r => (r.ok ? r.json() : {}))
       .then(props => { currentClip = String(props.file_path || '') })
       .catch(() => {})
@@ -348,8 +348,24 @@
     core.subscribeOutput('scene', values => showScene(values[0]), { current: true })
     core.subscribeOutput('count', values => showCount(values[0]), { current: true })
 
-    app.connect()
-    core.connect()
+    // Through a relay a connection drops (a phone's screen locks, its network changes): open it again, and
+    // read the values the outputs hold now (they are sent only when they change)
+    const reopen = (client, refresh) => client.addClosedCallback(() => setTimeout(() => {
+      client.close()
+      client.connect()
+      if (refresh) refresh()
+    }, 2000))
+    reopen(app)
+    reopen(core, () => {
+      core.fetchOutputValues('scene').then(values => showScene(values[0])).catch(() => {})
+      core.fetchOutputValues('count').then(values => showCount(values[0])).catch(() => {})
+    })
+    // The sockets take the engine's token when they open: learn first how the engine wants to be talked to
+    // (and the token nonoha Hub hands over in this page's address)
+    N.prepareEngine(gateway).finally(() => {
+      app.connect()
+      core.connect()
+    })
     renderStatus()
 
     // --- AI key: the engine's environment values (write-only) --------------------------
