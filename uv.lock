@@ -311,7 +311,7 @@ wheels = [
 
 [[package]]
 name = "genai-nodes"
-version = "0.2.1"
+version = "0.3.0"
 source = { directory = "plugins/genai-nodes" }
 dependencies = [
     { name = "anthropic", marker = "sys_platform != 'android' and sys_platform != 'ios'" },
@@ -496,7 +496,7 @@ dev = [
 
 [[package]]
 name = "nonoha-engine"
-version = "1.3.0.dev1"
+version = "1.3.0"
 source = { directory = "nonoha-engine" }
 dependencies = [
     { name = "cryptography" },
